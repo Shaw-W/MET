@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	maa "github.com/MaaXYZ/maa-framework-go/v4"
@@ -402,6 +403,277 @@ func (a *SaveRewardSnapshotAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 	return true
 }
 
+type ReportBattleResultAction struct {
+	mu     sync.Mutex
+	counts map[string]int
+	total  int
+}
+
+type reportBattleParam struct {
+	Label string `json:"label"`
+	Reset bool   `json:"reset"`
+}
+
+func (a *ReportBattleResultAction) recordAndNotify(ctx *maa.Context, label, stage string) {
+	key := strings.TrimSpace(stage)
+	if key == "" {
+		key = label
+	}
+	a.mu.Lock()
+	if a.counts == nil {
+		a.counts = make(map[string]int)
+	}
+	a.counts[key]++
+	stageCount := a.counts[key]
+	a.total++
+	totalCount := a.total
+	a.mu.Unlock()
+
+	var msg string
+	if strings.TrimSpace(stage) != "" {
+		msg = fmt.Sprintf("⚔️ %s：已完成第 %d 场（本次累计 %d 场）", strings.TrimSpace(stage), stageCount, totalCount)
+	} else {
+		msg = fmt.Sprintf("⚔️ %s：已完成第 %d 场", label, stageCount)
+	}
+	notifyMXU(ctx, msg)
+}
+
+func (a *ReportBattleResultAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
+	p := reportBattleParam{Label: "战斗"}
+	if strings.TrimSpace(arg.CustomActionParam) != "" {
+		_ = json.Unmarshal([]byte(arg.CustomActionParam), &p)
+	}
+	if strings.TrimSpace(p.Label) == "" {
+		p.Label = "战斗"
+	}
+
+	if p.Reset {
+		a.mu.Lock()
+		a.counts = make(map[string]int)
+		a.total = 0
+		a.mu.Unlock()
+		return true
+	}
+
+	stage := ""
+	if ctrl := ctx.GetTasker().GetController(); ctrl != nil {
+		if job, err := ctrl.PostScreencap(); err == nil && job != nil {
+			job.Wait()
+		}
+		if img, err := ctrl.CacheImage(); err == nil && img != nil {
+			if stageRec, sErr := ctx.RunRecognition("Battle_Coop_Auto_StageName", img); sErr == nil && stageRec != nil {
+				stage = strings.TrimSpace(joinOCRText(stageRec.DetailJson, 0.5))
+			}
+		}
+	}
+
+	a.recordAndNotify(ctx, p.Label, stage)
+	return true
+}
+
+type MonitorChainBattleAction struct {
+	reporter *ReportBattleResultAction
+}
+
+func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
+	label := "涤魂之仪连战"
+	if strings.TrimSpace(arg.CustomActionParam) != "" {
+		var p reportBattleParam
+		if err := json.Unmarshal([]byte(arg.CustomActionParam), &p); err == nil && strings.TrimSpace(p.Label) != "" {
+			label = strings.TrimSpace(p.Label)
+		}
+	}
+
+	tasker := ctx.GetTasker()
+	ctrl := tasker.GetController()
+	if ctrl == nil {
+		return false
+	}
+
+	notifyMXU(ctx, fmt.Sprintf("⚔️ %s：系统连战已开始，实时监测每场结算…", label))
+
+	inSettlement := false
+	var settlementSince time.Time
+	chainTerminated := false
+	startTime := time.Now()
+	maxDuration := 2 * time.Hour
+
+	for {
+		if tasker.Stopping() {
+			return true
+		}
+		if time.Since(startTime) > maxDuration {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：连战看护达到 2 小时上限，结束看护", label))
+			return true
+		}
+
+		if job, err := ctrl.PostScreencap(); err == nil && job != nil {
+			job.Wait()
+		}
+		img, err := ctrl.CacheImage()
+		if err != nil || img == nil {
+			if !sleepInterruptible(tasker, 2*time.Second) {
+				return true
+			}
+			continue
+		}
+
+		// 1. Returned to Soul Purify stage page -> chain finished!
+		if rec, err := ctx.RunRecognition("Battle_SoulPurify_OneBattleDone", img); err == nil && rec != nil && rec.Hit {
+			notifyMXU(ctx, fmt.Sprintf("✅ %s：系统连战已结束，继续后续流程", label))
+			return true
+		}
+
+		// 2a. Out-of-AP "回复AP" popup -> close it and mark chain terminated.
+		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_CloseRefillKeepGoing", img); err == nil && rec != nil && rec.Hit {
+			if !chainTerminated {
+				chainTerminated = true
+				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：检测到体力不足（回复AP弹窗），关闭并终止连战", label))
+			}
+			_, _ = ctx.RunTask("Battle_SoulPurify_VH_CloseRefillKeepGoing")
+			if !sleepInterruptible(tasker, 1*time.Second) {
+				return true
+			}
+			continue
+		}
+
+		// 2b. Out-of-AP / chain-stopped text popup -> mark terminated and dismiss confirm/cancel.
+		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_ChainOutOfAP", img); err == nil && rec != nil && rec.Hit {
+			if !chainTerminated {
+				chainTerminated = true
+				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：检测到体力不足/连战终止提示，正在关闭弹窗并结束连战", label))
+			}
+			if cRec, cErr := ctx.RunRecognition("Battle_SoulPurify_VH_ChainEndConfirm", img); cErr == nil && cRec != nil && cRec.Hit {
+				_, _ = ctx.RunTask("Battle_SoulPurify_VH_ChainEndConfirm")
+			} else if cRec, cErr := ctx.RunRecognition("Common_ClickCancel", img); cErr == nil && cRec != nil && cRec.Hit {
+				_, _ = ctx.RunTask("Common_ClickCancel")
+			}
+			if !sleepInterruptible(tasker, 1*time.Second) {
+				return true
+			}
+			continue
+		}
+
+		// 2c. Generic end-of-chain confirm popup if any.
+		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_ChainEndConfirm", img); err == nil && rec != nil && rec.Hit {
+			if !chainTerminated {
+				chainTerminated = true
+				notifyMXU(ctx, fmt.Sprintf("✅ %s：检测到连战结束确认弹窗，正在关闭并返回", label))
+			}
+			_, _ = ctx.RunTask("Battle_SoulPurify_VH_ChainEndConfirm")
+			if !sleepInterruptible(tasker, 1*time.Second) {
+				return true
+			}
+			continue
+		}
+
+		// 3. Rising-edge settlement logging.
+		// Never click 返回 during active chaining; only click 返回 once chain is terminated
+		// or settlement has stayed on screen >= 12s without auto-advancing.
+		if rec, err := ctx.RunRecognition("Battle_Coop_Auto_Settlement", img); err == nil && rec != nil && rec.Hit {
+			if !inSettlement {
+				inSettlement = true
+				settlementSince = time.Now()
+				stage := ""
+				if stageRec, sErr := ctx.RunRecognition("Battle_Coop_Auto_StageName", img); sErr == nil && stageRec != nil {
+					stage = strings.TrimSpace(joinOCRText(stageRec.DetailJson, 0.5))
+				}
+				a.reporter.recordAndNotify(ctx, label, stage)
+			}
+			if chainTerminated || time.Since(settlementSince) >= 12*time.Second {
+				if !chainTerminated {
+					chainTerminated = true
+					notifyMXU(ctx, fmt.Sprintf("✅ %s：结算页未继续自动连战，点击返回结束连战", label))
+				}
+				if rRec, rErr := ctx.RunRecognition("Battle_SoulPurify_ClickReturn", img); rErr == nil && rRec != nil && rRec.Hit {
+					_, _ = ctx.RunTask("Battle_SoulPurify_ClickReturn")
+					if !sleepInterruptible(tasker, 1500*time.Millisecond) {
+						return true
+					}
+					continue
+				}
+			}
+		} else {
+			inSettlement = false
+			settlementSince = time.Time{}
+		}
+
+		// 3b. If terminated and a blank-close overlay appears, dismiss it.
+		if chainTerminated {
+			if rec, err := ctx.RunRecognition("Common_ClickBlankClose", img); err == nil && rec != nil && rec.Hit {
+				_, _ = ctx.RunTask("Common_ClickBlankClose")
+			}
+		}
+
+		// 4. Keep auto-battle enabled if manual appears.
+		if !chainTerminated {
+			if rec, err := ctx.RunRecognition("Battle_Core_EnableAuto", img); err == nil && rec != nil && rec.Hit {
+				_, _ = ctx.RunTask("Battle_Core_EnableAuto")
+			}
+		}
+
+		if !sleepInterruptible(tasker, 2*time.Second) {
+			return true
+		}
+	}
+}
+
+type LogAPRefillAction struct{}
+
+type logAPRefillParam struct {
+	Stage string `json:"stage"`
+	Item  string `json:"item"`
+}
+
+func extractDigits(s string) string {
+	var b strings.Builder
+	for _, r := range s {
+		if r >= '0' && r <= '9' {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
+func (a *LogAPRefillAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
+	p := logAPRefillParam{Item: "活力补剂 ×1"}
+	if strings.TrimSpace(arg.CustomActionParam) != "" {
+		_ = json.Unmarshal([]byte(arg.CustomActionParam), &p)
+	}
+	if strings.TrimSpace(p.Item) == "" {
+		p.Item = "活力补剂 ×1"
+	}
+
+	beforeAP := ""
+	afterAP := ""
+	if ctrl := ctx.GetTasker().GetController(); ctrl != nil {
+		if job, err := ctrl.PostScreencap(); err == nil && job != nil {
+			job.Wait()
+		}
+		if img, err := ctrl.CacheImage(); err == nil && img != nil {
+			if rec, err := ctx.RunRecognition("Battle_SoulPurify_AP_Before", img); err == nil && rec != nil {
+				beforeAP = extractDigits(joinOCRText(rec.DetailJson, 0.4))
+			}
+			if rec, err := ctx.RunRecognition("Battle_SoulPurify_AP_After", img); err == nil && rec != nil {
+				afterAP = extractDigits(joinOCRText(rec.DetailJson, 0.4))
+			}
+		}
+	}
+
+	prefix := "🔋 自动补体"
+	if strings.TrimSpace(p.Stage) != "" {
+		prefix = fmt.Sprintf("🔋 自动补体（%s）", strings.TrimSpace(p.Stage))
+	}
+	var msg string
+	if beforeAP != "" && afterAP != "" {
+		msg = fmt.Sprintf("%s：AP %s -> %s，使用了 %s", prefix, beforeAP, afterAP, p.Item)
+	} else {
+		msg = fmt.Sprintf("%s：使用了 %s", prefix, p.Item)
+	}
+	notifyMXU(ctx, msg)
+	return true
+}
+
 func runAgentServer(identifier string) int {
 	root := rootDir()
 	libDir := filepath.Join(root, "maafw")
@@ -417,6 +689,19 @@ func runAgentServer(identifier string) int {
 	}
 	if err := maa.AgentServerRegisterCustomAction("SaveRewardSnapshot", &SaveRewardSnapshotAction{root: root}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register SaveRewardSnapshot failed: %v\n", err)
+		return 1
+	}
+	reporter := &ReportBattleResultAction{}
+	if err := maa.AgentServerRegisterCustomAction("ReportBattleResult", reporter); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register ReportBattleResult failed: %v\n", err)
+		return 1
+	}
+	if err := maa.AgentServerRegisterCustomAction("MonitorChainBattle", &MonitorChainBattleAction{reporter: reporter}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register MonitorChainBattle failed: %v\n", err)
+		return 1
+	}
+	if err := maa.AgentServerRegisterCustomAction("LogAPRefill", &LogAPRefillAction{}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register LogAPRefill failed: %v\n", err)
 		return 1
 	}
 

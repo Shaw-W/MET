@@ -156,6 +156,20 @@
             ]
         },
         {
+            "name": "BattleSoulPurify",
+            "label": "涤魂之仪挑战",
+            "description": "自动进入「涤魂之仪」，按顺序执行 3 个独立子任务（MANIAC 每日 1 次 → VERYHARD 清体力/自动补体 → 多人 EXTREME 开房）；支持 6 属性多选、新手兼容、选队与按主虚数体智能匹配支援",
+            "entry": "Battle_SoulPurify_Start",
+            "option": [
+                "SoulPurifyStepManiac",
+                "SoulPurifyStepVeryHard",
+                "SoulPurifyStepExtreme",
+                "BattleTeamElement",
+                "BattleTeamSlot",
+                "BattleSupportStrategy"
+            ]
+        },
+        {
             "name": "ClaimRewards",
             "label": "领取奖励",
             "description": "收尾清红点：一键领取邮件、任务（日常/主线/成就）、探求者之书/器灵讨伐书及探求者手记奖励",
@@ -1359,6 +1373,902 @@
                             "next": [
                                 "Battle_Coop_Cfg_RetreatAllDead_TurnOff",
                                 "Battle_Coop_Auto_ClickStart"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "SoulPurifyStepManiac": {
+            "type": "switch",
+            "label": "单人 MANIAC（每日限 1 次）",
+            "description": "按勾选属性挑战每日限 1 次的 MANIAC（必得 100 遗落之魂，已打 0/1 自动跳过）",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "开启",
+                    "option": [
+                        "SoulPurifyManiacElements",
+                        "SoulPurifyManiacAutoRefill"
+                    ],
+                    "pipeline_override": {
+                        "Battle_SoulPurify_Maniac_Direct": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "关闭"
+                }
+            ]
+        },
+        "SoulPurifyManiacAutoRefill": {
+            "type": "select",
+            "label": "MANIAC 体力不足自动补体",
+            "description": "挑战 MANIAC 时若当前体力不足，是否自动使用活力补剂补充体力（仅使用活力补剂，绝不消耗绚晶石）",
+            "default_case": "Disabled",
+            "cases": [
+                {
+                    "name": "Disabled",
+                    "label": "不自动补体（体力不足则跳过）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_ManiacOutOfAP": {
+                            "next": [
+                                "Battle_SoulPurify_ManiacRefillClose"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "BothPotions",
+                    "label": "开启自动补体（大小活力补剂都使用，优先小支）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_ManiacOutOfAP": {
+                            "next": [
+                                "Battle_SoulPurify_ManiacRefillBoth"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "BigPotion",
+                    "label": "开启自动补体（大包活力补剂）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_ManiacOutOfAP": {
+                            "next": [
+                                "Battle_SoulPurify_ManiacRefillBig"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "SmallPotion",
+                    "label": "开启自动补体（小支活力补剂）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_ManiacOutOfAP": {
+                            "next": [
+                                "Battle_SoulPurify_ManiacRefillSmall"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "SoulPurifyManiacElements": {
+            "type": "checkbox",
+            "label": "MANIAC 目标属性（多选）",
+            "description": "勾选需要打每日 1 次 MANIAC 的属性（新手直达光时自动原地刷光）",
+            "default_case": [
+                "Light"
+            ],
+            "cases": [
+                {
+                    "name": "Fire",
+                    "label": "火",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_M_EnterFire": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_Maniac_Fire": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Water",
+                    "label": "水",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_M_EnterWater": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_Maniac_Water": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Earth",
+                    "label": "土",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_M_EnterEarth": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_Maniac_Earth": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Wind",
+                    "label": "风",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_M_EnterWind": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_Maniac_Wind": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Light",
+                    "label": "光",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_M_EnterLight": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_Maniac_Light": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Dark",
+                    "label": "暗",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_M_EnterDark": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_Maniac_Dark": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "SoulPurifyStepVeryHard": {
+            "type": "switch",
+            "label": "单人 VERYHARD（清空体力）",
+            "description": "使用 VERYHARD（30 AP）清空体力或指定连战次数，支持可选自动使用活力补剂补体（绝不消耗绚晶石）",
+            "default_case": "No",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "开启",
+                    "option": [
+                        "SoulPurifyVHElement",
+                        "SoulPurifyVHChainCount",
+                        "SoulPurifyVHRetryOnLose",
+                        "SoulPurifyVHAutoRefill"
+                    ],
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_Direct": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "关闭"
+                }
+            ]
+        },
+        "SoulPurifyVHElement": {
+            "type": "select",
+            "label": "VERYHARD 清体力属性",
+            "description": "选择用哪一个属性的 VERYHARD 清空体力（新手直达光时自动原地刷光）",
+            "default_case": "Light",
+            "cases": [
+                {
+                    "name": "Fire",
+                    "label": "火",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_EnterFire": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Water",
+                    "label": "水",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_EnterWater": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Earth",
+                    "label": "土",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_EnterEarth": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Wind",
+                    "label": "风",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_EnterWind": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Light",
+                    "label": "光",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_EnterLight": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Dark",
+                    "label": "暗",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_EnterDark": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "SoulPurifyVHChainCount": {
+            "type": "input",
+            "label": "连战次数（1 ~ 300）",
+            "description": "使用游戏内置「自动连战设置」填写连战次数（最小 1，最大 300；填 300 配合不自动补体即为打完直到体力耗完）",
+            "inputs": [
+                {
+                    "name": "ChainCount",
+                    "label": "连战次数",
+                    "default": "300",
+                    "pipeline_type": "string",
+                    "verify": "^([1-9]|[1-9][0-9]|[12][0-9]{2}|300)$",
+                    "pattern_msg": "请填写 1 ~ 300 之间的整数"
+                }
+            ],
+            "pipeline_override": {
+                "Battle_SoulPurify_VH_ChainCountAlreadyMatch": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "roi": [
+                                565,
+                                210,
+                                150,
+                                50
+                            ],
+                            "expected": [
+                                "^{ChainCount}$"
+                            ]
+                        }
+                    }
+                },
+                "Battle_SoulPurify_VH_ChainInputCount": {
+                    "action": {
+                        "type": "InputText",
+                        "param": {
+                            "input_text": "{ChainCount}"
+                        }
+                    }
+                }
+            }
+        },
+        "SoulPurifyVHRetryOnLose": {
+            "type": "select",
+            "label": "战败后自动开启再战",
+            "description": "同步游戏内「战败后自动开启再战」开关（开启后战败不会导致连战停止）",
+            "default_case": "Unchanged",
+            "cases": [
+                {
+                    "name": "Unchanged",
+                    "label": "不修改（沿用游戏内设置）"
+                },
+                {
+                    "name": "On",
+                    "label": "开启",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_ChainRetryDispatch": {
+                            "next": [
+                                "Battle_SoulPurify_VH_ChainRetry_TurnOn",
+                                "Battle_SoulPurify_VH_ChainAPDispatch"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Off",
+                    "label": "关闭",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_ChainRetryDispatch": {
+                            "next": [
+                                "Battle_SoulPurify_VH_ChainRetry_TurnOff",
+                                "Battle_SoulPurify_VH_ChainAPDispatch"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "SoulPurifyVHAutoRefill": {
+            "type": "select",
+            "label": "VERYHARD 自动补充体力",
+            "description": "开始进入 VERYHARD 体力不足时自动喝药，并同步游戏内「AP 不足时自动使用道具」开关（仅使用活力补剂，绝不消耗绚晶石）",
+            "default_case": "Disabled",
+            "cases": [
+                {
+                    "name": "Disabled",
+                    "label": "不自动补体（体力耗完即停）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_RefillPopup": {
+                            "next": [
+                                "Battle_SoulPurify_VH_RefillClose"
+                            ]
+                        },
+                        "Battle_SoulPurify_VH_ChainAPDispatch": {
+                            "next": [
+                                "Battle_SoulPurify_VH_ChainAP_TurnOff",
+                                "Battle_SoulPurify_VH_ChainSettingsConfirm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "BothPotions",
+                    "label": "开启自动补体（大小活力补剂都使用，优先小支）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_RefillPopup": {
+                            "next": [
+                                "Battle_SoulPurify_VH_RefillBoth"
+                            ]
+                        },
+                        "Battle_SoulPurify_VH_ChainAPDispatch": {
+                            "next": [
+                                "Battle_SoulPurify_VH_ChainAP_TurnOn",
+                                "Battle_SoulPurify_VH_ChainSettingsConfirm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "BigPotion",
+                    "label": "开启自动补体（大包活力补剂）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_RefillPopup": {
+                            "next": [
+                                "Battle_SoulPurify_VH_RefillBig"
+                            ]
+                        },
+                        "Battle_SoulPurify_VH_ChainAPDispatch": {
+                            "next": [
+                                "Battle_SoulPurify_VH_ChainAP_TurnOn",
+                                "Battle_SoulPurify_VH_ChainSettingsConfirm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "SmallPotion",
+                    "label": "开启自动补体（小支活力补剂）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_VH_RefillPopup": {
+                            "next": [
+                                "Battle_SoulPurify_VH_RefillSmall"
+                            ]
+                        },
+                        "Battle_SoulPurify_VH_ChainAPDispatch": {
+                            "next": [
+                                "Battle_SoulPurify_VH_ChainAP_TurnOn",
+                                "Battle_SoulPurify_VH_ChainSettingsConfirm"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "SoulPurifyStepExtreme": {
+            "type": "switch",
+            "label": "多人 EXTREME（开房）",
+            "description": "按勾选属性消耗多人挑战次数开房刷 EXTREME",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "开启",
+                    "option": [
+                        "SoulPurifyExtremeElements",
+                        "SoulPurifyRunsPerElement"
+                    ],
+                    "pipeline_override": {
+                        "Battle_SoulPurify_CountDirect": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "关闭"
+                }
+            ]
+        },
+        "SoulPurifyExtremeElements": {
+            "type": "checkbox",
+            "label": "多人 EXTREME 目标属性（多选）",
+            "description": "勾选需要开房刷多人 EXTREME 的属性（新手直达光时自动原地刷光）",
+            "default_case": [
+                "Light"
+            ],
+            "cases": [
+                {
+                    "name": "Fire",
+                    "label": "火",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_StepFire": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_CountFire": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Water",
+                    "label": "水",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_StepWater": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_CountWater": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Earth",
+                    "label": "土",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_StepEarth": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_CountEarth": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Wind",
+                    "label": "风",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_StepWind": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_CountWind": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Light",
+                    "label": "光",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_StepLight": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_CountLight": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "Dark",
+                    "label": "暗",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_StepDark": {
+                            "enabled": true
+                        },
+                        "Battle_SoulPurify_CountDark": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "SoulPurifyRunsPerElement": {
+            "type": "select",
+            "label": "每属性挑战次数",
+            "description": "每个已选属性最多挑战的局数；若该属性「挑战次数：0」会提前切换下一属性",
+            "default_case": "All",
+            "cases": [
+                {
+                    "name": "All",
+                    "label": "全部打完（直到次数为 0）",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_CountDirect": {
+                            "max_hit": 999
+                        },
+                        "Battle_SoulPurify_CountFire": {
+                            "max_hit": 999
+                        },
+                        "Battle_SoulPurify_CountWater": {
+                            "max_hit": 999
+                        },
+                        "Battle_SoulPurify_CountEarth": {
+                            "max_hit": 999
+                        },
+                        "Battle_SoulPurify_CountWind": {
+                            "max_hit": 999
+                        },
+                        "Battle_SoulPurify_CountLight": {
+                            "max_hit": 999
+                        },
+                        "Battle_SoulPurify_CountDark": {
+                            "max_hit": 999
+                        }
+                    }
+                },
+                {
+                    "name": "Count1",
+                    "label": "1 次",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_CountDirect": {
+                            "max_hit": 1
+                        },
+                        "Battle_SoulPurify_CountFire": {
+                            "max_hit": 1
+                        },
+                        "Battle_SoulPurify_CountWater": {
+                            "max_hit": 1
+                        },
+                        "Battle_SoulPurify_CountEarth": {
+                            "max_hit": 1
+                        },
+                        "Battle_SoulPurify_CountWind": {
+                            "max_hit": 1
+                        },
+                        "Battle_SoulPurify_CountLight": {
+                            "max_hit": 1
+                        },
+                        "Battle_SoulPurify_CountDark": {
+                            "max_hit": 1
+                        }
+                    }
+                },
+                {
+                    "name": "Count3",
+                    "label": "3 次",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_CountDirect": {
+                            "max_hit": 3
+                        },
+                        "Battle_SoulPurify_CountFire": {
+                            "max_hit": 3
+                        },
+                        "Battle_SoulPurify_CountWater": {
+                            "max_hit": 3
+                        },
+                        "Battle_SoulPurify_CountEarth": {
+                            "max_hit": 3
+                        },
+                        "Battle_SoulPurify_CountWind": {
+                            "max_hit": 3
+                        },
+                        "Battle_SoulPurify_CountLight": {
+                            "max_hit": 3
+                        },
+                        "Battle_SoulPurify_CountDark": {
+                            "max_hit": 3
+                        }
+                    }
+                },
+                {
+                    "name": "Count5",
+                    "label": "5 次",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_CountDirect": {
+                            "max_hit": 5
+                        },
+                        "Battle_SoulPurify_CountFire": {
+                            "max_hit": 5
+                        },
+                        "Battle_SoulPurify_CountWater": {
+                            "max_hit": 5
+                        },
+                        "Battle_SoulPurify_CountEarth": {
+                            "max_hit": 5
+                        },
+                        "Battle_SoulPurify_CountWind": {
+                            "max_hit": 5
+                        },
+                        "Battle_SoulPurify_CountLight": {
+                            "max_hit": 5
+                        },
+                        "Battle_SoulPurify_CountDark": {
+                            "max_hit": 5
+                        }
+                    }
+                },
+                {
+                    "name": "Count10",
+                    "label": "10 次",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_CountDirect": {
+                            "max_hit": 10
+                        },
+                        "Battle_SoulPurify_CountFire": {
+                            "max_hit": 10
+                        },
+                        "Battle_SoulPurify_CountWater": {
+                            "max_hit": 10
+                        },
+                        "Battle_SoulPurify_CountEarth": {
+                            "max_hit": 10
+                        },
+                        "Battle_SoulPurify_CountWind": {
+                            "max_hit": 10
+                        },
+                        "Battle_SoulPurify_CountLight": {
+                            "max_hit": 10
+                        },
+                        "Battle_SoulPurify_CountDark": {
+                            "max_hit": 10
+                        }
+                    }
+                },
+                {
+                    "name": "Count20",
+                    "label": "20 次",
+                    "pipeline_override": {
+                        "Battle_SoulPurify_CountDirect": {
+                            "max_hit": 20
+                        },
+                        "Battle_SoulPurify_CountFire": {
+                            "max_hit": 20
+                        },
+                        "Battle_SoulPurify_CountWater": {
+                            "max_hit": 20
+                        },
+                        "Battle_SoulPurify_CountEarth": {
+                            "max_hit": 20
+                        },
+                        "Battle_SoulPurify_CountWind": {
+                            "max_hit": 20
+                        },
+                        "Battle_SoulPurify_CountLight": {
+                            "max_hit": 20
+                        },
+                        "Battle_SoulPurify_CountDark": {
+                            "max_hit": 20
+                        }
+                    }
+                }
+            ]
+        },
+        "BattleTeamElement": {
+            "type": "select",
+            "label": "出战属性队",
+            "description": "进入出击界面后是否切换左侧属性队伍（默认沿用游戏按克制自动选好的属性）",
+            "default_case": "Default",
+            "cases": [
+                {
+                    "name": "Default",
+                    "label": "沿用游戏默认（不切换）"
+                },
+                {
+                    "name": "Fire",
+                    "label": "火队",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamElement": {
+                            "next": [
+                                "Battle_Core_Assist4_ElemFire"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Water",
+                    "label": "水队",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamElement": {
+                            "next": [
+                                "Battle_Core_Assist4_ElemWater"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Earth",
+                    "label": "土队",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamElement": {
+                            "next": [
+                                "Battle_Core_Assist4_ElemEarth"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Wind",
+                    "label": "风队",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamElement": {
+                            "next": [
+                                "Battle_Core_Assist4_ElemWind"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Light",
+                    "label": "光队",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamElement": {
+                            "next": [
+                                "Battle_Core_Assist4_ElemLight"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Dark",
+                    "label": "暗队",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamElement": {
+                            "next": [
+                                "Battle_Core_Assist4_ElemDark"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "BattleTeamSlot": {
+            "type": "select",
+            "label": "出战编队（1~5 队）",
+            "description": "进入出击界面后是否切换右侧编队槽位（I ~ V）",
+            "default_case": "Default",
+            "cases": [
+                {
+                    "name": "Default",
+                    "label": "沿用游戏默认（不切换）"
+                },
+                {
+                    "name": "Slot1",
+                    "label": "编队 1（I）",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamSlot": {
+                            "next": [
+                                "Battle_Core_Assist4_Slot1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Slot2",
+                    "label": "编队 2（II）",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamSlot": {
+                            "next": [
+                                "Battle_Core_Assist4_Slot2"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Slot3",
+                    "label": "编队 3（III）",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamSlot": {
+                            "next": [
+                                "Battle_Core_Assist4_Slot3"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Slot4",
+                    "label": "编队 4（IV）",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamSlot": {
+                            "next": [
+                                "Battle_Core_Assist4_Slot4"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Slot5",
+                    "label": "编队 5（V）",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamSlot": {
+                            "next": [
+                                "Battle_Core_Assist4_Slot5"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "BattleSupportStrategy": {
+            "type": "select",
+            "label": "支援虚数体策略",
+            "description": "默认自动识别当前队伍主虚数体：为诸神（老王）时选同属性老王支援，其余（方阵或非老王/方阵）均默认选同属性方阵支援；同档按从左到右优先高加成",
+            "default_case": "AutoByMain",
+            "cases": [
+                {
+                    "name": "AutoByMain",
+                    "label": "智能匹配（按主虚数体选老王/方阵，推荐）",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_SupportDispatch": {
+                            "next": [
+                                "Battle_Core_Assist4_DetectMainGods",
+                                "Battle_Core_Assist4_OpenPopupForTitan",
+                                "Battle_Core_Assist4_PreSortie"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Gods",
+                    "label": "诸神（老王）优先",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_SupportDispatch": {
+                            "next": [
+                                "Battle_Core_Assist4_OpenPopupForGods",
+                                "Battle_Core_Assist4_PreSortie"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Titan",
+                    "label": "泰坦（方阵）优先",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_SupportDispatch": {
+                            "next": [
+                                "Battle_Core_Assist4_OpenPopupForTitan",
+                                "Battle_Core_Assist4_PreSortie"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "First",
+                    "label": "默认选第一个",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_SupportDispatch": {
+                            "next": [
+                                "Battle_Core_Assist4_OpenPopup",
+                                "Battle_Core_Assist4_PreSortie"
+                            ]
+                        },
+                        "Battle_Core_Assist4_PickStrategy": {
+                            "next": [
+                                "Battle_Core_Assist4_PickFirst"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "NoSupport",
+                    "label": "不选支援直接出击",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_SupportDispatch": {
+                            "next": [
+                                "Battle_Core_Assist4_PreSortie"
                             ]
                         }
                     }

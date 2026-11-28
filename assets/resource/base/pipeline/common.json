@@ -116,7 +116,7 @@
             "type": "OCR",
             "param": {
                 "roi": [350, 460, 580, 250],
-                "expected": ["点击空白处", "空白处", "空白"]
+                "expected": ["点击空白处", "空白处", "空白", "点击屏幕关闭"]
             }
         },
         "action": {
@@ -445,5 +445,16 @@
             }
         },
         "post_delay": 600
+    },
+    "Common_ErrorFeedbackHint": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Action.Succeeded": "⚠️ 任务异常中断！反馈问题请附带：① debug/maafw.log 与当天日志（debug/YYYY-MM-DD-*.log）② 报错/卡住时的游戏界面截图 ③ 运行环境（PC 端或模拟器型号 + 分辨率）及出错的任务名称。"
+        }
     }
 }

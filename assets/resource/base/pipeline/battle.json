@@ -2978,5 +2978,4585 @@
         "next": [
             "Battle_Coop_Auto_ClickStart"
         ]
+    },
+    "Battle_Core_Assist4_Run": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    560,
+                    210,
+                    85
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Core_Assist4_TeamElement"
+        ]
+    },
+    "Battle_Core_Assist4_TeamElement": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Core_Assist4_TeamSlot"
+        ]
+    },
+    "Battle_Core_Assist4_ElemFire": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    92,
+                    168,
+                    40,
+                    40
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_TeamSlot"
+        ]
+    },
+    "Battle_Core_Assist4_ElemWater": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    92,
+                    238,
+                    40,
+                    40
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_TeamSlot"
+        ]
+    },
+    "Battle_Core_Assist4_ElemEarth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    92,
+                    308,
+                    40,
+                    40
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_TeamSlot"
+        ]
+    },
+    "Battle_Core_Assist4_ElemWind": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    92,
+                    378,
+                    40,
+                    40
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_TeamSlot"
+        ]
+    },
+    "Battle_Core_Assist4_ElemLight": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    92,
+                    448,
+                    40,
+                    40
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_TeamSlot"
+        ]
+    },
+    "Battle_Core_Assist4_ElemDark": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    92,
+                    518,
+                    40,
+                    40
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_TeamSlot"
+        ]
+    },
+    "Battle_Core_Assist4_TeamSlot": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Core_Assist4_SupportDispatch"
+        ]
+    },
+    "Battle_Core_Assist4_Slot1": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1146,
+                    178,
+                    24,
+                    24
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_SupportDispatch"
+        ]
+    },
+    "Battle_Core_Assist4_Slot2": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1146,
+                    239,
+                    24,
+                    24
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_SupportDispatch"
+        ]
+    },
+    "Battle_Core_Assist4_Slot3": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1146,
+                    300,
+                    24,
+                    24
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_SupportDispatch"
+        ]
+    },
+    "Battle_Core_Assist4_Slot4": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1146,
+                    362,
+                    24,
+                    24
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_SupportDispatch"
+        ]
+    },
+    "Battle_Core_Assist4_Slot5": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1146,
+                    425,
+                    24,
+                    24
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_SupportDispatch"
+        ]
+    },
+    "Battle_Core_Assist4_SupportDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Core_Assist4_DetectMainGods",
+            "Battle_Core_Assist4_OpenPopupForTitan",
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_DetectMainGods": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    520,
+                    500,
+                    310,
+                    55
+                ],
+                "expected": [
+                    "阿瑞斯",
+                    "雅典娜",
+                    "德墨忒尔",
+                    "赫耳墨斯",
+                    "阿波罗",
+                    "阿尔忒弥斯",
+                    "阿耳忒弥斯"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Core_Assist4_OpenPopupForGods",
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopupForGods": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_WaitPopupForGods",
+            "Battle_Core_Assist4_OpenPopupForGods"
+        ]
+    },
+    "Battle_Core_Assist4_WaitPopupForGods": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 300,
+        "next": [
+            "Battle_Core_Assist4_PickGods",
+            "Battle_Core_Assist4_SwipeGods1"
+        ]
+    },
+    "Battle_Core_Assist4_SwipeGods1": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1050,
+                    360,
+                    40,
+                    40
+                ],
+                "end": [
+                    250,
+                    360,
+                    40,
+                    40
+                ],
+                "duration": 500
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_PickGods",
+            "Battle_Core_Assist4_SwipeGods2"
+        ]
+    },
+    "Battle_Core_Assist4_SwipeGods2": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1050,
+                    360,
+                    40,
+                    40
+                ],
+                "end": [
+                    250,
+                    360,
+                    40,
+                    40
+                ],
+                "duration": 500
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_PickGods",
+            "Battle_Core_Assist4_SwipeGods3"
+        ]
+    },
+    "Battle_Core_Assist4_SwipeGods3": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1050,
+                    360,
+                    40,
+                    40
+                ],
+                "end": [
+                    250,
+                    360,
+                    40,
+                    40
+                ],
+                "duration": 500
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_PickGods",
+            "Battle_Core_Assist4_PickFirst"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopupForTitan": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_WaitPopupForTitan",
+            "Battle_Core_Assist4_OpenPopupForTitan"
+        ]
+    },
+    "Battle_Core_Assist4_WaitPopupForTitan": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 300,
+        "next": [
+            "Battle_Core_Assist4_PickTitan",
+            "Battle_Core_Assist4_SwipeTitan1"
+        ]
+    },
+    "Battle_Core_Assist4_SwipeTitan1": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1050,
+                    360,
+                    40,
+                    40
+                ],
+                "end": [
+                    250,
+                    360,
+                    40,
+                    40
+                ],
+                "duration": 500
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_PickTitan",
+            "Battle_Core_Assist4_SwipeTitan2"
+        ]
+    },
+    "Battle_Core_Assist4_SwipeTitan2": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1050,
+                    360,
+                    40,
+                    40
+                ],
+                "end": [
+                    250,
+                    360,
+                    40,
+                    40
+                ],
+                "duration": 500
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_PickTitan",
+            "Battle_Core_Assist4_SwipeTitan3"
+        ]
+    },
+    "Battle_Core_Assist4_SwipeTitan3": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1050,
+                    360,
+                    40,
+                    40
+                ],
+                "end": [
+                    250,
+                    360,
+                    40,
+                    40
+                ],
+                "duration": 500
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_PickTitan",
+            "Battle_Core_Assist4_PickFirst"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_WaitPopup",
+            "Battle_Core_Assist4_OpenPopup"
+        ]
+    },
+    "Battle_Core_Assist4_WaitPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 300,
+        "next": [
+            "Battle_Core_Assist4_PickStrategy"
+        ]
+    },
+    "Battle_Core_Assist4_PickStrategy": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Core_Assist4_PickFirst"
+        ]
+    },
+    "Battle_Core_Assist4_PickGods": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    155,
+                    340,
+                    1050,
+                    130
+                ],
+                "order_by": "Horizontal",
+                "expected": [
+                    "劫炎",
+                    "凝冰",
+                    "砾岩",
+                    "飓风",
+                    "煌光",
+                    "幽冥"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "next": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_PickTitan": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    155,
+                    340,
+                    1050,
+                    130
+                ],
+                "order_by": "Horizontal",
+                "expected": [
+                    "红莲",
+                    "绀碧",
+                    "钢岩",
+                    "暴风",
+                    "辉煌",
+                    "宵暗"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "next": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_PickFirst": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    245,
+                    360,
+                    100,
+                    80
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_CloseIfStillOpen": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1224,
+                    86,
+                    22,
+                    24
+                ]
+            }
+        },
+        "post_delay": 550
+    },
+    "Battle_Core_Assist4_PreSortie": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Core_Assist4_CloseIfStillOpen",
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Common_ClickCancel",
+            "[JumpBack]Battle_Core_Assist4_EnsureAuto",
+            "Battle_Core_Assist4_ClickSortie"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint"
+        ]
+    },
+    "Battle_Core_Assist4_EnsureAuto": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    525,
+                    595,
+                    70,
+                    35
+                ],
+                "expected": [
+                    "OFF"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    552,
+                    604,
+                    30,
+                    22
+                ]
+            }
+        },
+        "post_delay": 350
+    },
+    "Battle_Core_Assist4_ClickSortie": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    560,
+                    210,
+                    85
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1800
+    },
+    "Battle_SoulPurify_Start": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ReportBattleResult",
+                "custom_action_param": {
+                    "label": "涤魂之仪",
+                    "reset": true
+                }
+            }
+        },
+        "next": [
+            "Battle_SoulPurify_OnSixElem",
+            "Battle_SoulPurify_StartFromSingle",
+            "Battle_SoulPurify_ClickDrawerItem",
+            "Battle_SoulPurify_OpenMenu",
+            "[JumpBack]Common_BackHome"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint"
+        ]
+    },
+    "Battle_SoulPurify_StartFromSingle": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    110,
+                    75,
+                    290,
+                    80
+                ],
+                "expected": [
+                    "涤魂之仪"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_OnSixElem",
+            "Battle_SoulPurify_OpenMenu",
+            "Battle_SoulPurify_OnSingleStage"
+        ]
+    },
+    "Battle_SoulPurify_OpenMenu": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1190,
+                    0,
+                    90,
+                    90
+                ],
+                "template": "home/menu_icon.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "next": [
+            "Battle_SoulPurify_ClickDrawerItem",
+            "Battle_SoulPurify_OpenMenu"
+        ]
+    },
+    "Battle_SoulPurify_ClickDrawerItem": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    730,
+                    100,
+                    250,
+                    520
+                ],
+                "expected": [
+                    "涤魂之仪"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "Battle_SoulPurify_AfterEnter"
+        ]
+    },
+    "Battle_SoulPurify_AfterEnter": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "timeout": 10000,
+        "next": [
+            "Battle_SoulPurify_OnSixElem",
+            "Battle_SoulPurify_OnSingleStage"
+        ]
+    },
+    "Battle_SoulPurify_OnSixElem": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_P1_Fire"
+        ]
+    },
+    "Battle_SoulPurify_OnSingleStage": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    110,
+                    75,
+                    290,
+                    80
+                ],
+                "expected": [
+                    "涤魂之仪"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_DirectLoop"
+        ]
+    },
+    "Battle_SoulPurify_DirectLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_Maniac_Direct",
+            "[JumpBack]Battle_SoulPurify_VH_Direct",
+            "Battle_SoulPurify_DirectCoopLoop"
+        ]
+    },
+    "Battle_SoulPurify_VH_Direct": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_Maniac_Direct": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_ManiacZeroCheck",
+            "Battle_SoulPurify_RunOneManiac"
+        ]
+    },
+    "Battle_SoulPurify_DirectCoopLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ZeroCheck_Direct",
+            "[JumpBack]Battle_SoulPurify_CountDirect",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_SoulPurify_ZeroCheck_Direct": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    210,
+                    210,
+                    55
+                ],
+                "expected": [
+                    "挑战次数[^1-9]*0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_SoulPurify_CountDirect": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 999,
+        "next": [
+            "Battle_SoulPurify_RunOne"
+        ]
+    },
+    "Battle_SoulPurify_LoopFire": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_StepFire",
+            "Battle_SoulPurify_LoopWater"
+        ]
+    },
+    "Battle_SoulPurify_StepFire": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    65,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitStage_Fire",
+            "Battle_SoulPurify_StepFire"
+        ]
+    },
+    "Battle_SoulPurify_WaitStage_Fire": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_FireLoop"
+        ]
+    },
+    "Battle_SoulPurify_FireLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_FireCoopLoop"
+        ]
+    },
+    "Battle_SoulPurify_VH_Fire": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_Maniac_Fire": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_ManiacZeroCheck",
+            "Battle_SoulPurify_RunOneManiac"
+        ]
+    },
+    "Battle_SoulPurify_FireCoopLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ZeroCheck_Fire",
+            "[JumpBack]Battle_SoulPurify_CountFire",
+            "Battle_SoulPurify_BackSix_Fire"
+        ]
+    },
+    "Battle_SoulPurify_ZeroCheck_Fire": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    210,
+                    210,
+                    55
+                ],
+                "expected": [
+                    "挑战次数[^1-9]*0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_BackSix_Fire"
+        ]
+    },
+    "Battle_SoulPurify_CountFire": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 999,
+        "next": [
+            "Battle_SoulPurify_RunOne"
+        ]
+    },
+    "Battle_SoulPurify_BackSix_Fire": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitSix_AfterFire",
+            "Battle_SoulPurify_BackSix_Fire"
+        ]
+    },
+    "Battle_SoulPurify_WaitSix_AfterFire": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_LoopWater"
+        ]
+    },
+    "Battle_SoulPurify_LoopWater": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_StepWater",
+            "Battle_SoulPurify_LoopEarth"
+        ]
+    },
+    "Battle_SoulPurify_StepWater": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    270,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitStage_Water",
+            "Battle_SoulPurify_StepWater"
+        ]
+    },
+    "Battle_SoulPurify_WaitStage_Water": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_WaterLoop"
+        ]
+    },
+    "Battle_SoulPurify_WaterLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_WaterCoopLoop"
+        ]
+    },
+    "Battle_SoulPurify_VH_Water": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_Maniac_Water": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_ManiacZeroCheck",
+            "Battle_SoulPurify_RunOneManiac"
+        ]
+    },
+    "Battle_SoulPurify_WaterCoopLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ZeroCheck_Water",
+            "[JumpBack]Battle_SoulPurify_CountWater",
+            "Battle_SoulPurify_BackSix_Water"
+        ]
+    },
+    "Battle_SoulPurify_ZeroCheck_Water": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    210,
+                    210,
+                    55
+                ],
+                "expected": [
+                    "挑战次数[^1-9]*0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_BackSix_Water"
+        ]
+    },
+    "Battle_SoulPurify_CountWater": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 999,
+        "next": [
+            "Battle_SoulPurify_RunOne"
+        ]
+    },
+    "Battle_SoulPurify_BackSix_Water": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitSix_AfterWater",
+            "Battle_SoulPurify_BackSix_Water"
+        ]
+    },
+    "Battle_SoulPurify_WaitSix_AfterWater": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_LoopEarth"
+        ]
+    },
+    "Battle_SoulPurify_LoopEarth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_StepEarth",
+            "Battle_SoulPurify_LoopWind"
+        ]
+    },
+    "Battle_SoulPurify_StepEarth": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    478,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitStage_Earth",
+            "Battle_SoulPurify_StepEarth"
+        ]
+    },
+    "Battle_SoulPurify_WaitStage_Earth": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_EarthLoop"
+        ]
+    },
+    "Battle_SoulPurify_EarthLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_EarthCoopLoop"
+        ]
+    },
+    "Battle_SoulPurify_VH_Earth": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_Maniac_Earth": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_ManiacZeroCheck",
+            "Battle_SoulPurify_RunOneManiac"
+        ]
+    },
+    "Battle_SoulPurify_EarthCoopLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ZeroCheck_Earth",
+            "[JumpBack]Battle_SoulPurify_CountEarth",
+            "Battle_SoulPurify_BackSix_Earth"
+        ]
+    },
+    "Battle_SoulPurify_ZeroCheck_Earth": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    210,
+                    210,
+                    55
+                ],
+                "expected": [
+                    "挑战次数[^1-9]*0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_BackSix_Earth"
+        ]
+    },
+    "Battle_SoulPurify_CountEarth": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 999,
+        "next": [
+            "Battle_SoulPurify_RunOne"
+        ]
+    },
+    "Battle_SoulPurify_BackSix_Earth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitSix_AfterEarth",
+            "Battle_SoulPurify_BackSix_Earth"
+        ]
+    },
+    "Battle_SoulPurify_WaitSix_AfterEarth": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_LoopWind"
+        ]
+    },
+    "Battle_SoulPurify_LoopWind": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_StepWind",
+            "Battle_SoulPurify_LoopLight"
+        ]
+    },
+    "Battle_SoulPurify_StepWind": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    685,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitStage_Wind",
+            "Battle_SoulPurify_StepWind"
+        ]
+    },
+    "Battle_SoulPurify_WaitStage_Wind": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_WindLoop"
+        ]
+    },
+    "Battle_SoulPurify_WindLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_WindCoopLoop"
+        ]
+    },
+    "Battle_SoulPurify_VH_Wind": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_Maniac_Wind": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_ManiacZeroCheck",
+            "Battle_SoulPurify_RunOneManiac"
+        ]
+    },
+    "Battle_SoulPurify_WindCoopLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ZeroCheck_Wind",
+            "[JumpBack]Battle_SoulPurify_CountWind",
+            "Battle_SoulPurify_BackSix_Wind"
+        ]
+    },
+    "Battle_SoulPurify_ZeroCheck_Wind": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    210,
+                    210,
+                    55
+                ],
+                "expected": [
+                    "挑战次数[^1-9]*0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_BackSix_Wind"
+        ]
+    },
+    "Battle_SoulPurify_CountWind": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 999,
+        "next": [
+            "Battle_SoulPurify_RunOne"
+        ]
+    },
+    "Battle_SoulPurify_BackSix_Wind": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitSix_AfterWind",
+            "Battle_SoulPurify_BackSix_Wind"
+        ]
+    },
+    "Battle_SoulPurify_WaitSix_AfterWind": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_LoopLight"
+        ]
+    },
+    "Battle_SoulPurify_LoopLight": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_StepLight",
+            "Battle_SoulPurify_LoopDark"
+        ]
+    },
+    "Battle_SoulPurify_StepLight": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    892,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitStage_Light",
+            "Battle_SoulPurify_StepLight"
+        ]
+    },
+    "Battle_SoulPurify_WaitStage_Light": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_LightLoop"
+        ]
+    },
+    "Battle_SoulPurify_LightLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_LightCoopLoop"
+        ]
+    },
+    "Battle_SoulPurify_VH_Light": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_Maniac_Light": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_ManiacZeroCheck",
+            "Battle_SoulPurify_RunOneManiac"
+        ]
+    },
+    "Battle_SoulPurify_LightCoopLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ZeroCheck_Light",
+            "[JumpBack]Battle_SoulPurify_CountLight",
+            "Battle_SoulPurify_BackSix_Light"
+        ]
+    },
+    "Battle_SoulPurify_ZeroCheck_Light": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    210,
+                    210,
+                    55
+                ],
+                "expected": [
+                    "挑战次数[^1-9]*0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_BackSix_Light"
+        ]
+    },
+    "Battle_SoulPurify_CountLight": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 999,
+        "next": [
+            "Battle_SoulPurify_RunOne"
+        ]
+    },
+    "Battle_SoulPurify_BackSix_Light": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitSix_AfterLight",
+            "Battle_SoulPurify_BackSix_Light"
+        ]
+    },
+    "Battle_SoulPurify_WaitSix_AfterLight": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_LoopDark"
+        ]
+    },
+    "Battle_SoulPurify_LoopDark": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_StepDark",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_SoulPurify_StepDark": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1100,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_WaitStage_Dark",
+            "Battle_SoulPurify_StepDark"
+        ]
+    },
+    "Battle_SoulPurify_WaitStage_Dark": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_DarkLoop"
+        ]
+    },
+    "Battle_SoulPurify_DarkLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_DarkCoopLoop"
+        ]
+    },
+    "Battle_SoulPurify_VH_Dark": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_Maniac_Dark": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_ManiacZeroCheck",
+            "Battle_SoulPurify_RunOneManiac"
+        ]
+    },
+    "Battle_SoulPurify_DarkCoopLoop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ZeroCheck_Dark",
+            "[JumpBack]Battle_SoulPurify_CountDark",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_SoulPurify_ZeroCheck_Dark": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    210,
+                    210,
+                    55
+                ],
+                "expected": [
+                    "挑战次数[^1-9]*0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_SoulPurify_CountDark": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 999,
+        "next": [
+            "Battle_SoulPurify_RunOne"
+        ]
+    },
+    "Battle_SoulPurify_ManiacZeroCheck": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1135,
+                    532,
+                    48,
+                    25
+                ],
+                "expected": [
+                    "0/1",
+                    "0/",
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_SoulPurify_RunOneManiac": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1095,
+                    545,
+                    125,
+                    48
+                ],
+                "expected": [
+                    "挑战"
+                ]
+            }
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "Battle_SoulPurify_InitialSupportPopup",
+            "Battle_SoulPurify_WaitPrep",
+            "Battle_SoulPurify_ManiacOutOfAP",
+            "Battle_SoulPurify_NoResourceCancel",
+            "Battle_SoulPurify_OneBattleDone"
+        ]
+    },
+    "Battle_SoulPurify_ManiacOutOfAP": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    550,
+                    45,
+                    180,
+                    55
+                ],
+                "expected": [
+                    "回复AP"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillClose"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillClose": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1180,
+                    82,
+                    28,
+                    33
+                ]
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_SoulPurify_OneBattleDone"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillBoth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillBoth_SmallZero",
+            "Battle_SoulPurify_ManiacRefillSmall_DeselectBig"
+        ]
+    },
+    "Battle_SoulPurify_AP_Before": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    490,
+                    400,
+                    85,
+                    45
+                ],
+                "expected": [
+                    "\\d+"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_SoulPurify_AP_After": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    605,
+                    400,
+                    95,
+                    45
+                ],
+                "expected": [
+                    "\\d+"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_SoulPurify_ManiacRefillBoth_SmallZero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    665,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillBoth_BigZero",
+            "Battle_SoulPurify_ManiacRefillLogBig"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillBoth_BigZero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillClose"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillBoth_BigZero",
+            "Battle_SoulPurify_ManiacRefillLogBig"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillSmall_Zero",
+            "Battle_SoulPurify_ManiacRefillSmall_DeselectBig"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillSmall_Zero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    665,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillClose"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillSmall_DeselectBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    598,
+                    240,
+                    22,
+                    22
+                ]
+            }
+        },
+        "post_delay": 300,
+        "next": [
+            "Battle_SoulPurify_ManiacRefillSmall_Pick"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillSmall_Pick": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    665,
+                    250,
+                    70,
+                    70
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_SoulPurify_ManiacRefillLogSmall"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillLogBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "MANIAC",
+                    "item": "大包活力补剂 ×1"
+                }
+            }
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillConfirm"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillLogSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "MANIAC",
+                    "item": "小支活力补剂 ×1"
+                }
+            }
+        },
+        "next": [
+            "Battle_SoulPurify_ManiacRefillConfirm"
+        ]
+    },
+    "Battle_SoulPurify_ManiacRefillConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    740,
+                    395,
+                    120,
+                    55
+                ],
+                "expected": [
+                    "使用"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 700,
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Battle_SoulPurify_VH_CloseRefillKeepGoing",
+            "Battle_SoulPurify_RunOneManiac"
+        ]
+    },
+    "Battle_SoulPurify_RunOne": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    250,
+                    200,
+                    65
+                ],
+                "expected": [
+                    "挑战"
+                ]
+            }
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "Battle_SoulPurify_InitialSupportPopup",
+            "Battle_SoulPurify_WaitPrep",
+            "Battle_SoulPurify_NoResourceCancel",
+            "Battle_SoulPurify_ZeroStop",
+            "Battle_SoulPurify_RunOne"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint"
+        ]
+    },
+    "Battle_SoulPurify_ZeroStop": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    210,
+                    210,
+                    55
+                ],
+                "expected": [
+                    "挑战次数[^1-9]*0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_SoulPurify_InitialSupportPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    245,
+                    360,
+                    100,
+                    80
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "Battle_SoulPurify_WaitPrep",
+            "Battle_SoulPurify_InitialSupportPopup"
+        ]
+    },
+    "Battle_SoulPurify_NoResourceCancel": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    380,
+                    380,
+                    520,
+                    200
+                ],
+                "expected": [
+                    "取消"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_SoulPurify_OneBattleDone"
+        ]
+    },
+    "Battle_SoulPurify_WaitPrep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    560,
+                    210,
+                    85
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Core_Assist4_Run",
+            "Battle_SoulPurify_WaitBattle"
+        ]
+    },
+    "Battle_SoulPurify_WaitBattle": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "rate_limit": 1500,
+        "timeout": 300000,
+        "next": [
+            "Battle_SoulPurify_Settlement",
+            "Battle_SoulPurify_OneBattleDone",
+            "[JumpBack]Battle_Core_Assist4_ClickSortie",
+            "[JumpBack]Battle_Core_EnableAuto",
+            "[JumpBack]Battle_SoulPurify_AllWipedSelect",
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Common_ClickCancel",
+            "Common_NetworkDisconnect"
+        ],
+        "on_error": [
+            "Common_RestartApp"
+        ]
+    },
+    "Battle_SoulPurify_AllWipedSelect": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    480,
+                    110,
+                    320,
+                    90
+                ],
+                "expected": [
+                    "全员重伤",
+                    "无法继续战斗"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    780,
+                    355,
+                    180,
+                    90
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "Battle_SoulPurify_AllWipedConfirm"
+        ]
+    },
+    "Battle_SoulPurify_AllWipedConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    490,
+                    520,
+                    300,
+                    110
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "Battle_SoulPurify_Settlement": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    40,
+                    5,
+                    220,
+                    60
+                ],
+                "expected": [
+                    "战斗结算"
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "roi": [
+                1080,
+                635,
+                195,
+                70
+            ]
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ReportBattleResult",
+                "custom_action_param": {
+                    "label": "涤魂之仪"
+                }
+            }
+        },
+        "next": [
+            "Battle_SoulPurify_ClickReturn",
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Common_ClickCancel"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint"
+        ]
+    },
+    "Battle_SoulPurify_ClickReturn": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1080,
+                    635,
+                    195,
+                    70
+                ],
+                "expected": [
+                    "返回",
+                    "退出房间"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "Battle_SoulPurify_WaitBackToStage"
+        ]
+    },
+    "Battle_SoulPurify_WaitBackToStage": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "timeout": 20000,
+        "next": [
+            "Battle_SoulPurify_OneBattleDone",
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Common_ClickCancel",
+            "[JumpBack]Battle_SoulPurify_ClickReturn"
+        ]
+    },
+    "Battle_SoulPurify_OneBattleDone": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_SoulPurify_VH_Entry": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_ChainEntry"
+        ]
+    },
+    "Battle_SoulPurify_VH_Loop": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_Count",
+            "Battle_SoulPurify_VH_Done"
+        ]
+    },
+    "Battle_SoulPurify_VH_Count": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 999,
+        "next": [
+            "Battle_SoulPurify_VH_ClickChallenge"
+        ]
+    },
+    "Battle_SoulPurify_VH_ClickChallenge": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    915,
+                    545,
+                    130,
+                    48
+                ],
+                "expected": [
+                    "挑战"
+                ]
+            }
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "Battle_SoulPurify_VH_RefillPopup",
+            "Battle_SoulPurify_VH_AfterClickSupport",
+            "Battle_SoulPurify_VH_AfterClickPrep",
+            "Battle_SoulPurify_VH_ClickChallenge"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    550,
+                    45,
+                    180,
+                    55
+                ],
+                "expected": [
+                    "回复AP"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillClose"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillClose": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1180,
+                    82,
+                    28,
+                    33
+                ]
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_SoulPurify_VH_Done"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillBoth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillBoth_SmallZero",
+            "Battle_SoulPurify_VH_RefillSmall_DeselectBig"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillBoth_SmallZero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    665,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillBoth_BigZero",
+            "Battle_SoulPurify_VH_RefillLogBig"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillBoth_BigZero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillClose"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillBoth_BigZero",
+            "Battle_SoulPurify_VH_RefillLogBig"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillSmall_Zero",
+            "Battle_SoulPurify_VH_RefillSmall_DeselectBig"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillSmall_Zero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    665,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillClose"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillSmall_DeselectBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    598,
+                    240,
+                    22,
+                    22
+                ]
+            }
+        },
+        "post_delay": 300,
+        "next": [
+            "Battle_SoulPurify_VH_RefillSmallPick"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillSmallPick": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    665,
+                    250,
+                    70,
+                    70
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_SoulPurify_VH_RefillLogSmall"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillLogBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "VERYHARD",
+                    "item": "大包活力补剂 ×1"
+                }
+            }
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillConfirm"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillLogSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "VERYHARD",
+                    "item": "小支活力补剂 ×1"
+                }
+            }
+        },
+        "next": [
+            "Battle_SoulPurify_VH_RefillConfirm"
+        ]
+    },
+    "Battle_SoulPurify_VH_RefillConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    740,
+                    395,
+                    120,
+                    55
+                ],
+                "expected": [
+                    "使用"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 700,
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Battle_SoulPurify_VH_CloseRefillKeepGoing",
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_VH_CloseRefillKeepGoing": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    550,
+                    45,
+                    180,
+                    55
+                ],
+                "expected": [
+                    "回复AP"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1180,
+                    82,
+                    28,
+                    33
+                ]
+            }
+        },
+        "post_delay": 550
+    },
+    "Battle_SoulPurify_VH_AfterClickSupport": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    245,
+                    360,
+                    100,
+                    80
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "Battle_SoulPurify_VH_AfterClickPrep",
+            "Battle_SoulPurify_VH_AfterClickSupport"
+        ]
+    },
+    "Battle_SoulPurify_VH_AfterClickPrep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    560,
+                    210,
+                    85
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_VH_EnsureChainOff",
+            "[JumpBack]Battle_SoulPurify_VH_DoOneBattle",
+            "Battle_SoulPurify_VH_Loop"
+        ]
+    },
+    "Battle_SoulPurify_VH_EnsureChainOff": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    715,
+                    595,
+                    70,
+                    35
+                ],
+                "expected": [
+                    "OFF"
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    738,
+                    605,
+                    28,
+                    20
+                ]
+            }
+        },
+        "post_delay": 350
+    },
+    "Battle_SoulPurify_VH_DoOneBattle": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    560,
+                    210,
+                    85
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Core_Assist4_Run"
+        ]
+    },
+    "Battle_SoulPurify_VH_Done": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_SoulPurify_VH_ChainEntry": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    915,
+                    545,
+                    130,
+                    48
+                ],
+                "expected": [
+                    "挑战"
+                ]
+            }
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "Battle_SoulPurify_VH_RefillPopup",
+            "Battle_SoulPurify_VH_ChainSupport",
+            "Battle_SoulPurify_VH_ChainPrep",
+            "Battle_SoulPurify_VH_ChainEntry"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainSupport": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    245,
+                    360,
+                    100,
+                    80
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "Battle_SoulPurify_VH_ChainPrep",
+            "Battle_SoulPurify_VH_ChainSupport"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainPrep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    560,
+                    210,
+                    85
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
+            "Battle_SoulPurify_VH_ChainSyncAP",
+            "Battle_SoulPurify_VH_ChainAfterSettings"
+        ]
+    },
+    "Battle_SoulPurify_VH_EnsureChainOn": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    715,
+                    595,
+                    70,
+                    35
+                ],
+                "expected": [
+                    "OFF"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    738,
+                    605,
+                    28,
+                    20
+                ]
+            }
+        },
+        "post_delay": 550
+    },
+    "Battle_SoulPurify_VH_ChainSyncAP": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    795,
+                    595,
+                    85,
+                    38
+                ],
+                "expected": [
+                    "设置"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 650,
+        "next": [
+            "Battle_SoulPurify_VH_ChainWaitSettings",
+            "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
+            "Battle_SoulPurify_VH_ChainSyncAP"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainWaitSettings": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    60,
+                    200,
+                    50
+                ],
+                "expected": [
+                    "自动连战设置"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_ChainCountAlreadyMatch",
+            "Battle_SoulPurify_VH_ChainFocusCount"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainCountAlreadyMatch": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    565,
+                    210,
+                    150,
+                    50
+                ],
+                "expected": [
+                    "^300$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_ChainRetryDispatch"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainFocusCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    600,
+                    224,
+                    80,
+                    24
+                ]
+            }
+        },
+        "post_delay": 250,
+        "next": [
+            "Battle_SoulPurify_VH_ChainClearCount"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainClearCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": [
+                    8,
+                    8,
+                    8,
+                    8
+                ]
+            }
+        },
+        "post_delay": 200,
+        "next": [
+            "Battle_SoulPurify_VH_ChainInputCount"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainInputCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "InputText",
+            "param": {
+                "input_text": "300"
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_SoulPurify_VH_ChainRetryDispatch"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainRetryDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_ChainAPDispatch"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainRetry_TurnOn": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    494,
+                    373,
+                    26,
+                    26
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        180,
+                        130,
+                        20
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        230,
+                        120
+                    ]
+                ],
+                "count": 30
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    498,
+                    377,
+                    18,
+                    18
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_SoulPurify_VH_ChainAPDispatch"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainRetry_TurnOff": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    494,
+                    373,
+                    26,
+                    26
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        180,
+                        130,
+                        20
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        230,
+                        120
+                    ]
+                ],
+                "count": 30
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    498,
+                    377,
+                    18,
+                    18
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_SoulPurify_VH_ChainAPDispatch"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainAPDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_ChainAP_TurnOff",
+            "Battle_SoulPurify_VH_ChainSettingsConfirm"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainAP_TurnOn": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    494,
+                    439,
+                    26,
+                    26
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        180,
+                        130,
+                        20
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        230,
+                        120
+                    ]
+                ],
+                "count": 30
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    498,
+                    442,
+                    18,
+                    18
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_SoulPurify_VH_ChainSettingsConfirm"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainAP_TurnOff": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    494,
+                    439,
+                    26,
+                    26
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        180,
+                        130,
+                        20
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        230,
+                        120
+                    ]
+                ],
+                "count": 30
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    498,
+                    442,
+                    18,
+                    18
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_SoulPurify_VH_ChainSettingsConfirm"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainSettingsConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    690,
+                    580,
+                    185,
+                    55
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 550,
+        "next": [
+            "Battle_SoulPurify_VH_ChainAfterSettings"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainAfterSettings": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Core_Assist4_Run",
+            "Battle_SoulPurify_VH_ChainWaitEnd"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainWaitEnd": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MonitorChainBattle",
+                "custom_action_param": {
+                    "label": "涤魂之仪连战"
+                }
+            }
+        },
+        "on_error": [
+            "Common_ErrorFeedbackHint"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainOutOfAP": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    300,
+                    180,
+                    680,
+                    320
+                ],
+                "expected": [
+                    "体力不足",
+                    "AP不足",
+                    "活力不足",
+                    "连战已结束",
+                    "连战终止",
+                    "已终止",
+                    "无法继续"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_SoulPurify_VH_ChainEndConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    380,
+                    380,
+                    520,
+                    260
+                ],
+                "expected": [
+                    "确认",
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800
+    },
+    "Battle_SoulPurify_P1_Fire": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_M_EnterFire",
+            "Battle_SoulPurify_P1_Water"
+        ]
+    },
+    "Battle_SoulPurify_M_EnterFire": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    65,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitFire",
+            "Battle_SoulPurify_M_EnterFire"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitFire": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_Maniac_Fire",
+            "Battle_SoulPurify_M_BackFire"
+        ]
+    },
+    "Battle_SoulPurify_M_BackFire": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitSixFire",
+            "Battle_SoulPurify_M_BackFire"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitSixFire": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_P1_Water"
+        ]
+    },
+    "Battle_SoulPurify_P1_Water": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_M_EnterWater",
+            "Battle_SoulPurify_P1_Earth"
+        ]
+    },
+    "Battle_SoulPurify_M_EnterWater": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    270,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitWater",
+            "Battle_SoulPurify_M_EnterWater"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitWater": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_Maniac_Water",
+            "Battle_SoulPurify_M_BackWater"
+        ]
+    },
+    "Battle_SoulPurify_M_BackWater": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitSixWater",
+            "Battle_SoulPurify_M_BackWater"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitSixWater": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_P1_Earth"
+        ]
+    },
+    "Battle_SoulPurify_P1_Earth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_M_EnterEarth",
+            "Battle_SoulPurify_P1_Wind"
+        ]
+    },
+    "Battle_SoulPurify_M_EnterEarth": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    478,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitEarth",
+            "Battle_SoulPurify_M_EnterEarth"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitEarth": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_Maniac_Earth",
+            "Battle_SoulPurify_M_BackEarth"
+        ]
+    },
+    "Battle_SoulPurify_M_BackEarth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitSixEarth",
+            "Battle_SoulPurify_M_BackEarth"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitSixEarth": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_P1_Wind"
+        ]
+    },
+    "Battle_SoulPurify_P1_Wind": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_M_EnterWind",
+            "Battle_SoulPurify_P1_Light"
+        ]
+    },
+    "Battle_SoulPurify_M_EnterWind": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    685,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitWind",
+            "Battle_SoulPurify_M_EnterWind"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitWind": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_Maniac_Wind",
+            "Battle_SoulPurify_M_BackWind"
+        ]
+    },
+    "Battle_SoulPurify_M_BackWind": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitSixWind",
+            "Battle_SoulPurify_M_BackWind"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitSixWind": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_P1_Light"
+        ]
+    },
+    "Battle_SoulPurify_P1_Light": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_M_EnterLight",
+            "Battle_SoulPurify_P1_Dark"
+        ]
+    },
+    "Battle_SoulPurify_M_EnterLight": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    892,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitLight",
+            "Battle_SoulPurify_M_EnterLight"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitLight": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_Maniac_Light",
+            "Battle_SoulPurify_M_BackLight"
+        ]
+    },
+    "Battle_SoulPurify_M_BackLight": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitSixLight",
+            "Battle_SoulPurify_M_BackLight"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitSixLight": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_P1_Dark"
+        ]
+    },
+    "Battle_SoulPurify_P1_Dark": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_M_EnterDark",
+            "Battle_SoulPurify_P2_VH"
+        ]
+    },
+    "Battle_SoulPurify_M_EnterDark": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1100,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitDark",
+            "Battle_SoulPurify_M_EnterDark"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitDark": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_Maniac_Dark",
+            "Battle_SoulPurify_M_BackDark"
+        ]
+    },
+    "Battle_SoulPurify_M_BackDark": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_M_WaitSixDark",
+            "Battle_SoulPurify_M_BackDark"
+        ]
+    },
+    "Battle_SoulPurify_M_WaitSixDark": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_P2_VH"
+        ]
+    },
+    "Battle_SoulPurify_P2_VH": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_VH_EnterFire",
+            "Battle_SoulPurify_VH_EnterWater",
+            "Battle_SoulPurify_VH_EnterEarth",
+            "Battle_SoulPurify_VH_EnterWind",
+            "Battle_SoulPurify_VH_EnterLight",
+            "Battle_SoulPurify_VH_EnterDark",
+            "Battle_SoulPurify_LoopFire"
+        ]
+    },
+    "Battle_SoulPurify_VH_EnterFire": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    65,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_VH_WaitStage",
+            "Battle_SoulPurify_VH_EnterFire"
+        ]
+    },
+    "Battle_SoulPurify_VH_EnterWater": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    270,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_VH_WaitStage",
+            "Battle_SoulPurify_VH_EnterWater"
+        ]
+    },
+    "Battle_SoulPurify_VH_EnterEarth": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    478,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_VH_WaitStage",
+            "Battle_SoulPurify_VH_EnterEarth"
+        ]
+    },
+    "Battle_SoulPurify_VH_EnterWind": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    685,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_VH_WaitStage",
+            "Battle_SoulPurify_VH_EnterWind"
+        ]
+    },
+    "Battle_SoulPurify_VH_EnterLight": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    892,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_VH_WaitStage",
+            "Battle_SoulPurify_VH_EnterLight"
+        ]
+    },
+    "Battle_SoulPurify_VH_EnterDark": {
+        "enabled": false,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 350,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1100,
+                    240,
+                    115,
+                    310
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_VH_WaitStage",
+            "Battle_SoulPurify_VH_EnterDark"
+        ]
+    },
+    "Battle_SoulPurify_VH_WaitStage": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1100,
+                    115,
+                    150,
+                    45
+                ],
+                "expected": [
+                    "EXTREME"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_VH_RunOnce",
+            "Battle_SoulPurify_VH_BackSix"
+        ]
+    },
+    "Battle_SoulPurify_VH_RunOnce": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_SoulPurify_VH_Entry"
+        ]
+    },
+    "Battle_SoulPurify_VH_BackSix": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    24,
+                    20,
+                    56,
+                    36
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_SoulPurify_VH_WaitSix",
+            "Battle_SoulPurify_VH_BackSix"
+        ]
+    },
+    "Battle_SoulPurify_VH_WaitSix": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    50,
+                    430,
+                    150,
+                    150
+                ],
+                "template": "battle/soul_purify_six_fire.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_SoulPurify_LoopFire"
+        ]
     }
 }
