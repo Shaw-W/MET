@@ -122,6 +122,10 @@ def main() -> int:
     if license_file.exists():
         shutil.copy2(license_file, INSTALL_DIR / "LICENSE")
 
+    license_short = ASSETS_DIR / "LICENSE_SHORT.md"
+    if license_short.exists():
+        shutil.copy2(license_short, INSTALL_DIR / "LICENSE_SHORT.md")
+
     logo = ASSETS_DIR / "logo.png"
     if logo.exists():
         shutil.copy2(logo, INSTALL_DIR / "logo.png")
