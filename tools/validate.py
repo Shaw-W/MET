@@ -16,8 +16,6 @@ BILIBILI_PIPELINE_DIR = ASSETS_DIR / "resource" / "bilibili" / "pipeline"
 WIN32_PIPELINE_DIR = ASSETS_DIR / "resource" / "win32" / "pipeline"
 
 FORBIDDEN_TOP_KEYS = {
-    "mirrorchyan_rid",
-    "mirrorchyan_multiplatform",
     "custom_title",
 }
 

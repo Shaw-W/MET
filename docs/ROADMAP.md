@@ -42,9 +42,9 @@
 - [x] 编写模块化 Pipeline 骨架文件（`startup.json`、`common.json`、`daily.json`、`battle.json`、`activity.json`）
 - [x] 编写 `tools/configure.py`（本地开发一键拉取 Windows 版 MaaFramework、MXU 与 OCR 模型）
 - [x] 编写 `tools/install.py`（本地与 CI 共用的 Windows 组装脚本，自动注入版本号）
-- [x] 编写 `tools/validate.py`（JSON 语法、PI V2 协议与无 MirrorChyan 校验、Pipeline 节点引用校验）
+- [x] 编写 `tools/validate.py`（JSON 语法、PI V2 协议与废弃字段校验、Pipeline 节点引用校验）
 - [x] 编写 `.github/workflows/ci.yml`（PR / Push 自动静态校验）
-- [x] 编写 `.github/workflows/release.yml`（无 MirrorChyan，Windows `x86_64` 自动拉取 MaaFW + MXU + OCR 并打包发布至 GitHub Releases）
+- [x] 编写 `.github/workflows/release.yml`（Windows `x86_64` 自动拉取 MaaFW + MXU + OCR 并打包发布至 GitHub Releases，发布后触发 MirrorChyan 分发与更新日志同步）
 - [x] **里程碑验收**：推送到 GitHub 后 CI 成功产出 `MET-win-x86_64-*.zip`（已完成首次打包绿灯与分支保护）
 
 ### Phase 2：核心通用能力与每日日常

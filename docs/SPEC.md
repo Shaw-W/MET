@@ -15,7 +15,7 @@ MET 是面向《悠久之树》的新一代自动化助手，参考 [MAATree](ht
 | 前端 GUI | [MXU (MaaFramework Next UI)](https://github.com/MaaXYZ/MXU) | Latest Release | Tauri + React + TypeScript 通用客户端（仅打包 Windows `x86_64`） |
 | 逻辑实现 | **Pipeline JSON + 轻量 Go 单文件服务** | 零外部运行时依赖 | 核心流程为纯 Pipeline JSON，配合静态编译的 `agent/met-service.exe` 处理 PC 前置启动、卡死重启与未来 Custom Agent 扩展；不引入 Python 运行时 |
 | 目标平台与服区 | Windows (`x86_64`) / 官服 + B服 | ADB + Win32 | 支持安卓模拟器（ADB）与 PC 桌面端（Win32） |
-| 自动化打包 | GitHub Actions | `win-x86_64` 自动组装 | 仅发布至 GitHub Actions Artifacts / GitHub Releases，不含 MirrorChyan |
+| 自动化打包 | GitHub Actions | `win-x86_64` 自动组装 | 发布至 GitHub Actions Artifacts / GitHub Releases，并同步 Release 产物至 MirrorChyan |
 
 ---
 
@@ -75,7 +75,7 @@ MET-win-x86_64-<version>/
 1. **必须声明协议版本**：顶层必须包含 `"interface_version": 2`。
 2. **严格标准 JSON**：不允许包含 `//` 或 `/* */` 注释及尾随逗号，必须通过 MaaFramework 官方 `interface.schema.json` 校验。
 3. **禁止遗留与无关字段**：
-   - **严禁包含** `mirrorchyan_rid`、`mirrorchyan_multiplatform` 等 MirrorChyan 字段。
+   - MirrorChyan 更新配置使用 `mirrorchyan_rid` 和 `mirrorchyan_multiplatform`，与分发工作流的 RID 和平台参数保持一致。
    - **严禁包含** MFAAvalonia / PI V1 专属字段（如 `custom_title`），窗口标题与显示名统一使用 PI V2 的 `name`、`label`、`title` 字段。
 4. **版本号管理**：开发态 `version` 占位符为 `"dev"` 或 `"0.0.0"`，由 `tools/install.py` 在打包时根据 Git Tag / Commit 自动注入。
 5. **控制器配置**：
@@ -111,8 +111,9 @@ MET-win-x86_64-<version>/
 
 ## 4. CI/CD 自动打包规范
 
-1. **移除 MirrorChyan 流水线**：
-   - 仓库中**不创建、不保留**任何 `mirrorchyan_release.yml`、`MirrorChyan/uploading-action` 步骤或相关 Secrets。
+1. **MirrorChyan 分发流水线**：
+   - GitHub Release 产物发布完成后，触发独立的 `mirrorchyan_release.yml` 与 `mirrorchyan_release_note.yml` 同步产物和更新日志；编辑 Release 时同步更新日志，两个工作流均支持手动指定 tag。
+   - 上传令牌配置为 Actions Secret `MirrorChyanUploadToken`，不得写入源码或日志。
 2. **自动拉取上游组件**：
    - 在 GitHub Actions 中支持通过环境变量固定或自动拉取最新版本的：
      - `MaaXYZ/MaaFramework`（提取 `bin/` 至产物 `maafw/`）
@@ -131,7 +132,7 @@ MET-win-x86_64-<version>/
 | 编号 | 限制项 | 具体要求 |
 | --- | --- | --- |
 | C-01 | **合规与非侵入原则** | 严禁读取、修改、注入游戏内存/进程/本地存档或抓包改包；仅允许通过 MaaFramework 的图像识别与模拟输入与游戏 UI 交互。 |
-| C-02 | **零 MirrorChyan 耦合** | 不引入 MirrorChyan 工作流、不写入 `mirrorchyan_*` 字段、不在文档中引导配置 MirrorChyan。 |
+| C-02 | **MirrorChyan 分发配置一致** | 客户端 RID 与分发工作流保持一致，Windows `x86_64` 包按 `win` / `x86_64` 上传，上传令牌仅通过 Actions Secret 配置。 |
 | C-03 | **纯 MXU + PI V2 架构** | 不引入 MFAAvalonia、MaaPiCli 专用变通逻辑或 PI V1 废弃语法；所有 UI 展示与配置均通过标准 PI V2 声明。 |
 | C-04 | **无硬编码本地路径** | 禁止在 Pipeline、脚本或配置中写死开发者本机绝对路径（如 `D:\...`、`C:\Users\...`）；统一使用 `{PROJECT_DIR}` 或相对路径。 |
 | C-05 | **仓库体积控制** | 禁止将 `maafw/` 动态库、`mxu.exe`、OCR 模型大文件、日志文件、本地调试截图提交到 Git（须在 `.gitignore` 中严格排除）。 |

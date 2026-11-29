@@ -5,6 +5,8 @@
     "title": "MET - 悠久之树助手",
     "icon": "logo.png",
     "version": "0.0.0-dev",
+    "mirrorchyan_rid": "MET",
+    "mirrorchyan_multiplatform": true,
     "github": "https://github.com/Shaw-W/MET",
     "license": "LICENSE_SHORT.md",
     "description": "MET 悠久之树自动化助手，基于 MaaFramework 开发。",

@@ -7,7 +7,7 @@ description: >-
 
 # MET 发布（Release）标准流程
 
-MET 仅打包 Windows `x86_64`（MaaFramework + MXU + OCR），通过 GitHub Actions 自动发布至 GitHub Releases，**不包含任何 MirrorChyan 步骤**。
+MET 仅打包 Windows `x86_64`（MaaFramework + MXU + OCR），通过 GitHub Actions 自动发布至 GitHub Releases，发布完成后触发独立工作流将产物与更新日志同步至 MirrorChyan。
 
 ## 1. 发布前检查
 
@@ -18,7 +18,8 @@ MET 仅打包 Windows `x86_64`（MaaFramework + MXU + OCR），通过 GitHub Act
 2. 检查 `assets/interface.json`：
    - `"interface_version": 2`
    - `"github": "https://github.com/Shaw-W/MET"`
-   - 不含 `mirrorchyan_*` 或 `custom_title` 字段。
+   - `mirrorchyan_rid` 与分发工作流的 RID 一致，`mirrorchyan_multiplatform` 为 `true`；不含 `custom_title` 字段。
+   - 发布仓库已配置 Actions Secret `MirrorChyanUploadToken`，不得读取或输出令牌明文。
 3. 按需更新 `docs/ROADMAP.md` 中的进度勾选状态。
 
 ## 2. 版本号规则
