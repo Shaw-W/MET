@@ -755,6 +755,9 @@ func (a *SetSweepCountAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bo
 	if err != nil || target < 1 {
 		target = 1
 	}
+	if target > 60 {
+		target = 60
+	}
 
 	tasker := ctx.GetTasker()
 	ctrl := tasker.GetController()

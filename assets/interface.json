@@ -2485,7 +2485,7 @@
         "ZiweiSweepCount": {
             "type": "select",
             "label": "扫荡次数",
-            "description": "默认使用弹窗初始 MAX（清空当前全部可用体力），也可选择「自定义次数」填写 1~999 任意次数",
+            "description": "默认使用弹窗初始 MAX（清空当前体力，单次上限 60 次），也可选择「自定义次数」填写 1~60 任意次数",
             "default_case": "Max",
             "cases": [
                 {
@@ -2697,16 +2697,16 @@
         },
         "ZiweiSweepCustomCount": {
             "type": "input",
-            "label": "自定义扫荡次数（1 ~ 999）",
-            "description": "自动在扫荡弹窗中调整至指定次数；若当前体力可扫上限小于填写值，则按最大可扫次数执行",
+            "label": "自定义扫荡次数（1 ~ 60）",
+            "description": "自动在扫荡弹窗中逐次点击调整至指定次数（单次扫荡上限 60 次；若当前体力可扫上限小于填写值，则按最大可扫次数执行）",
             "inputs": [
                 {
                     "name": "SweepCount",
                     "label": "扫荡次数",
                     "default": "1",
                     "pipeline_type": "string",
-                    "verify": "^([1-9]|[1-9][0-9]{1,2})$",
-                    "pattern_msg": "请填写 1 ~ 999 之间的整数"
+                    "verify": "^([1-9]|[1-5][0-9]|60)$",
+                    "pattern_msg": "请填写 1 ~ 60 之间的整数（游戏单次扫荡上限为 60 次）"
                 }
             ],
             "pipeline_override": {
