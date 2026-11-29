@@ -165,6 +165,8 @@ jobs:
           name: MET ${{ needs.meta.outputs.tag }}
           prerelease: ${{ needs.meta.outputs.is_prerelease == 'true' }}
           generate_release_notes: true
+          body: |
+            [已有 Mirror酱 CDK？前往 Mirror酱 高速下载](https://mirrorchyan.com/zh/projects?rid=MET)
           files: dist/${{ env.ARCHIVE_NAME }}
 
       - name: Trigger MirrorChyanUploading

@@ -172,6 +172,16 @@
             ]
         },
         {
+            "name": "BattleZiwei",
+            "label": "紫微星垣讨伐战",
+            "description": "自动进入「紫微星垣」，按所选星垣与关卡自动分流：I/II/III/V/VI 走扫荡（可配次数与开局补体），VII/VIII 走游戏内置系统连战（含 4.0 编队/智能支援/连战监控）",
+            "entry": "Battle_Ziwei_Start",
+            "option": [
+                "ZiweiStarBoss",
+                "ZiweiTargetStage"
+            ]
+        },
+        {
             "name": "ClaimRewards",
             "label": "领取奖励",
             "description": "收尾清红点：一键领取邮件、任务（日常/主线/成就）、探求者之书/器灵讨伐书及探求者手记奖励",
@@ -2276,6 +2286,443 @@
                     }
                 }
             ]
+        },
+        "ZiweiStarBoss": {
+            "type": "select",
+            "label": "目标星垣",
+            "description": "选择要进入的紫微星垣首领（对应火/水/土/风/光/暗六属性）",
+            "default_case": "Dark",
+            "cases": [
+                {
+                    "name": "Fire",
+                    "label": "火 · 贪狼",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SelectTarget": {
+                            "next": [
+                                "Battle_Ziwei_EnterFire"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Water",
+                    "label": "水 · 文曲",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SelectTarget": {
+                            "next": [
+                                "Battle_Ziwei_EnterWater"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Earth",
+                    "label": "土 · 巨门",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SelectTarget": {
+                            "next": [
+                                "Battle_Ziwei_EnterEarth"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Wind",
+                    "label": "风 · 禄存",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SelectTarget": {
+                            "next": [
+                                "Battle_Ziwei_EnterWind"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Light",
+                    "label": "光 · 武曲",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SelectTarget": {
+                            "next": [
+                                "Battle_Ziwei_EnterLight"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Dark",
+                    "label": "暗 · 廉贞",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SelectTarget": {
+                            "next": [
+                                "Battle_Ziwei_EnterDark"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "ZiweiTargetStage": {
+            "type": "select",
+            "label": "目标关卡",
+            "description": "带扫荡的关卡（I/II/III/V/VI）仅走扫荡；不带扫荡的关卡（VII/VIII）自动走系统连战；未解锁关卡将自动安全跳过",
+            "default_case": "Stage6",
+            "cases": [
+                {
+                    "name": "Stage1",
+                    "label": "I（10 AP · 扫荡）",
+                    "option": [
+                        "ZiweiSweepCount",
+                        "ZiweiAutoRefill"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Ziwei_DispatchStage": {
+                            "next": [
+                                "Battle_Ziwei_Stage1_Entry"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Stage2",
+                    "label": "II（20 AP · 扫荡）",
+                    "option": [
+                        "ZiweiSweepCount",
+                        "ZiweiAutoRefill"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Ziwei_DispatchStage": {
+                            "next": [
+                                "Battle_Ziwei_Stage2_Entry"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Stage3",
+                    "label": "III（30 AP · 扫荡）",
+                    "option": [
+                        "ZiweiSweepCount",
+                        "ZiweiAutoRefill"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Ziwei_DispatchStage": {
+                            "next": [
+                                "Battle_Ziwei_Stage3_Entry"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Stage5",
+                    "label": "V（40 AP · 扫荡）",
+                    "option": [
+                        "ZiweiSweepCount",
+                        "ZiweiAutoRefill"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Ziwei_DispatchStage": {
+                            "next": [
+                                "Battle_Ziwei_Stage5_Entry"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Stage6",
+                    "label": "VI（40 AP · 扫荡）",
+                    "option": [
+                        "ZiweiSweepCount",
+                        "ZiweiAutoRefill"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Ziwei_DispatchStage": {
+                            "next": [
+                                "Battle_Ziwei_Stage6_Entry"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Stage7",
+                    "label": "VII（30 AP · 系统连战）",
+                    "option": [
+                        "ZiweiChainCount",
+                        "ZiweiChainRetryOnLose",
+                        "ZiweiAutoRefill",
+                        "BattleTeamElement",
+                        "BattleTeamSlot",
+                        "BattleSupportStrategy"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Ziwei_DispatchStage": {
+                            "next": [
+                                "Battle_Ziwei_Stage7_Entry"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Stage8",
+                    "label": "VIII（30 AP · 系统连战）",
+                    "option": [
+                        "ZiweiChainCount",
+                        "ZiweiChainRetryOnLose",
+                        "ZiweiAutoRefill",
+                        "BattleTeamElement",
+                        "BattleTeamSlot",
+                        "BattleSupportStrategy"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Ziwei_DispatchStage": {
+                            "next": [
+                                "Battle_Ziwei_Stage8_Entry"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "ZiweiSweepCount": {
+            "type": "select",
+            "label": "扫荡次数",
+            "description": "默认使用弹窗初始 MAX（清空当前全部可用体力），也可选择「自定义次数」填写 1~999 任意次数",
+            "default_case": "Max",
+            "cases": [
+                {
+                    "name": "Max",
+                    "label": "最大（清空当前体力）",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SweepCountDispatch": {
+                            "next": [
+                                "Battle_Ziwei_SweepLog"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Custom",
+                    "label": "自定义次数",
+                    "option": [
+                        "ZiweiSweepCustomCount"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Ziwei_SweepCountDispatch": {
+                            "next": [
+                                "Battle_Ziwei_SweepSetCustom"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "ZiweiChainCount": {
+            "type": "input",
+            "label": "系统连战次数（1 ~ 300）",
+            "description": "写入游戏内「自动连战设置」的目标连战次数（最小 1，最大 300；填 300 配合不自动补体即为刷空当前体力）",
+            "inputs": [
+                {
+                    "name": "ChainCount",
+                    "label": "连战次数",
+                    "default": "300",
+                    "pipeline_type": "string",
+                    "verify": "^([1-9]|[1-9][0-9]|[12][0-9]{2}|300)$",
+                    "pattern_msg": "请填写 1 ~ 300 之间的整数"
+                }
+            ],
+            "pipeline_override": {
+                "Battle_Ziwei_ChainCountAlreadyMatch": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "roi": [
+                                565,
+                                210,
+                                150,
+                                50
+                            ],
+                            "expected": [
+                                "^{ChainCount}$"
+                            ]
+                        }
+                    }
+                },
+                "Battle_Ziwei_ChainInputCount": {
+                    "action": {
+                        "type": "InputText",
+                        "param": {
+                            "input_text": "{ChainCount}"
+                        }
+                    }
+                }
+            }
+        },
+        "ZiweiChainRetryOnLose": {
+            "type": "select",
+            "label": "战败后自动开启再战",
+            "description": "同步勾选/取消游戏内「自动连战设置」中的「战败后自动开启再战」",
+            "default_case": "Keep",
+            "cases": [
+                {
+                    "name": "Keep",
+                    "label": "保持游戏内原设置",
+                    "pipeline_override": {
+                        "Battle_Ziwei_ChainRetryDispatch": {
+                            "next": [
+                                "Battle_Ziwei_ChainAPDispatch"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "On",
+                    "label": "开启",
+                    "pipeline_override": {
+                        "Battle_Ziwei_ChainRetryDispatch": {
+                            "next": [
+                                "Battle_Ziwei_ChainRetry_TurnOn",
+                                "Battle_Ziwei_ChainAPDispatch"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Off",
+                    "label": "关闭",
+                    "pipeline_override": {
+                        "Battle_Ziwei_ChainRetryDispatch": {
+                            "next": [
+                                "Battle_Ziwei_ChainRetry_TurnOff",
+                                "Battle_Ziwei_ChainAPDispatch"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "ZiweiAutoRefill": {
+            "type": "select",
+            "label": "体力不足自动补体",
+            "description": "仅使用活力补剂（小支+50AP / 大包+100AP，绝不使用绚晶石）；扫荡最多开局补 1 次，系统连战会同步勾选游戏内「AP不足时自动使用道具」",
+            "default_case": "Disabled",
+            "cases": [
+                {
+                    "name": "Disabled",
+                    "label": "不自动补体（体力不足则停止）",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SweepRefillPopup": {
+                            "next": [
+                                "Battle_Ziwei_SweepRefillClose"
+                            ]
+                        },
+                        "Battle_Ziwei_ChainRefillPopup": {
+                            "next": [
+                                "Battle_Ziwei_ChainRefillClose"
+                            ]
+                        },
+                        "Battle_Ziwei_ChainAPDispatch": {
+                            "next": [
+                                "Battle_Ziwei_ChainAP_TurnOff",
+                                "Battle_Ziwei_ChainSettingsConfirm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "BothPotions",
+                    "label": "优先小支，不足用大包",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SweepRefillPopup": {
+                            "next": [
+                                "Battle_Ziwei_SweepRefillBoth"
+                            ]
+                        },
+                        "Battle_Ziwei_ChainRefillPopup": {
+                            "next": [
+                                "Battle_Ziwei_ChainRefillBoth"
+                            ]
+                        },
+                        "Battle_Ziwei_ChainAPDispatch": {
+                            "next": [
+                                "Battle_Ziwei_ChainAP_TurnOn",
+                                "Battle_Ziwei_ChainSettingsConfirm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "BigPotion",
+                    "label": "仅大包活力补剂（+100 AP）",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SweepRefillPopup": {
+                            "next": [
+                                "Battle_Ziwei_SweepRefillBig"
+                            ]
+                        },
+                        "Battle_Ziwei_ChainRefillPopup": {
+                            "next": [
+                                "Battle_Ziwei_ChainRefillBig"
+                            ]
+                        },
+                        "Battle_Ziwei_ChainAPDispatch": {
+                            "next": [
+                                "Battle_Ziwei_ChainAP_TurnOn",
+                                "Battle_Ziwei_ChainSettingsConfirm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "SmallPotion",
+                    "label": "仅小支活力补剂（+50 AP）",
+                    "pipeline_override": {
+                        "Battle_Ziwei_SweepRefillPopup": {
+                            "next": [
+                                "Battle_Ziwei_SweepRefillSmall"
+                            ]
+                        },
+                        "Battle_Ziwei_ChainRefillPopup": {
+                            "next": [
+                                "Battle_Ziwei_ChainRefillSmall"
+                            ]
+                        },
+                        "Battle_Ziwei_ChainAPDispatch": {
+                            "next": [
+                                "Battle_Ziwei_ChainAP_TurnOn",
+                                "Battle_Ziwei_ChainSettingsConfirm"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "ZiweiSweepCustomCount": {
+            "type": "input",
+            "label": "自定义扫荡次数（1 ~ 999）",
+            "description": "自动在扫荡弹窗中调整至指定次数；若当前体力可扫上限小于填写值，则按最大可扫次数执行",
+            "inputs": [
+                {
+                    "name": "SweepCount",
+                    "label": "扫荡次数",
+                    "default": "1",
+                    "pipeline_type": "string",
+                    "verify": "^([1-9]|[1-9][0-9]{1,2})$",
+                    "pattern_msg": "请填写 1 ~ 999 之间的整数"
+                }
+            ],
+            "pipeline_override": {
+                "Battle_Ziwei_SweepSetCustom": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "SetSweepCount",
+                            "custom_action_param": {
+                                "target": "{SweepCount}",
+                                "num_node": "Battle_Ziwei_SweepCurrentNum"
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

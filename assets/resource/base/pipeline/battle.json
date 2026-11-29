@@ -7558,5 +7558,1944 @@
         "next": [
             "Battle_SoulPurify_LoopFire"
         ]
+    },
+    "Battle_Ziwei_Start": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ReportBattleResult",
+                "custom_action_param": {
+                    "reset": true
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_OnStageList",
+            "Battle_Ziwei_OnSixScreen",
+            "Battle_Ziwei_ClickDrawerItem",
+            "Battle_Ziwei_OpenMenu",
+            "[JumpBack]Common_BackHome"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Ziwei_OpenMenu": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1190,
+                    0,
+                    90,
+                    90
+                ],
+                "template": "home/menu_icon.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 550,
+        "next": [
+            "Battle_Ziwei_ClickDrawerItem",
+            "Battle_Ziwei_OpenMenu"
+        ]
+    },
+    "Battle_Ziwei_ClickDrawerItem": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    770,
+                    200,
+                    180,
+                    65
+                ],
+                "expected": [
+                    "紫微星垣"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_Ziwei_OnSixScreen",
+            "Battle_Ziwei_OnStageList",
+            "Battle_Ziwei_ClickDrawerItem"
+        ]
+    },
+    "Battle_Ziwei_OnSixScreen": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    20,
+                    610,
+                    320,
+                    95
+                ],
+                "expected": [
+                    "紫微星垣"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SelectTarget"
+        ]
+    },
+    "Battle_Ziwei_SelectTarget": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_EnterFire"
+        ]
+    },
+    "Battle_Ziwei_EnterFire": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    260,
+                    260,
+                    110,
+                    280
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_Ziwei_OnStageList",
+            "Battle_Ziwei_OnSixScreen"
+        ]
+    },
+    "Battle_Ziwei_EnterWater": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    260,
+                    110,
+                    280
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_Ziwei_OnStageList",
+            "Battle_Ziwei_OnSixScreen"
+        ]
+    },
+    "Battle_Ziwei_EnterEarth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    608,
+                    260,
+                    110,
+                    280
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_Ziwei_OnStageList",
+            "Battle_Ziwei_OnSixScreen"
+        ]
+    },
+    "Battle_Ziwei_EnterWind": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    782,
+                    260,
+                    110,
+                    280
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_Ziwei_OnStageList",
+            "Battle_Ziwei_OnSixScreen"
+        ]
+    },
+    "Battle_Ziwei_EnterLight": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    955,
+                    260,
+                    110,
+                    280
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_Ziwei_OnStageList",
+            "Battle_Ziwei_OnSixScreen"
+        ]
+    },
+    "Battle_Ziwei_EnterDark": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1128,
+                    260,
+                    110,
+                    280
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_Ziwei_OnStageList",
+            "Battle_Ziwei_OnSixScreen"
+        ]
+    },
+    "Battle_Ziwei_OnStageList": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    200,
+                    615,
+                    260,
+                    65
+                ],
+                "expected": [
+                    "紫微星垣"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_DispatchStage"
+        ]
+    },
+    "Battle_Ziwei_DispatchStage": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_Stage6_Entry"
+        ]
+    },
+    "Battle_Ziwei_SwipeUpIfNotTop": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1095,
+                    138,
+                    65,
+                    45
+                ],
+                "expected": [
+                    "^10$"
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    860,
+                    180,
+                    20,
+                    20
+                ],
+                "end": [
+                    860,
+                    560,
+                    20,
+                    20
+                ],
+                "duration": 500
+            }
+        },
+        "max_hit": 4,
+        "post_delay": 700
+    },
+    "Battle_Ziwei_SwipeDownIfNotBottom": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1095,
+                    160,
+                    65,
+                    175
+                ],
+                "expected": [
+                    "^40$"
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    860,
+                    560,
+                    20,
+                    20
+                ],
+                "end": [
+                    860,
+                    160,
+                    20,
+                    20
+                ],
+                "duration": 500
+            }
+        },
+        "max_hit": 4,
+        "post_delay": 700
+    },
+    "Battle_Ziwei_LockedExit": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Ziwei_Stage1_Entry": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Ziwei_SwipeUpIfNotTop",
+            "Battle_Ziwei_Stage1_Locked",
+            "Battle_Ziwei_Stage1_ClickSweep",
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage1_Locked": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    810,
+                    150,
+                    100,
+                    90
+                ],
+                "template": "battle/ziwei_lock.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage1_ClickSweep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    195,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Ziwei_SweepAfterClick"
+        ]
+    },
+    "Battle_Ziwei_Stage2_Entry": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Ziwei_SwipeUpIfNotTop",
+            "Battle_Ziwei_Stage2_Locked",
+            "Battle_Ziwei_Stage2_ClickSweep",
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage2_Locked": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    810,
+                    269,
+                    100,
+                    90
+                ],
+                "template": "battle/ziwei_lock.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage2_ClickSweep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    314,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Ziwei_SweepAfterClick"
+        ]
+    },
+    "Battle_Ziwei_Stage3_Entry": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Ziwei_SwipeUpIfNotTop",
+            "Battle_Ziwei_Stage3_Locked",
+            "Battle_Ziwei_Stage3_ClickSweep",
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage3_Locked": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    810,
+                    388,
+                    100,
+                    90
+                ],
+                "template": "battle/ziwei_lock.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage3_ClickSweep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    433,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Ziwei_SweepAfterClick"
+        ]
+    },
+    "Battle_Ziwei_Stage5_Entry": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Ziwei_SwipeDownIfNotBottom",
+            "Battle_Ziwei_Stage5_Locked",
+            "Battle_Ziwei_Stage5_ClickSweep",
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage5_Locked": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    810,
+                    175,
+                    100,
+                    90
+                ],
+                "template": "battle/ziwei_lock.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage5_ClickSweep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    220,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Ziwei_SweepAfterClick"
+        ]
+    },
+    "Battle_Ziwei_Stage6_Entry": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Ziwei_SwipeDownIfNotBottom",
+            "Battle_Ziwei_Stage6_Locked",
+            "Battle_Ziwei_Stage6_ClickSweep",
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage6_Locked": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    810,
+                    294,
+                    100,
+                    90
+                ],
+                "template": "battle/ziwei_lock.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage6_ClickSweep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    339,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Ziwei_SweepAfterClick"
+        ]
+    },
+    "Battle_Ziwei_Stage7_Entry": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Ziwei_SwipeDownIfNotBottom",
+            "Battle_Ziwei_Stage7_Locked",
+            "Battle_Ziwei_Stage7_ClickBattle",
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage7_Locked": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    810,
+                    412,
+                    100,
+                    90
+                ],
+                "template": "battle/ziwei_lock.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage7_ClickBattle": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1030,
+                    457,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "讨伐"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Ziwei_ChainAfterClick"
+        ]
+    },
+    "Battle_Ziwei_Stage8_Entry": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Ziwei_SwipeDownIfNotBottom",
+            "Battle_Ziwei_Stage8_Locked",
+            "Battle_Ziwei_Stage8_ClickBattle",
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage8_Locked": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    810,
+                    531,
+                    100,
+                    90
+                ],
+                "template": "battle/ziwei_lock.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_LockedExit"
+        ]
+    },
+    "Battle_Ziwei_Stage8_ClickBattle": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1030,
+                    576,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "讨伐"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Ziwei_ChainAfterClick"
+        ]
+    },
+    "Battle_Ziwei_SweepAfterClick": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillPopup",
+            "Battle_Ziwei_SweepPopup",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    550,
+                    40,
+                    180,
+                    65
+                ],
+                "expected": [
+                    "回复AP"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_Ziwei_SweepRefillClose"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillClose": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1180,
+                    82,
+                    28,
+                    33
+                ]
+            }
+        },
+        "post_delay": 550,
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillBoth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillBoth_SmallZero",
+            "Battle_Ziwei_SweepRefillSmall_DeselectBig"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillBoth_SmallZero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    665,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillBoth_BigZero",
+            "Battle_Ziwei_SweepRefillLogBig"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillBoth_BigZero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillClose"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillBoth_BigZero",
+            "Battle_Ziwei_SweepRefillLogBig"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillSmall_Zero",
+            "Battle_Ziwei_SweepRefillSmall_DeselectBig"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillSmall_Zero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    665,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillClose"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillSmall_DeselectBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    598,
+                    240,
+                    22,
+                    22
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_SweepRefillSmallPick"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillSmallPick": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    670,
+                    260,
+                    60,
+                    50
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_SweepRefillLogSmall"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillLogBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "紫微星垣扫荡",
+                    "item": "大包活力补剂 ×1"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillConfirm"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillLogSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "紫微星垣扫荡",
+                    "item": "小支活力补剂 ×1"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_SweepRefillConfirm"
+        ]
+    },
+    "Battle_Ziwei_SweepRefillConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    740,
+                    395,
+                    120,
+                    55
+                ],
+                "expected": [
+                    "使用"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Battle_SoulPurify_VH_CloseRefillKeepGoing",
+            "Battle_Ziwei_OnStageList"
+        ]
+    },
+    "Battle_Ziwei_SweepPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    520,
+                    130,
+                    240,
+                    60
+                ],
+                "expected": [
+                    "请选择扫荡次数"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepCountDispatch"
+        ]
+    },
+    "Battle_Ziwei_SweepCountDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_SweepLog"
+        ]
+    },
+    "Battle_Ziwei_SweepClickMin": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    415,
+                    310,
+                    110,
+                    60
+                ],
+                "expected": [
+                    "MIN"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_SweepConfirm"
+        ]
+    },
+    "Battle_Ziwei_SweepConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    450,
+                    200,
+                    65
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 900,
+        "next": [
+            "Battle_Ziwei_SweepWaitResult"
+        ]
+    },
+    "Battle_Ziwei_SweepWaitResult": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "rate_limit": 800,
+        "timeout": 30000,
+        "next": [
+            "Battle_Ziwei_SweepResultConfirm",
+            "[JumpBack]Common_ClickBlankClose",
+            "Battle_Ziwei_SweepRefillClose",
+            "Battle_Ziwei_SweepDone"
+        ]
+    },
+    "Battle_Ziwei_SweepResultConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    480,
+                    560,
+                    540,
+                    150
+                ],
+                "expected": [
+                    "确认",
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "Battle_Ziwei_SweepDone"
+        ]
+    },
+    "Battle_Ziwei_SweepDone": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    200,
+                    615,
+                    260,
+                    65
+                ],
+                "expected": [
+                    "紫微星垣"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Ziwei_ChainAfterClick": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillPopup",
+            "Battle_Ziwei_ChainSupport",
+            "Battle_Ziwei_ChainPrep",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    550,
+                    40,
+                    180,
+                    65
+                ],
+                "expected": [
+                    "回复AP"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 1,
+        "next": [
+            "Battle_Ziwei_ChainRefillClose"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillClose": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1180,
+                    82,
+                    28,
+                    33
+                ]
+            }
+        },
+        "post_delay": 550,
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillBoth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillBoth_SmallZero",
+            "Battle_Ziwei_ChainRefillSmall_DeselectBig"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillBoth_SmallZero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    665,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillBoth_BigZero",
+            "Battle_Ziwei_ChainRefillLogBig"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillBoth_BigZero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillClose"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillBoth_BigZero",
+            "Battle_Ziwei_ChainRefillLogBig"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillSmall_Zero",
+            "Battle_Ziwei_ChainRefillSmall_DeselectBig"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillSmall_Zero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    665,
+                    320,
+                    80,
+                    32
+                ],
+                "expected": [
+                    "^0$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillClose"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillSmall_DeselectBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    598,
+                    240,
+                    22,
+                    22
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_ChainRefillSmallPick"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillSmallPick": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    670,
+                    260,
+                    60,
+                    50
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_ChainRefillLogSmall"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillLogBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "紫微星垣连战",
+                    "item": "大包活力补剂 ×1"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillConfirm"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillLogSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "紫微星垣连战",
+                    "item": "小支活力补剂 ×1"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_ChainRefillConfirm"
+        ]
+    },
+    "Battle_Ziwei_ChainRefillConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    740,
+                    395,
+                    120,
+                    55
+                ],
+                "expected": [
+                    "使用"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Battle_SoulPurify_VH_CloseRefillKeepGoing",
+            "Battle_Ziwei_OnStageList"
+        ]
+    },
+    "Battle_Ziwei_ChainSupport": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    480,
+                    30,
+                    320,
+                    65
+                ],
+                "expected": [
+                    "选择支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    360,
+                    220,
+                    220,
+                    80
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "Battle_Ziwei_ChainPrep",
+            "Battle_Ziwei_ChainSupport"
+        ]
+    },
+    "Battle_Ziwei_ChainPrep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1040,
+                    565,
+                    230,
+                    105
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
+            "Battle_Ziwei_ChainOpenSettings",
+            "Battle_Ziwei_ChainAfterSettings"
+        ]
+    },
+    "Battle_Ziwei_ChainOpenSettings": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    795,
+                    595,
+                    85,
+                    38
+                ],
+                "expected": [
+                    "设置"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 650,
+        "next": [
+            "Battle_Ziwei_ChainWaitSettings",
+            "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
+            "Battle_Ziwei_ChainOpenSettings"
+        ]
+    },
+    "Battle_Ziwei_ChainWaitSettings": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    60,
+                    200,
+                    50
+                ],
+                "expected": [
+                    "自动连战设置"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainCountAlreadyMatch",
+            "Battle_Ziwei_ChainFocusCount"
+        ]
+    },
+    "Battle_Ziwei_ChainCountAlreadyMatch": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    565,
+                    210,
+                    150,
+                    50
+                ],
+                "expected": [
+                    "^300$"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainRetryDispatch"
+        ]
+    },
+    "Battle_Ziwei_ChainFocusCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    600,
+                    224,
+                    80,
+                    24
+                ]
+            }
+        },
+        "post_delay": 250,
+        "next": [
+            "Battle_Ziwei_ChainClearCount"
+        ]
+    },
+    "Battle_Ziwei_ChainClearCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": [
+                    8,
+                    8,
+                    8,
+                    8
+                ]
+            }
+        },
+        "post_delay": 200,
+        "next": [
+            "Battle_Ziwei_ChainInputCount"
+        ]
+    },
+    "Battle_Ziwei_ChainInputCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "InputText",
+            "param": {
+                "input_text": "300"
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_ChainRetryDispatch"
+        ]
+    },
+    "Battle_Ziwei_ChainRetryDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainAPDispatch"
+        ]
+    },
+    "Battle_Ziwei_ChainRetry_TurnOn": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    494,
+                    373,
+                    26,
+                    26
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        180,
+                        130,
+                        20
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        230,
+                        120
+                    ]
+                ],
+                "count": 30
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    498,
+                    377,
+                    18,
+                    18
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_ChainAPDispatch"
+        ]
+    },
+    "Battle_Ziwei_ChainRetry_TurnOff": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    494,
+                    373,
+                    26,
+                    26
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        180,
+                        130,
+                        20
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        230,
+                        120
+                    ]
+                ],
+                "count": 30
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    498,
+                    377,
+                    18,
+                    18
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_ChainAPDispatch"
+        ]
+    },
+    "Battle_Ziwei_ChainAPDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Ziwei_ChainAP_TurnOff",
+            "Battle_Ziwei_ChainSettingsConfirm"
+        ]
+    },
+    "Battle_Ziwei_ChainAP_TurnOn": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    494,
+                    439,
+                    26,
+                    26
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        180,
+                        130,
+                        20
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        230,
+                        120
+                    ]
+                ],
+                "count": 30
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    498,
+                    442,
+                    18,
+                    18
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_ChainSettingsConfirm"
+        ]
+    },
+    "Battle_Ziwei_ChainAP_TurnOff": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    494,
+                    439,
+                    26,
+                    26
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        180,
+                        130,
+                        20
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        230,
+                        120
+                    ]
+                ],
+                "count": 30
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    498,
+                    442,
+                    18,
+                    18
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Ziwei_ChainSettingsConfirm"
+        ]
+    },
+    "Battle_Ziwei_ChainSettingsConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    690,
+                    580,
+                    185,
+                    55
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 550,
+        "next": [
+            "Battle_Ziwei_ChainAfterSettings"
+        ]
+    },
+    "Battle_Ziwei_ChainAfterSettings": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Core_Assist4_Run",
+            "Battle_Ziwei_ChainWaitEnd"
+        ]
+    },
+    "Battle_Ziwei_ChainWaitEnd": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MonitorChainBattle",
+                "custom_action_param": {
+                    "label": "紫微星垣连战",
+                    "return_node": "Battle_Ziwei_OnStageList"
+                }
+            }
+        },
+        "next": [
+            "Common_BackHome"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Ziwei_SweepCurrentNum": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    585,
+                    315,
+                    110,
+                    50
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_Ziwei_SweepSetCustom": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "SetSweepCount",
+                "custom_action_param": {
+                    "target": "1",
+                    "num_node": "Battle_Ziwei_SweepCurrentNum"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_SweepLog"
+        ]
+    },
+    "Battle_Ziwei_SweepLog": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogSweepCount",
+                "custom_action_param": {
+                    "label": "紫微星垣扫荡",
+                    "num_node": "Battle_Ziwei_SweepCurrentNum"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_SweepConfirm"
+        ]
+    },
+    "Battle_SoulPurify_VH_ChainGoalClose": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    480,
+                    290,
+                    320,
+                    100
+                ],
+                "expected": [
+                    "已完成连战设置目标",
+                    "连战设置目标"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    990,
+                    169,
+                    31,
+                    33
+                ]
+            }
+        },
+        "post_delay": 750
     }
 }
