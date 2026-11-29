@@ -2379,6 +2379,18 @@
                             "next": [
                                 "Battle_Ziwei_Stage1_Entry"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetStage": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "click_node": "Battle_Ziwei_Stage1_ClickSweepOnly",
+                                        "label": "紫微星垣 I 扫荡"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -2394,6 +2406,18 @@
                             "next": [
                                 "Battle_Ziwei_Stage2_Entry"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetStage": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "click_node": "Battle_Ziwei_Stage2_ClickSweepOnly",
+                                        "label": "紫微星垣 II 扫荡"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -2409,6 +2433,18 @@
                             "next": [
                                 "Battle_Ziwei_Stage3_Entry"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetStage": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "click_node": "Battle_Ziwei_Stage3_ClickSweepOnly",
+                                        "label": "紫微星垣 III 扫荡"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -2424,6 +2460,18 @@
                             "next": [
                                 "Battle_Ziwei_Stage5_Entry"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetStage": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "click_node": "Battle_Ziwei_Stage5_ClickSweepOnly",
+                                        "label": "紫微星垣 V 扫荡"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -2439,6 +2487,18 @@
                             "next": [
                                 "Battle_Ziwei_Stage6_Entry"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetStage": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "click_node": "Battle_Ziwei_Stage6_ClickSweepOnly",
+                                        "label": "紫微星垣 VI 扫荡"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -2485,33 +2545,32 @@
         "ZiweiSweepCount": {
             "type": "select",
             "label": "扫荡次数",
-            "description": "默认使用弹窗初始 MAX（清空当前体力，单次上限 60 次），也可选择「自定义次数」填写 1~60 任意次数",
+            "description": "默认清空当前全部可用体力（超过单次 60 次上限会自动分批扫完）；选「自定义次数」可填任意正整数（最小 1，无上限，超过 60 次自动分批操作）",
             "default_case": "Max",
             "cases": [
                 {
                     "name": "Max",
                     "label": "最大（清空当前体力）",
                     "pipeline_override": {
-                        "Battle_Ziwei_SweepCountDispatch": {
-                            "next": [
-                                "Battle_Ziwei_SweepLog"
-                            ]
+                        "Battle_Ziwei_SweepSetTarget": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "target": "0"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
                 {
                     "name": "Custom",
-                    "label": "自定义次数",
+                    "label": "自定义次数（最小 1，无上限）",
                     "option": [
                         "ZiweiSweepCustomCount"
-                    ],
-                    "pipeline_override": {
-                        "Battle_Ziwei_SweepCountDispatch": {
-                            "next": [
-                                "Battle_Ziwei_SweepSetCustom"
-                            ]
-                        }
-                    }
+                    ]
                 }
             ]
         },
@@ -2624,6 +2683,17 @@
                                 "Battle_Ziwei_ChainAP_TurnOff",
                                 "Battle_Ziwei_ChainSettingsConfirm"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetRefill": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "refill_mode": "Disabled"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -2646,6 +2716,17 @@
                                 "Battle_Ziwei_ChainAP_TurnOn",
                                 "Battle_Ziwei_ChainSettingsConfirm"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetRefill": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "refill_mode": "BothPotions"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -2668,6 +2749,17 @@
                                 "Battle_Ziwei_ChainAP_TurnOn",
                                 "Battle_Ziwei_ChainSettingsConfirm"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetRefill": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "refill_mode": "BigPotion"
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -2690,6 +2782,17 @@
                                 "Battle_Ziwei_ChainAP_TurnOn",
                                 "Battle_Ziwei_ChainSettingsConfirm"
                             ]
+                        },
+                        "Battle_Ziwei_SweepSetRefill": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigZiweiSweep",
+                                    "custom_action_param": {
+                                        "refill_mode": "SmallPotion"
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -2697,27 +2800,26 @@
         },
         "ZiweiSweepCustomCount": {
             "type": "input",
-            "label": "自定义扫荡次数（1 ~ 60）",
-            "description": "自动在扫荡弹窗中逐次点击调整至指定次数（单次扫荡上限 60 次；若当前体力可扫上限小于填写值，则按最大可扫次数执行）",
+            "label": "自定义扫荡总次数（最小 1，不设上限）",
+            "description": "填写目标总扫荡次数（>=1 任意整数）；超过游戏单次 60 次上限时自动分批循环扫荡；若开启自动补体则体力不足时自动喝活力补剂继续凑满目标次数",
             "inputs": [
                 {
                     "name": "SweepCount",
-                    "label": "扫荡次数",
-                    "default": "1",
+                    "label": "扫荡总次数",
+                    "default": "10",
                     "pipeline_type": "string",
-                    "verify": "^([1-9]|[1-5][0-9]|60)$",
-                    "pattern_msg": "请填写 1 ~ 60 之间的整数（游戏单次扫荡上限为 60 次）"
+                    "verify": "^[1-9][0-9]*$",
+                    "pattern_msg": "请填写大于等于 1 的正整数"
                 }
             ],
             "pipeline_override": {
-                "Battle_Ziwei_SweepSetCustom": {
+                "Battle_Ziwei_SweepSetTarget": {
                     "action": {
                         "type": "Custom",
                         "param": {
-                            "custom_action": "SetSweepCount",
+                            "custom_action": "ConfigZiweiSweep",
                             "custom_action_param": {
-                                "target": "{SweepCount}",
-                                "num_node": "Battle_Ziwei_SweepCurrentNum"
+                                "target": "{SweepCount}"
                             }
                         }
                     }

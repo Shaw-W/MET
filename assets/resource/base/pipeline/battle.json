@@ -7919,7 +7919,7 @@
         "next": [
             "[JumpBack]Battle_Ziwei_SwipeUpIfNotTop",
             "Battle_Ziwei_Stage1_Locked",
-            "Battle_Ziwei_Stage1_ClickSweep",
+            "Battle_Ziwei_SweepSetStage",
             "Battle_Ziwei_LockedExit"
         ]
     },
@@ -7977,7 +7977,7 @@
         "next": [
             "[JumpBack]Battle_Ziwei_SwipeUpIfNotTop",
             "Battle_Ziwei_Stage2_Locked",
-            "Battle_Ziwei_Stage2_ClickSweep",
+            "Battle_Ziwei_SweepSetStage",
             "Battle_Ziwei_LockedExit"
         ]
     },
@@ -8035,7 +8035,7 @@
         "next": [
             "[JumpBack]Battle_Ziwei_SwipeUpIfNotTop",
             "Battle_Ziwei_Stage3_Locked",
-            "Battle_Ziwei_Stage3_ClickSweep",
+            "Battle_Ziwei_SweepSetStage",
             "Battle_Ziwei_LockedExit"
         ]
     },
@@ -8093,7 +8093,7 @@
         "next": [
             "[JumpBack]Battle_Ziwei_SwipeDownIfNotBottom",
             "Battle_Ziwei_Stage5_Locked",
-            "Battle_Ziwei_Stage5_ClickSweep",
+            "Battle_Ziwei_SweepSetStage",
             "Battle_Ziwei_LockedExit"
         ]
     },
@@ -8151,7 +8151,7 @@
         "next": [
             "[JumpBack]Battle_Ziwei_SwipeDownIfNotBottom",
             "Battle_Ziwei_Stage6_Locked",
-            "Battle_Ziwei_Stage6_ClickSweep",
+            "Battle_Ziwei_SweepSetStage",
             "Battle_Ziwei_LockedExit"
         ]
     },
@@ -9497,5 +9497,283 @@
             }
         },
         "post_delay": 750
+    },
+    "Battle_Ziwei_Stage1_ClickSweepOnly": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    195,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500
+    },
+    "Battle_Ziwei_Stage2_ClickSweepOnly": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    314,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500
+    },
+    "Battle_Ziwei_Stage3_ClickSweepOnly": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    433,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500
+    },
+    "Battle_Ziwei_Stage5_ClickSweepOnly": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    220,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500
+    },
+    "Battle_Ziwei_Stage6_ClickSweepOnly": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    895,
+                    339,
+                    115,
+                    55
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500
+    },
+    "Battle_Ziwei_SweepRefillCloseOnly": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1180,
+                    82,
+                    28,
+                    33
+                ]
+            }
+        },
+        "post_delay": 450
+    },
+    "Battle_Ziwei_SweepRefillLogBigOnly": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "紫微星垣扫荡",
+                    "item": "大包活力补剂 ×1"
+                }
+            }
+        }
+    },
+    "Battle_Ziwei_SweepRefillLogSmallOnly": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "LogAPRefill",
+                "custom_action_param": {
+                    "stage": "紫微星垣扫荡",
+                    "item": "小支活力补剂 ×1"
+                }
+            }
+        }
+    },
+    "Battle_Ziwei_SweepRefillConfirmOnly": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    740,
+                    395,
+                    120,
+                    55
+                ],
+                "expected": [
+                    "使用"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 550
+    },
+    "Battle_Ziwei_SweepConfirmOnly": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    450,
+                    200,
+                    65
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500
+    },
+    "Battle_Ziwei_SweepResultConfirmOnly": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    480,
+                    560,
+                    540,
+                    150
+                ],
+                "expected": [
+                    "确认",
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500
+    },
+    "Battle_Ziwei_SweepSetStage": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigZiweiSweep",
+                "custom_action_param": {
+                    "click_node": "Battle_Ziwei_Stage6_ClickSweepOnly",
+                    "label": "紫微星垣 VI 扫荡"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_SweepSetTarget"
+        ]
+    },
+    "Battle_Ziwei_SweepSetTarget": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigZiweiSweep",
+                "custom_action_param": {
+                    "target": "0"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_SweepSetRefill"
+        ]
+    },
+    "Battle_Ziwei_SweepSetRefill": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigZiweiSweep",
+                "custom_action_param": {
+                    "refill_mode": "Disabled"
+                }
+            }
+        },
+        "next": [
+            "Battle_Ziwei_SweepLoopRun"
+        ]
+    },
+    "Battle_Ziwei_SweepLoopRun": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "RunZiweiSweepLoop"
+            }
+        },
+        "next": [
+            "Common_BackHome"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Common_BackHome"
+        ]
     }
 }

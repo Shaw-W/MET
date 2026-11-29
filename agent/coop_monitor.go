@@ -864,6 +864,382 @@ func (a *LogSweepCountAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bo
 	return true
 }
 
+type ZiweiSweepState struct {
+	mu         sync.Mutex
+	clickNode  string
+	target     int
+	refillMode string
+	label      string
+}
+
+type ConfigZiweiSweepAction struct {
+	state *ZiweiSweepState
+}
+
+type configZiweiSweepParam struct {
+	ClickNode  string `json:"click_node"`
+	Target     string `json:"target"`
+	RefillMode string `json:"refill_mode"`
+	Label      string `json:"label"`
+}
+
+func (a *ConfigZiweiSweepAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
+	if strings.TrimSpace(arg.CustomActionParam) == "" {
+		return true
+	}
+	var p configZiweiSweepParam
+	if err := json.Unmarshal([]byte(arg.CustomActionParam), &p); err != nil {
+		return true
+	}
+	a.state.mu.Lock()
+	defer a.state.mu.Unlock()
+	if strings.TrimSpace(p.ClickNode) != "" {
+		a.state.clickNode = strings.TrimSpace(p.ClickNode)
+	}
+	if strings.TrimSpace(p.Target) != "" {
+		if n, err := strconv.Atoi(strings.TrimSpace(p.Target)); err == nil && n >= 0 {
+			a.state.target = n
+		}
+	}
+	if strings.TrimSpace(p.RefillMode) != "" {
+		a.state.refillMode = strings.TrimSpace(p.RefillMode)
+	}
+	if strings.TrimSpace(p.Label) != "" {
+		a.state.label = strings.TrimSpace(p.Label)
+	}
+	return true
+}
+
+type RunZiweiSweepLoopAction struct {
+	state *ZiweiSweepState
+}
+
+func (a *RunZiweiSweepLoopAction) captureImage(ctrl *maa.Controller) image.Image {
+	if job, err := ctrl.PostScreencap(); err == nil && job != nil {
+		job.Wait()
+	}
+	img, err := ctrl.CacheImage()
+	if err != nil {
+		return nil
+	}
+	return img
+}
+
+func (a *RunZiweiSweepLoopAction) tryRefillOnce(ctx *maa.Context, tasker *maa.Tasker, ctrl *maa.Controller, mode, label string) bool {
+	img := a.captureImage(ctrl)
+	if img == nil {
+		return false
+	}
+	smallZero := false
+	if rec, err := ctx.RunRecognition("Battle_Ziwei_SweepRefillSmall_Zero", img); err == nil && rec != nil && rec.Hit {
+		smallZero = true
+	}
+	bigZero := false
+	if rec, err := ctx.RunRecognition("Battle_Ziwei_SweepRefillBoth_BigZero", img); err == nil && rec != nil && rec.Hit {
+		bigZero = true
+	}
+
+	useSmall := false
+	switch mode {
+	case "BothPotions":
+		if !smallZero {
+			useSmall = true
+		} else if !bigZero {
+			useSmall = false
+		} else {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：大小活力补剂库存均为 0，停止扫荡", label))
+			_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+			return false
+		}
+	case "SmallPotion":
+		if smallZero {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：小支活力补剂库存为 0，停止扫荡", label))
+			_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+			return false
+		}
+		useSmall = true
+	case "BigPotion":
+		if bigZero {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：大包活力补剂库存为 0，停止扫荡", label))
+			_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+			return false
+		}
+		useSmall = false
+	default:
+		_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+		return false
+	}
+
+	helper := &SetSweepCountAction{}
+	if useSmall {
+		helper.clickPoint(ctrl, 609, 251)
+		if !sleepInterruptible(tasker, 350*time.Millisecond) {
+			return false
+		}
+		helper.clickPoint(ctrl, 700, 285)
+		if !sleepInterruptible(tasker, 350*time.Millisecond) {
+			return false
+		}
+		_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillLogSmallOnly")
+	} else {
+		_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillLogBigOnly")
+	}
+
+	_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillConfirmOnly")
+	if !sleepInterruptible(tasker, 750*time.Millisecond) {
+		return false
+	}
+
+	for i := 0; i < 4; i++ {
+		if tasker.Stopping() {
+			return false
+		}
+		img2 := a.captureImage(ctrl)
+		if img2 == nil {
+			break
+		}
+		if rec, err := ctx.RunRecognition("Common_ClickBlankClose", img2); err == nil && rec != nil && rec.Hit {
+			_, _ = ctx.RunTask("Common_ClickBlankClose")
+			if !sleepInterruptible(tasker, 450*time.Millisecond) {
+				return false
+			}
+			continue
+		}
+		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_CloseRefillKeepGoing", img2); err == nil && rec != nil && rec.Hit {
+			_, _ = ctx.RunTask("Battle_SoulPurify_VH_CloseRefillKeepGoing")
+			if !sleepInterruptible(tasker, 450*time.Millisecond) {
+				return false
+			}
+			continue
+		}
+		break
+	}
+	return true
+}
+
+func (a *RunZiweiSweepLoopAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
+	a.state.mu.Lock()
+	clickNode := a.state.clickNode
+	target := a.state.target
+	refillMode := a.state.refillMode
+	label := a.state.label
+	a.state.mu.Unlock()
+
+	if clickNode == "" {
+		clickNode = "Battle_Ziwei_Stage6_ClickSweepOnly"
+	}
+	if refillMode == "" {
+		refillMode = "Disabled"
+	}
+	if label == "" {
+		label = "紫微星垣扫荡"
+	}
+
+	tasker := ctx.GetTasker()
+	ctrl := tasker.GetController()
+	if ctrl == nil {
+		return false
+	}
+
+	helper := &SetSweepCountAction{}
+	const (
+		minX, minY     int32 = 469, 340
+		minusX, minusY int32 = 558, 340
+		plusX, plusY   int32 = 719, 340
+	)
+
+	totalDone := 0
+	round := 0
+	refillsUsed := 0
+	const maxRefillsPerRun = 50
+
+	for {
+		if tasker.Stopping() {
+			return true
+		}
+		if target > 0 && totalDone >= target {
+			notifyMXU(ctx, fmt.Sprintf("✅ %s完成：已达成目标，共扫荡 %d / %d 次", label, totalDone, target))
+			return true
+		}
+
+		// Step A: Click target stage sweep button
+		_, _ = ctx.RunTask(clickNode)
+		if !sleepInterruptible(tasker, 750*time.Millisecond) {
+			return true
+		}
+
+		img := a.captureImage(ctrl)
+		if img == nil {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：截图失败，本轮共扫荡 %d 次", label, totalDone))
+			return true
+		}
+
+		// Step B: Out-of-AP "回复AP" popup
+		if rec, rErr := ctx.RunRecognition("Battle_Ziwei_SweepRefillPopup", img); rErr == nil && rec != nil && rec.Hit {
+			if refillMode == "Disabled" {
+				_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：体力不足（未开启自动补体），本轮共扫荡 %d 次", label, totalDone))
+				return true
+			}
+			// In "Clear current AP" mode (target == 0), stop once current AP is exhausted (allow at most 1 opening refill if 0 done)
+			if target == 0 && totalDone > 0 {
+				_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+				notifyMXU(ctx, fmt.Sprintf("✅ %s完成：当前体力已清空，共扫荡 %d 次", label, totalDone))
+				return true
+			}
+			if refillsUsed >= maxRefillsPerRun {
+				_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：已达到单次任务补体上限（%d 次），本轮共扫荡 %d 次", label, maxRefillsPerRun, totalDone))
+				return true
+			}
+			if !a.tryRefillOnce(ctx, tasker, ctrl, refillMode, label) {
+				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：无法继续补体，本轮共扫荡 %d 次", label, totalDone))
+				return true
+			}
+			refillsUsed++
+			continue
+		}
+
+		// Step C: "请选择扫荡次数" popup
+		if rec, rErr := ctx.RunRecognition("Battle_Ziwei_SweepPopup", img); rErr != nil || rec == nil || !rec.Hit {
+			_, _ = ctx.RunTask(clickNode)
+			if !sleepInterruptible(tasker, 800*time.Millisecond) {
+				return true
+			}
+			img = a.captureImage(ctrl)
+			if img == nil {
+				return true
+			}
+			if rec2, rErr2 := ctx.RunRecognition("Battle_Ziwei_SweepRefillPopup", img); rErr2 == nil && rec2 != nil && rec2.Hit {
+				continue
+			}
+			if rec2, rErr2 := ctx.RunRecognition("Battle_Ziwei_SweepPopup", img); rErr2 != nil || rec2 == nil || !rec2.Hit {
+				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：未检测到扫荡弹窗（可能探险加速器不足或已无法扫荡），本轮共扫荡 %d 次", label, totalDone))
+				return true
+			}
+		}
+
+		curMax := helper.readCurrentCount(ctx, ctrl, "Battle_Ziwei_SweepCurrentNum")
+		if curMax <= 0 {
+			curMax = 1
+		}
+
+		batch := curMax
+		if target > 0 {
+			rem := target - totalDone
+			if rem < curMax {
+				batch = rem
+			}
+		}
+
+		if batch < curMax {
+			if (batch - 1) <= (curMax - batch) {
+				helper.clickPoint(ctrl, minX, minY)
+				if !sleepInterruptible(tasker, 150*time.Millisecond) {
+					return true
+				}
+				for i := 1; i < batch; i++ {
+					if tasker.Stopping() {
+						return true
+					}
+					helper.clickPoint(ctrl, plusX, plusY)
+					if !sleepInterruptible(tasker, 65*time.Millisecond) {
+						return true
+					}
+				}
+			} else {
+				steps := curMax - batch
+				for i := 0; i < steps; i++ {
+					if tasker.Stopping() {
+						return true
+					}
+					helper.clickPoint(ctrl, minusX, minusY)
+					if !sleepInterruptible(tasker, 65*time.Millisecond) {
+						return true
+					}
+				}
+			}
+			for retry := 0; retry < 5; retry++ {
+				if !sleepInterruptible(tasker, 150*time.Millisecond) {
+					return true
+				}
+				now := helper.readCurrentCount(ctx, ctrl, "Battle_Ziwei_SweepCurrentNum")
+				if now <= 0 || now == batch {
+					break
+				}
+				if now < batch {
+					helper.clickPoint(ctrl, plusX, plusY)
+				} else {
+					helper.clickPoint(ctrl, minusX, minusY)
+				}
+			}
+			if verified := helper.readCurrentCount(ctx, ctrl, "Battle_Ziwei_SweepCurrentNum"); verified > 0 {
+				batch = verified
+			}
+		}
+
+		round++
+		if target > 0 {
+			notifyMXU(ctx, fmt.Sprintf("⚡ %s：第 %d 批扫荡 %d 次（预计累计 %d / %d 次）", label, round, batch, totalDone+batch, target))
+		} else {
+			notifyMXU(ctx, fmt.Sprintf("⚡ %s：第 %d 批扫荡 %d 次（清空当前体力）", label, round, batch))
+		}
+
+		_, _ = ctx.RunTask("Battle_Ziwei_SweepConfirmOnly")
+		if !sleepInterruptible(tasker, 900*time.Millisecond) {
+			return true
+		}
+
+		// Step D: Wait for sweep result, dismiss result/blank-close, and return to stage list
+		returned := false
+		deadline := time.Now().Add(25 * time.Second)
+		for time.Now().Before(deadline) {
+			if tasker.Stopping() {
+				return true
+			}
+			imgRes := a.captureImage(ctrl)
+			if imgRes == nil {
+				if !sleepInterruptible(tasker, 500*time.Millisecond) {
+					return true
+				}
+				continue
+			}
+			if rec, err := ctx.RunRecognition("Battle_Ziwei_SweepResultConfirmOnly", imgRes); err == nil && rec != nil && rec.Hit {
+				_, _ = ctx.RunTask("Battle_Ziwei_SweepResultConfirmOnly")
+				if !sleepInterruptible(tasker, 700*time.Millisecond) {
+					return true
+				}
+				continue
+			}
+			if rec, err := ctx.RunRecognition("Common_ClickBlankClose", imgRes); err == nil && rec != nil && rec.Hit {
+				_, _ = ctx.RunTask("Common_ClickBlankClose")
+				if !sleepInterruptible(tasker, 500*time.Millisecond) {
+					return true
+				}
+				continue
+			}
+			if rec, err := ctx.RunRecognition("Battle_Ziwei_OnStageList", imgRes); err == nil && rec != nil && rec.Hit {
+				returned = true
+				break
+			}
+			if !sleepInterruptible(tasker, 500*time.Millisecond) {
+				return true
+			}
+		}
+
+		totalDone += batch
+		if !returned {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：扫荡结算后等待返回列表超时，本轮共扫荡 %d 次", label, totalDone))
+			return true
+		}
+
+		if target == 0 && batch < 60 {
+			notifyMXU(ctx, fmt.Sprintf("✅ %s完成：当前体力已清空，共扫荡 %d 次", label, totalDone))
+			return true
+		}
+	}
+}
+
 func runAgentServer(identifier string) int {
 	root := rootDir()
 	libDir := filepath.Join(root, "maafw")
@@ -900,6 +1276,15 @@ func runAgentServer(identifier string) int {
 	}
 	if err := maa.AgentServerRegisterCustomAction("LogSweepCount", &LogSweepCountAction{}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register LogSweepCount failed: %v\n", err)
+		return 1
+	}
+	ziweiSweepState := &ZiweiSweepState{}
+	if err := maa.AgentServerRegisterCustomAction("ConfigZiweiSweep", &ConfigZiweiSweepAction{state: ziweiSweepState}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register ConfigZiweiSweep failed: %v\n", err)
+		return 1
+	}
+	if err := maa.AgentServerRegisterCustomAction("RunZiweiSweepLoop", &RunZiweiSweepLoopAction{state: ziweiSweepState}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register RunZiweiSweepLoop failed: %v\n", err)
 		return 1
 	}
 
