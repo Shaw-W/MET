@@ -274,7 +274,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Rewards_StepTasks"
@@ -420,7 +420,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_StepMain"
@@ -434,6 +434,7 @@
             "type": "DoNothing"
         },
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_SelectMain",
             "Daily_Tasks_StepAchievement"
         ]
@@ -458,6 +459,7 @@
         },
         "post_delay": 400,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_ClaimAll_Main",
             "Daily_Tasks_StepAchievement"
         ]
@@ -480,7 +482,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_StepAchievement"
@@ -494,6 +496,7 @@
             "type": "DoNothing"
         },
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_SelectAchievement",
             "Daily_Rewards_StepBook"
         ]
@@ -518,6 +521,7 @@
         },
         "post_delay": 400,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_ClaimAll_AchGrowth",
             "Daily_Tasks_Ach_SelectCollect",
             "Daily_Rewards_StepBook"
@@ -541,7 +545,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_Ach_SelectCollect"
@@ -567,6 +571,7 @@
         },
         "post_delay": 350,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_ClaimAll_AchCollect",
             "Daily_Tasks_Ach_SelectChallenge"
         ]
@@ -589,7 +594,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_Ach_SelectChallenge"
@@ -615,6 +620,7 @@
         },
         "post_delay": 350,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Tasks_ClaimAll_AchChallenge",
             "Daily_Rewards_StepBook"
         ]
@@ -637,7 +643,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Rewards_StepBook"
@@ -808,7 +814,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Main_TaskWeekly"
@@ -833,8 +839,9 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 300,
+        "post_delay": 350,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Main_ClaimWeekly",
             "Daily_Book_Main_TabReward"
         ]
@@ -857,7 +864,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Main_TabReward"
@@ -881,8 +888,9 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 400,
+        "post_delay": 450,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Main_ClaimReward",
             "Daily_Book_StepSpirit"
         ]
@@ -905,7 +913,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 550,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_StepSpirit"
@@ -919,6 +927,7 @@
             "type": "DoNothing"
         },
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Spirit_Select",
             "Daily_Rewards_StepHandbook"
         ]
@@ -943,6 +952,7 @@
         },
         "post_delay": 400,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Spirit_TabTask",
             "Daily_Book_Spirit_TabReward",
             "Daily_Rewards_StepHandbook"
@@ -968,6 +978,7 @@
         },
         "post_delay": 400,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Spirit_ClaimDaily",
             "Daily_Book_Spirit_TaskWeekly",
             "Daily_Book_Spirit_TabReward"
@@ -993,6 +1004,7 @@
         },
         "post_delay": 300,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Spirit_ClaimDaily",
             "Daily_Book_Spirit_TaskWeekly"
         ]
@@ -1015,7 +1027,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Spirit_TaskWeekly"
@@ -1040,8 +1052,9 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 300,
+        "post_delay": 350,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Spirit_ClaimWeekly",
             "Daily_Book_Spirit_TabReward"
         ]
@@ -1064,7 +1077,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 550,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Spirit_TabReward"
@@ -1090,6 +1103,7 @@
         },
         "post_delay": 600,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
             "Daily_Book_Spirit_ClaimReward",
             "Daily_Rewards_StepHandbook"
         ]
@@ -1112,7 +1126,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 600,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Daily_Rewards_StepHandbook"
@@ -1199,7 +1213,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 250,
+        "post_delay": 750,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "Common_BackHome"
