@@ -9,6 +9,7 @@ import (
 	"image/png"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -475,12 +476,23 @@ type MonitorChainBattleAction struct {
 	reporter *ReportBattleResultAction
 }
 
+type monitorChainParam struct {
+	Label      string `json:"label"`
+	ReturnNode string `json:"return_node"`
+}
+
 func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
 	label := "涤魂之仪连战"
+	returnNode := "Battle_SoulPurify_OneBattleDone"
 	if strings.TrimSpace(arg.CustomActionParam) != "" {
-		var p reportBattleParam
-		if err := json.Unmarshal([]byte(arg.CustomActionParam), &p); err == nil && strings.TrimSpace(p.Label) != "" {
-			label = strings.TrimSpace(p.Label)
+		var p monitorChainParam
+		if err := json.Unmarshal([]byte(arg.CustomActionParam), &p); err == nil {
+			if strings.TrimSpace(p.Label) != "" {
+				label = strings.TrimSpace(p.Label)
+			}
+			if strings.TrimSpace(p.ReturnNode) != "" {
+				returnNode = strings.TrimSpace(p.ReturnNode)
+			}
 		}
 	}
 
@@ -495,6 +507,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 	inSettlement := false
 	var settlementSince time.Time
 	chainTerminated := false
+	sessionCount := 0
 	startTime := time.Now()
 	maxDuration := 2 * time.Hour
 
@@ -503,7 +516,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			return true
 		}
 		if time.Since(startTime) > maxDuration {
-			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：连战看护达到 2 小时上限，结束看护", label))
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：连战看护达到 2 小时上限（本轮已完成 %d 场），结束看护", label, sessionCount))
 			return true
 		}
 
@@ -518,9 +531,9 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			continue
 		}
 
-		// 1. Returned to Soul Purify stage page -> chain finished!
-		if rec, err := ctx.RunRecognition("Battle_SoulPurify_OneBattleDone", img); err == nil && rec != nil && rec.Hit {
-			notifyMXU(ctx, fmt.Sprintf("✅ %s：系统连战已结束，继续后续流程", label))
+		// 1. Returned to stage page -> chain finished!
+		if rec, err := ctx.RunRecognition(returnNode, img); err == nil && rec != nil && rec.Hit {
+			notifyMXU(ctx, fmt.Sprintf("✅ %s：系统连战已结束（本轮共完成 %d 场），继续后续流程", label, sessionCount))
 			return true
 		}
 
@@ -537,7 +550,20 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			continue
 		}
 
-		// 2b. Out-of-AP / chain-stopped text popup -> mark terminated and dismiss confirm/cancel.
+		// 2b. Chain goal completed modal ("已完成连战设置目标" + "查看物资" + X) -> close X and mark terminated.
+		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_ChainGoalClose", img); err == nil && rec != nil && rec.Hit {
+			if !chainTerminated {
+				chainTerminated = true
+				notifyMXU(ctx, fmt.Sprintf("✅ %s：已完成连战设置目标，正在关闭弹窗并返回", label))
+			}
+			_, _ = ctx.RunTask("Battle_SoulPurify_VH_ChainGoalClose")
+			if !sleepInterruptible(tasker, 1*time.Second) {
+				return true
+			}
+			continue
+		}
+
+		// 2c. Out-of-AP / chain-stopped text popup -> mark terminated and dismiss confirm/cancel.
 		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_ChainOutOfAP", img); err == nil && rec != nil && rec.Hit {
 			if !chainTerminated {
 				chainTerminated = true
@@ -574,6 +600,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			if !inSettlement {
 				inSettlement = true
 				settlementSince = time.Now()
+				sessionCount++
 				stage := ""
 				if stageRec, sErr := ctx.RunRecognition("Battle_Coop_Auto_StageName", img); sErr == nil && stageRec != nil {
 					stage = strings.TrimSpace(joinOCRText(stageRec.DetailJson, 0.5))
@@ -674,6 +701,169 @@ func (a *LogAPRefillAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool
 	return true
 }
 
+type SetSweepCountAction struct{}
+
+type setSweepCountParam struct {
+	Target  string `json:"target"`
+	NumNode string `json:"num_node"`
+}
+
+func (a *SetSweepCountAction) readCurrentCount(ctx *maa.Context, ctrl *maa.Controller, numNode string) int {
+	if job, err := ctrl.PostScreencap(); err == nil && job != nil {
+		job.Wait()
+	}
+	img, err := ctrl.CacheImage()
+	if err != nil || img == nil {
+		return -1
+	}
+	rec, err := ctx.RunRecognition(numNode, img)
+	if err != nil || rec == nil {
+		return -1
+	}
+	raw := strings.TrimSpace(joinOCRText(rec.DetailJson, 0.3))
+	digits := make([]rune, 0, len(raw))
+	for _, r := range raw {
+		if r >= '0' && r <= '9' {
+			digits = append(digits, r)
+		}
+	}
+	if len(digits) == 0 {
+		return -1
+	}
+	n, err := strconv.Atoi(string(digits))
+	if err != nil {
+		return -1
+	}
+	return n
+}
+
+func (a *SetSweepCountAction) clickPoint(ctrl *maa.Controller, x, y int32) {
+	if job, err := ctrl.PostClick(x, y); err == nil && job != nil {
+		job.Wait()
+	}
+}
+
+func (a *SetSweepCountAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
+	p := setSweepCountParam{Target: "1", NumNode: "Battle_Ziwei_SweepCurrentNum"}
+	if strings.TrimSpace(arg.CustomActionParam) != "" {
+		_ = json.Unmarshal([]byte(arg.CustomActionParam), &p)
+	}
+	if strings.TrimSpace(p.NumNode) == "" {
+		p.NumNode = "Battle_Ziwei_SweepCurrentNum"
+	}
+	target, err := strconv.Atoi(strings.TrimSpace(p.Target))
+	if err != nil || target < 1 {
+		target = 1
+	}
+	if target > 60 {
+		target = 60
+	}
+
+	tasker := ctx.GetTasker()
+	ctrl := tasker.GetController()
+	if ctrl == nil {
+		return false
+	}
+
+	// 720p sweep modal button centers: MIN (469,340), - (558,340), + (719,340)
+	const (
+		minX, minY     int32 = 469, 340
+		minusX, minusY int32 = 558, 340
+		plusX, plusY   int32 = 719, 340
+	)
+
+	cur := a.readCurrentCount(ctx, ctrl, p.NumNode)
+	if cur > 0 && cur <= target {
+		notifyMXU(ctx, fmt.Sprintf("🎯 扫荡次数：目标 %d 次，当前最大可扫 %d 次，按最大次数扫荡", target, cur))
+		return true
+	}
+
+	if cur <= 0 || (target-1) <= (cur-target) {
+		// Faster from MIN
+		a.clickPoint(ctrl, minX, minY)
+		if !sleepInterruptible(tasker, 150*time.Millisecond) {
+			return true
+		}
+		for i := 1; i < target; i++ {
+			if tasker.Stopping() {
+				return true
+			}
+			a.clickPoint(ctrl, plusX, plusY)
+			if !sleepInterruptible(tasker, 70*time.Millisecond) {
+				return true
+			}
+		}
+	} else {
+		// Faster stepping down from current MAX
+		steps := cur - target
+		for i := 0; i < steps; i++ {
+			if tasker.Stopping() {
+				return true
+			}
+			a.clickPoint(ctrl, minusX, minusY)
+			if !sleepInterruptible(tasker, 70*time.Millisecond) {
+				return true
+			}
+		}
+	}
+
+	// Fine-tune up to 5 times in case a click was dropped
+	for retry := 0; retry < 5; retry++ {
+		if !sleepInterruptible(tasker, 150*time.Millisecond) {
+			return true
+		}
+		now := a.readCurrentCount(ctx, ctrl, p.NumNode)
+		if now <= 0 || now == target {
+			break
+		}
+		if now < target {
+			a.clickPoint(ctrl, plusX, plusY)
+		} else {
+			a.clickPoint(ctrl, minusX, minusY)
+		}
+	}
+
+	finalVal := a.readCurrentCount(ctx, ctrl, p.NumNode)
+	if finalVal > 0 {
+		notifyMXU(ctx, fmt.Sprintf("🎯 扫荡次数：已调整为 %d 次（目标 %d 次）", finalVal, target))
+	} else {
+		notifyMXU(ctx, fmt.Sprintf("🎯 扫荡次数：已按目标 %d 次调整完成", target))
+	}
+	return true
+}
+
+type LogSweepCountAction struct{}
+
+type logSweepParam struct {
+	Label   string `json:"label"`
+	NumNode string `json:"num_node"`
+}
+
+func (a *LogSweepCountAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
+	p := logSweepParam{Label: "紫微星垣扫荡", NumNode: "Battle_Ziwei_SweepCurrentNum"}
+	if strings.TrimSpace(arg.CustomActionParam) != "" {
+		_ = json.Unmarshal([]byte(arg.CustomActionParam), &p)
+	}
+	if strings.TrimSpace(p.Label) == "" {
+		p.Label = "紫微星垣扫荡"
+	}
+	if strings.TrimSpace(p.NumNode) == "" {
+		p.NumNode = "Battle_Ziwei_SweepCurrentNum"
+	}
+	ctrl := ctx.GetTasker().GetController()
+	if ctrl == nil {
+		return true
+	}
+	helper := &SetSweepCountAction{}
+	n := helper.readCurrentCount(ctx, ctrl, p.NumNode)
+	if n > 0 {
+		notifyMXU(ctx, fmt.Sprintf("⚡ %s：确认扫荡 %d 次", p.Label, n))
+	} else {
+		notifyMXU(ctx, fmt.Sprintf("⚡ %s：确认执行扫荡", p.Label))
+	}
+	return true
+}
+
 func runAgentServer(identifier string) int {
 	root := rootDir()
 	libDir := filepath.Join(root, "maafw")
@@ -702,6 +892,14 @@ func runAgentServer(identifier string) int {
 	}
 	if err := maa.AgentServerRegisterCustomAction("LogAPRefill", &LogAPRefillAction{}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register LogAPRefill failed: %v\n", err)
+		return 1
+	}
+	if err := maa.AgentServerRegisterCustomAction("SetSweepCount", &SetSweepCountAction{}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register SetSweepCount failed: %v\n", err)
+		return 1
+	}
+	if err := maa.AgentServerRegisterCustomAction("LogSweepCount", &LogSweepCountAction{}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register LogSweepCount failed: %v\n", err)
 		return 1
 	}
 

@@ -24,8 +24,11 @@ MET 仅打包 Windows `x86_64`（MaaFramework + MXU + OCR），通过 GitHub Act
 
 ## 2. 版本号规则
 
-- **预发布版本（Pre-release）**：包含 `alpha`、`beta`、`rc` 或 `dev`，例如 `v0.1.0-alpha.1`、`v0.2.0-beta.1`。CI 会自动标记为 GitHub Pre-release。
-- **正式版本（Release）**：标准语义化版本，例如 `v1.0.0`。CI 会自动设为 Latest Release，供 MXU 客户端检测更新。
+> **MXU 自动更新约束**（`src/services/updateService.ts`）：MXU 会将 `< 1.0.0`（含 `v0.x.y` 和 `v1.0.0-beta.x`）以及 `-alpha` / `-dev` / `-ci` 均判定为调试版本并禁用自动更新。因此所有可自动更新的发版均须满足 **`>= 1.0.0`**。
+
+- **正式版（Stable）**：标准三段语义化版本（`>= v1.0.0`，如 `v1.0.0`、`v1.0.1`、`v1.1.0`）。CI 自动设为 Latest Release 并推送到 Stable 通道（全量用户可更新）。
+- **公测版（Beta / Pre-release）**：带 `-beta.N` 或 `-rc.N` 且严格 `>= 1.0.0`（如 `v1.0.1-beta.1`、`v1.1.0-beta.1`）。CI 自动标为 Pre-release 并推送到 Beta 公测通道（仅开启公测通道的用户可更新）。
+- **发版节奏**：新功能先发公测版（`v1.x.y-beta.1`）实机验证，稳定后再发对应正式版（`v1.x.y`）。
 
 ## 3. 合并到 `main` 并打标签推送
 
