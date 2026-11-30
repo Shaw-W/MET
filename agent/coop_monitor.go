@@ -564,6 +564,9 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 		}
 
 		// 2c. Out-of-AP / chain-stopped text popup -> mark terminated and dismiss confirm/cancel.
+		// NOTE: Never treat a bare "确定/确认" button (such as the "获得物资" loot preview modal)
+		// as chain termination; only explicit termination modals (2a/2b/2c) or >=12s idle settlement
+		// should terminate the chain.
 		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_ChainOutOfAP", img); err == nil && rec != nil && rec.Hit {
 			if !chainTerminated {
 				chainTerminated = true
@@ -574,19 +577,6 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			} else if cRec, cErr := ctx.RunRecognition("Common_ClickCancel", img); cErr == nil && cRec != nil && cRec.Hit {
 				_, _ = ctx.RunTask("Common_ClickCancel")
 			}
-			if !sleepInterruptible(tasker, 1*time.Second) {
-				return true
-			}
-			continue
-		}
-
-		// 2c. Generic end-of-chain confirm popup if any.
-		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_ChainEndConfirm", img); err == nil && rec != nil && rec.Hit {
-			if !chainTerminated {
-				chainTerminated = true
-				notifyMXU(ctx, fmt.Sprintf("✅ %s：检测到连战结束确认弹窗，正在关闭并返回", label))
-			}
-			_, _ = ctx.RunTask("Battle_SoulPurify_VH_ChainEndConfirm")
 			if !sleepInterruptible(tasker, 1*time.Second) {
 				return true
 			}
