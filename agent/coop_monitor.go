@@ -415,10 +415,27 @@ type reportBattleParam struct {
 	Reset bool   `json:"reset"`
 }
 
+func normalizeStageKey(s string) string {
+	s = strings.TrimSpace(s)
+	replacer := strings.NewReplacer(
+		" ", "",
+		"\t", "",
+		"\u3000", "",
+		"•", "·",
+		"・", "·",
+		"．", "·",
+		".", "·",
+		"【", "[",
+		"】", "]",
+	)
+	return replacer.Replace(s)
+}
+
 func (a *ReportBattleResultAction) recordAndNotify(ctx *maa.Context, label, stage string) {
-	key := strings.TrimSpace(stage)
+	normStage := normalizeStageKey(stage)
+	key := normStage
 	if key == "" {
-		key = label
+		key = normalizeStageKey(label)
 	}
 	a.mu.Lock()
 	if a.counts == nil {
@@ -431,8 +448,8 @@ func (a *ReportBattleResultAction) recordAndNotify(ctx *maa.Context, label, stag
 	a.mu.Unlock()
 
 	var msg string
-	if strings.TrimSpace(stage) != "" {
-		msg = fmt.Sprintf("⚔️ %s：已完成第 %d 场（本次累计 %d 场）", strings.TrimSpace(stage), stageCount, totalCount)
+	if normStage != "" {
+		msg = fmt.Sprintf("⚔️ %s：已完成第 %d 场（本次累计 %d 场）", normStage, stageCount, totalCount)
 	} else {
 		msg = fmt.Sprintf("⚔️ %s：已完成第 %d 场", label, stageCount)
 	}
@@ -508,15 +525,9 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 	var settlementSince time.Time
 	chainTerminated := false
 	sessionCount := 0
-	startTime := time.Now()
-	maxDuration := 2 * time.Hour
 
 	for {
 		if tasker.Stopping() {
-			return true
-		}
-		if time.Since(startTime) > maxDuration {
-			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：连战看护达到 2 小时上限（本轮已完成 %d 场），结束看护", label, sessionCount))
 			return true
 		}
 

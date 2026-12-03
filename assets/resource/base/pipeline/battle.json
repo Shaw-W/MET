@@ -4182,10 +4182,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -4367,10 +4367,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -4552,10 +4552,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -4737,10 +4737,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -4922,10 +4922,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -5145,7 +5145,11 @@
             "Battle_SoulPurify_WaitPrep",
             "Battle_SoulPurify_ManiacOutOfAP",
             "Battle_SoulPurify_NoResourceCancel",
-            "Battle_SoulPurify_OneBattleDone"
+            "Battle_SoulPurify_ManiacZeroCheck",
+            "Battle_SoulPurify_RunOneManiac"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint"
         ]
     },
     "Battle_SoulPurify_ManiacOutOfAP": {
@@ -5569,7 +5573,7 @@
             "type": "DoNothing"
         },
         "rate_limit": 1500,
-        "timeout": 300000,
+        "timeout": 1860000,
         "next": [
             "Battle_SoulPurify_Settlement",
             "Battle_SoulPurify_OneBattleDone",
@@ -6793,10 +6797,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -6893,10 +6897,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -6993,10 +6997,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -7093,10 +7097,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -7193,10 +7197,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -7293,10 +7297,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -7525,10 +7529,10 @@
             "type": "Click",
             "param": {
                 "target": [
+                    40,
+                    28,
                     24,
-                    20,
-                    56,
-                    36
+                    20
                 ]
             }
         },
@@ -8252,9 +8256,17 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 750,
+        "post_delay": 1000,
         "next": [
-            "Battle_Ziwei_ChainAfterClick"
+            "Battle_Ziwei_ChainRefillPopup",
+            "Battle_Ziwei_ChainSupport",
+            "Battle_Ziwei_ChainPrep",
+            "Battle_Ziwei_Stage7_ClickBattle"
+        ],
+        "rate_limit": 1200,
+        "timeout": 20000,
+        "on_error": [
+            "Common_BackHome"
         ]
     },
     "Battle_Ziwei_Stage8_Entry": {
@@ -8310,9 +8322,17 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 750,
+        "post_delay": 1000,
         "next": [
-            "Battle_Ziwei_ChainAfterClick"
+            "Battle_Ziwei_ChainRefillPopup",
+            "Battle_Ziwei_ChainSupport",
+            "Battle_Ziwei_ChainPrep",
+            "Battle_Ziwei_Stage8_ClickBattle"
+        ],
+        "rate_limit": 1200,
+        "timeout": 20000,
+        "on_error": [
+            "Common_BackHome"
         ]
     },
     "Battle_Ziwei_SweepAfterClick": {
@@ -8324,7 +8344,10 @@
         },
         "next": [
             "Battle_Ziwei_SweepRefillPopup",
-            "Battle_Ziwei_SweepPopup",
+            "Battle_Ziwei_SweepPopup"
+        ],
+        "timeout": 15000,
+        "on_error": [
             "Common_BackHome"
         ]
     },
@@ -8727,7 +8750,10 @@
         "next": [
             "Battle_Ziwei_ChainRefillPopup",
             "Battle_Ziwei_ChainSupport",
-            "Battle_Ziwei_ChainPrep",
+            "Battle_Ziwei_ChainPrep"
+        ],
+        "timeout": 15000,
+        "on_error": [
             "Common_BackHome"
         ]
     },
@@ -8971,7 +8997,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 750,
+        "post_delay": 1200,
         "next": [
             "[JumpBack]Common_ClickBlankClose",
             "[JumpBack]Battle_SoulPurify_VH_CloseRefillKeepGoing",
