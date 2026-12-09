@@ -1242,6 +1242,10 @@ func (a *RunZiweiSweepLoopAction) Run(ctx *maa.Context, arg *maa.CustomActionArg
 }
 
 func runAgentServer(identifier string) int {
+	go watchParentProcess(func() {
+		maa.AgentServerShutDown()
+	})
+
 	root := rootDir()
 	libDir := filepath.Join(root, "maafw")
 	if err := maa.Init(maa.WithLibDir(libDir)); err != nil {
@@ -1294,6 +1298,11 @@ func runAgentServer(identifier string) int {
 		return 1
 	}
 	maa.AgentServerJoin()
+	// Guard against any C++ teardown hang in AgentServerShutDown / maa.Release after task stop.
+	watchdog := time.AfterFunc(3*time.Second, func() {
+		os.Exit(0)
+	})
+	defer watchdog.Stop()
 	maa.AgentServerShutDown()
 	return 0
 }

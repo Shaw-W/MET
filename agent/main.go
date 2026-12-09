@@ -30,11 +30,14 @@ var (
 	procProcess32NextW           = kernel32.NewProc("Process32NextW")
 	procOpenProcess              = kernel32.NewProc("OpenProcess")
 	procTerminateProcess         = kernel32.NewProc("TerminateProcess")
+	procWaitForSingleObject      = kernel32.NewProc("WaitForSingleObject")
 )
 
 const (
 	th32csSnapProcess = 0x00000002
 	processTerminate  = 0x0001
+	synchronizeAccess = 0x00100000
+	waitInfinite      = 0xFFFFFFFF
 	swRestore         = 9
 )
 
@@ -111,6 +114,30 @@ func killProcess(pid uint32) error {
 		return err
 	}
 	return nil
+}
+
+// watchParentProcess exits immediately if the parent process (MXU / MET.exe) terminates,
+// preventing orphaned met-service.exe instances from lingering in the background.
+func watchParentProcess(onExit func()) {
+	ppid := os.Getppid()
+	if ppid <= 0 {
+		return
+	}
+	h, _, _ := procOpenProcess.Call(synchronizeAccess, 0, uintptr(ppid))
+	if h == 0 {
+		// Parent already exited before we could open it.
+		if onExit != nil {
+			onExit()
+		}
+		os.Exit(0)
+	}
+	defer syscall.CloseHandle(syscall.Handle(h))
+	_, _, _ = procWaitForSingleObject.Call(h, waitInfinite)
+	if onExit != nil {
+		go onExit()
+		time.Sleep(300 * time.Millisecond)
+	}
+	os.Exit(0)
 }
 
 func findGameWindow() uintptr {
