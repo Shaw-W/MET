@@ -182,6 +182,21 @@
             ]
         },
         {
+            "name": "BattleOutlier",
+            "label": "特异点讨伐战",
+            "description": "自动进入「出击 → 多人 → 特异点讨伐战」创建房间并挂机连刷：支持 6 属性 Boss、公开/非公开配置、4.0 通用选队与智能支援、自动勾选「返回房间自动出击」、BP 自动补充（上限 900）、实时场次统计及 1 小时房间到期自动重建续刷",
+            "entry": "Battle_Outlier_Start",
+            "option": [
+                "OutlierBoss",
+                "OutlierRoomVisibility",
+                "OutlierBPRefillMode",
+                "OutlierAutoRecreate",
+                "BattleTeamElement",
+                "BattleTeamSlot",
+                "BattleSupportStrategy"
+            ]
+        },
+        {
             "name": "ClaimRewards",
             "label": "领取奖励",
             "description": "收尾清红点：一键领取邮件、任务（日常/主线/成就）、探求者之书/器灵讨伐书及探求者手记奖励",
@@ -2825,6 +2840,335 @@
                     }
                 }
             }
+        },
+        "OutlierBoss": {
+            "type": "select",
+            "label": "目标特异点 Boss",
+            "description": "选择要创建房间连刷的特异点属性 Boss（暗·玉藻前为神使，其余 5 属性为真源，单次消耗 3 BP）",
+            "default_case": "Fire",
+            "cases": [
+                {
+                    "name": "Fire",
+                    "label": "火 · 红莲之影·帕杜玛（真源）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBoss": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "boss_label": "火 · 红莲之影·帕杜玛"
+                                    }
+                                }
+                            }
+                        },
+                        "Battle_Outlier_SelectBoss": {
+                            "next": [
+                                "Battle_Outlier_PickFire"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Water",
+                    "label": "水 · 繁星之影·梵米利昂（真源）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBoss": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "boss_label": "水 · 繁星之影·梵米利昂"
+                                    }
+                                }
+                            }
+                        },
+                        "Battle_Outlier_SelectBoss": {
+                            "next": [
+                                "Battle_Outlier_PickWater"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Earth",
+                    "label": "土 · 禁忌之影·贝拉多娜（真源）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBoss": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "boss_label": "土 · 禁忌之影·贝拉多娜"
+                                    }
+                                }
+                            }
+                        },
+                        "Battle_Outlier_SelectBoss": {
+                            "next": [
+                                "Battle_Outlier_PickEarth"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Wind",
+                    "label": "风 · 乐园之影·监视者（真源）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBoss": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "boss_label": "风 · 乐园之影·监视者"
+                                    }
+                                }
+                            }
+                        },
+                        "Battle_Outlier_SelectBoss": {
+                            "next": [
+                                "Battle_Outlier_PickWind"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Light",
+                    "label": "光 · 真理之影·赫格拉（真源）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBoss": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "boss_label": "光 · 真理之影·赫格拉"
+                                    }
+                                }
+                            }
+                        },
+                        "Battle_Outlier_SelectBoss": {
+                            "next": [
+                                "Battle_Outlier_PickLight"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Dark",
+                    "label": "暗 · 幻惑之影·玉藻前（神使）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBoss": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "boss_label": "暗 · 幻惑之影·玉藻前"
+                                    }
+                                }
+                            }
+                        },
+                        "Battle_Outlier_SelectBoss": {
+                            "next": [
+                                "Battle_Outlier_PickDark"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "OutlierRoomVisibility": {
+            "type": "select",
+            "label": "房间公开范围",
+            "description": "创建房间时通过滑块位置自动校准「公开 / 非公开」状态",
+            "default_case": "Private",
+            "cases": [
+                {
+                    "name": "Private",
+                    "label": "非公开（推荐单刷）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgVisibility": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "visibility": "Private"
+                                    }
+                                }
+                            }
+                        },
+                        "Battle_Outlier_VisibilityDispatch": {
+                            "next": [
+                                "[JumpBack]Battle_Outlier_SetPrivate",
+                                "Battle_Outlier_ConfirmCreate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Public",
+                    "label": "公开（允许其他玩家加入）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgVisibility": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "visibility": "Public"
+                                    }
+                                }
+                            }
+                        },
+                        "Battle_Outlier_VisibilityDispatch": {
+                            "next": [
+                                "[JumpBack]Battle_Outlier_SetPublic",
+                                "Battle_Outlier_ConfirmCreate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "OutlierBPRefillMode": {
+            "type": "select",
+            "label": "BP 自动补充策略",
+            "description": "控制何时自动使用 BP 恢复药水（支持长按加速补充，补充前后会记录原 BP -> 现 BP 日志）",
+            "default_case": "OnInsufficient",
+            "cases": [
+                {
+                    "name": "OnInsufficient",
+                    "label": "仅 BP 不足出击时补充（推荐）",
+                    "option": [
+                        "OutlierBPTarget"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgRefillMode": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "refill_mode": "OnInsufficient"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "BeforeSortie",
+                    "label": "每次出发/重建前低于目标即补充",
+                    "option": [
+                        "OutlierBPTarget"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgRefillMode": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "refill_mode": "BeforeSortie"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Disabled",
+                    "label": "不自动补充（BP 不足即停止）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgRefillMode": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "refill_mode": "Disabled"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "OutlierBPTarget": {
+            "type": "input",
+            "label": "BP 补充目标值（上限 900）",
+            "description": "触发补 BP 时，自动使用 BP 药水补充至至少达到该数值（可填 3~900，默认 600；超过上限会自动回退，绝不消耗绚晶石）",
+            "inputs": [
+                {
+                    "name": "BPTarget",
+                    "label": "目标 BP（3~900）",
+                    "default": "600",
+                    "pipeline_type": "string",
+                    "verify": "^([3-9]|[1-9][0-9]|[1-8][0-9]{2}|900)$",
+                    "pattern_msg": "请填写 3~900 之间的正整数"
+                }
+            ],
+            "pipeline_override": {
+                "Battle_Outlier_CfgBPTarget": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "ConfigOutlierRoom",
+                            "custom_action_param": {
+                                "target_bp": "{BPTarget}"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "OutlierAutoRecreate": {
+            "type": "switch",
+            "label": "1 小时房间到期自动重建续刷",
+            "description": "房间达到 1 小时上限退回「创建房间」页后，自动按当前配置重新建房并延续累计场次继续刷",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "开启（推荐）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgAutoRecreate": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "auto_recreate": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "关闭（到期后返回主页）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgAutoRecreate": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "auto_recreate": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
         }
     }
 }

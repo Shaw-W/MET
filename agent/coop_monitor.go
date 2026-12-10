@@ -1292,6 +1292,21 @@ func runAgentServer(identifier string) int {
 		fmt.Fprintf(os.Stderr, "[MET] register RunZiweiSweepLoop failed: %v\n", err)
 		return 1
 	}
+	outlierRoomState := &OutlierRoomState{
+		bossLabel:    "特异点讨伐战",
+		visibility:   "Private",
+		refillMode:   "OnInsufficient",
+		targetBP:     600,
+		autoRecreate: true,
+	}
+	if err := maa.AgentServerRegisterCustomAction("ConfigOutlierRoom", &ConfigOutlierRoomAction{state: outlierRoomState}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register ConfigOutlierRoom failed: %v\n", err)
+		return 1
+	}
+	if err := maa.AgentServerRegisterCustomAction("RunOutlierRoomSession", &RunOutlierRoomSessionAction{state: outlierRoomState}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register RunOutlierRoomSession failed: %v\n", err)
+		return 1
+	}
 
 	if err := maa.AgentServerStartUp(identifier); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] AgentServerStartUp(%s) failed: %v\n", identifier, err)
