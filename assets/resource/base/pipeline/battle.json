@@ -9884,6 +9884,23 @@
             }
         },
         "next": [
+            "Battle_Outlier_CfgBPPotionPref"
+        ]
+    },
+    "Battle_Outlier_CfgBPPotionPref": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigOutlierRoom",
+                "custom_action_param": {
+                    "potion_pref": "SmallFirst"
+                }
+            }
+        },
+        "next": [
             "Battle_Outlier_CfgAutoRecreate"
         ]
     },

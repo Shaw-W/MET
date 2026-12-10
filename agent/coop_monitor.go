@@ -1296,6 +1296,7 @@ func runAgentServer(identifier string) int {
 		bossLabel:    "特异点讨伐战",
 		visibility:   "Private",
 		refillMode:   "OnInsufficient",
+		potionPref:   "SmallFirst",
 		targetBP:     600,
 		autoRecreate: true,
 	}

@@ -20,13 +20,14 @@ type OutlierRoomState struct {
 	bossLabel    string
 	visibility   string
 	refillMode   string
+	potionPref   string
 	targetBP     int
 	autoRecreate bool
 	sessionTotal int
 	roomIndex    int
 }
 
-func (s *OutlierRoomState) snapshot() (bossLabel, visibility, refillMode string, targetBP int, autoRecreate bool, total, roomIdx int) {
+func (s *OutlierRoomState) snapshot() (bossLabel, visibility, refillMode, potionPref string, targetBP int, autoRecreate bool, total, roomIdx int) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	bossLabel = s.bossLabel
@@ -40,6 +41,10 @@ func (s *OutlierRoomState) snapshot() (bossLabel, visibility, refillMode string,
 	refillMode = s.refillMode
 	if refillMode == "" {
 		refillMode = "OnInsufficient"
+	}
+	potionPref = s.potionPref
+	if potionPref == "" {
+		potionPref = "SmallFirst"
 	}
 	targetBP = s.targetBP
 	if targetBP < 3 {
@@ -82,6 +87,7 @@ type configOutlierRoomParam struct {
 	BossLabel    string `json:"boss_label"`
 	Visibility   string `json:"visibility"`
 	RefillMode   string `json:"refill_mode"`
+	PotionPref   string `json:"potion_pref"`
 	TargetBP     string `json:"target_bp"`
 	AutoRecreate *bool  `json:"auto_recreate"`
 	ResetCounter bool   `json:"reset_counter"`
@@ -105,6 +111,9 @@ func (a *ConfigOutlierRoomAction) Run(ctx *maa.Context, arg *maa.CustomActionArg
 	}
 	if strings.TrimSpace(p.RefillMode) != "" {
 		a.state.refillMode = strings.TrimSpace(p.RefillMode)
+	}
+	if strings.TrimSpace(p.PotionPref) != "" {
+		a.state.potionPref = strings.TrimSpace(p.PotionPref)
 	}
 	if strings.TrimSpace(p.TargetBP) != "" {
 		if n, err := strconv.Atoi(strings.TrimSpace(p.TargetBP)); err == nil {
@@ -145,6 +154,54 @@ type bpBottleSlot struct {
 	minusX  int32
 	minusY  int32
 	stock   int
+	stepBP  int
+	kind    string
+}
+
+// hasBPMinusBadge detects the gold "-" badge at top-right of a selected BP bottle ([cx+22..cx+46, 238..262] at 720p).
+// Calibrated on real dual-bottle screenshot: unselected = 0 gold pixels, selected = 28 gold pixels.
+func hasBPMinusBadge(img image.Image, cx int32) bool {
+	if img == nil {
+		return false
+	}
+	b := img.Bounds()
+	w := b.Dx()
+	h := b.Dy()
+	if w <= 0 || h <= 0 {
+		return false
+	}
+	x0 := b.Min.X + int(cx+22)*w/1280
+	y0 := b.Min.Y + 238*h/720
+	x1 := b.Min.X + int(cx+46)*w/1280
+	y1 := b.Min.Y + 262*h/720
+	gold := 0
+	for y := y0; y < y1; y++ {
+		for x := x0; x < x1; x++ {
+			r, g, bl, _ := img.At(x, y).RGBA()
+			r8 := r >> 8
+			g8 := g >> 8
+			b8 := bl >> 8
+			if r8 >= 190 && g8 >= 150 && b8 <= 110 {
+				gold++
+			}
+		}
+	}
+	return gold >= 12
+}
+
+func potionPrefDisplayName(pref string) string {
+	switch pref {
+	case "SmallFirst":
+		return "优先小瓶"
+	case "BigFirst":
+		return "优先大瓶"
+	case "BigOnly":
+		return "仅大瓶"
+	case "SmallOnly":
+		return "仅小瓶"
+	default:
+		return "优先小瓶"
+	}
 }
 
 func captureFrame(ctrl *maa.Controller) image.Image {
@@ -288,9 +345,11 @@ func detectBPBottleSlots(ctx *maa.Context, img image.Image) (slots []bpBottleSlo
 		slots = append(slots, bpBottleSlot{
 			centerX: cx,
 			iconY:   282,
-			minusX:  cx + 33,
+			minusX:  cx + 36,
 			minusY:  250,
 			stock:   n,
+			stepBP:  6,
+			kind:    "大瓶",
 		})
 	}
 	sort.Slice(slots, func(i, j int) bool {
@@ -307,12 +366,15 @@ func closeBPRefillModal(tasker *maa.Tasker, ctrl *maa.Controller) {
 	_ = sleepInterruptible(tasker, 450*time.Millisecond)
 }
 
-func (a *RunOutlierRoomSessionAction) refillBPModal(ctx *maa.Context, tasker *maa.Tasker, ctrl *maa.Controller, targetBP int, bossLabel string) bool {
+func (a *RunOutlierRoomSessionAction) refillBPModal(ctx *maa.Context, tasker *maa.Tasker, ctrl *maa.Controller, targetBP int, potionPref, bossLabel string) bool {
 	if targetBP < 3 {
 		targetBP = 3
 	}
 	if targetBP > 900 {
 		targetBP = 900
+	}
+	if potionPref == "" {
+		potionPref = "SmallFirst"
 	}
 
 	// Wait up to 4s for "回复BP" modal to appear.
@@ -344,32 +406,133 @@ func (a *RunOutlierRoomSessionAction) refillBPModal(ctx *maa.Context, tasker *ma
 		return true
 	}
 
-	slots, sawZeroOnly := detectBPBottleSlots(ctx, img)
+	rawSlots, sawZeroOnly := detectBPBottleSlots(ctx, img)
 	if sawZeroOnly {
 		notifyMXU(ctx, fmt.Sprintf("⚠️ %s：BP 药库存为 0，无法继续补充", bossLabel))
 		closeBPRefillModal(tasker, ctrl)
 		return false
 	}
-	if len(slots) == 0 {
-		slots = []bpBottleSlot{{
+	if len(rawSlots) == 0 {
+		step := 6
+		kind := "大瓶"
+		if beforeBP >= 0 && afterBP > beforeBP && (afterBP-beforeBP) <= 4 {
+			step = 3
+			kind = "小瓶"
+		}
+		rawSlots = []bpBottleSlot{{
 			centerX: 640,
 			iconY:   282,
-			minusX:  673,
+			minusX:  676,
 			minusY:  250,
 			stock:   999,
+			stepBP:  step,
+			kind:    kind,
 		}}
+	} else if len(rawSlots) == 2 {
+		// Calibrated layout: left = Big (+6 BP), right = Small (+3 BP).
+		rawSlots[0].stepBP = 6
+		rawSlots[0].kind = "大瓶"
+		rawSlots[1].stepBP = 3
+		rawSlots[1].kind = "小瓶"
+	} else if len(rawSlots) == 1 {
+		// Single centered bottle: infer Big (+6 BP) vs Small (+3 BP) from pre-selected delta.
+		if beforeBP >= 0 && afterBP > beforeBP && (afterBP-beforeBP) <= 4 {
+			rawSlots[0].stepBP = 3
+			rawSlots[0].kind = "小瓶"
+		} else {
+			rawSlots[0].stepBP = 6
+			rawSlots[0].kind = "大瓶"
+		}
 	}
 
-	stepBP := 6
-	if beforeBP >= 0 && afterBP > beforeBP && (afterBP-beforeBP) <= 60 {
-		stepBP = afterBP - beforeBP
+	// Build ordered active slots according to potionPref, and deselect any pre-selected unwanted slot.
+	var bigSlot, smallSlot *bpBottleSlot
+	for i := range rawSlots {
+		if rawSlots[i].kind == "小瓶" {
+			smallSlot = &rawSlots[i]
+		} else {
+			bigSlot = &rawSlots[i]
+		}
+	}
+
+	var slots []bpBottleSlot
+	var deselectSlot *bpBottleSlot
+	switch potionPref {
+	case "SmallOnly":
+		if smallSlot == nil {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：未检测到小瓶 BP 药（+3 BP），且策略为「仅小瓶」，停止补充", bossLabel))
+			closeBPRefillModal(tasker, ctrl)
+			return false
+		}
+		slots = []bpBottleSlot{*smallSlot}
+		if bigSlot != nil {
+			deselectSlot = bigSlot
+		}
+	case "BigOnly":
+		if bigSlot == nil {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：未检测到大瓶 BP 药（+6 BP），且策略为「仅大瓶」，停止补充", bossLabel))
+			closeBPRefillModal(tasker, ctrl)
+			return false
+		}
+		slots = []bpBottleSlot{*bigSlot}
+		if smallSlot != nil {
+			deselectSlot = smallSlot
+		}
+	case "BigFirst":
+		if bigSlot != nil {
+			slots = append(slots, *bigSlot)
+		}
+		if smallSlot != nil {
+			slots = append(slots, *smallSlot)
+		}
+		if bigSlot != nil && smallSlot != nil {
+			deselectSlot = smallSlot
+		}
+	default: // "SmallFirst"
+		if smallSlot != nil {
+			slots = append(slots, *smallSlot)
+		}
+		if bigSlot != nil {
+			slots = append(slots, *bigSlot)
+		}
+		if smallSlot != nil && bigSlot != nil {
+			deselectSlot = bigSlot
+		}
+	}
+
+	if deselectSlot != nil && hasBPMinusBadge(img, deselectSlot.centerX) {
+		clickXY(ctrl, deselectSlot.minusX, deselectSlot.minusY)
+		if !sleepInterruptible(tasker, 300*time.Millisecond) {
+			return false
+		}
+		if beforeBP >= 0 {
+			afterBP = beforeBP
+		}
+		// Immediately select 1 bottle of the preferred slot so afterBP always renders cleanly.
+		clickXY(ctrl, slots[0].centerX, slots[0].iconY)
+		if !sleepInterruptible(tasker, 300*time.Millisecond) {
+			return false
+		}
+		if imgDeselect := captureFrame(ctrl); imgDeselect != nil {
+			img = imgDeselect
+			nb, na := readBPModalValues(ctx, imgDeselect)
+			if nb >= 0 {
+				beforeBP = nb
+			}
+			if na >= 0 {
+				afterBP = na
+			}
+		}
 	}
 
 	slotIdx := 0
 	stagnant := 0
 	longPresses := 0
+	if afterBP < beforeBP && beforeBP >= 0 {
+		afterBP = beforeBP
+	}
 
-	for iter := 0; iter < 160; iter++ {
+	for iter := 0; iter < 180; iter++ {
 		if tasker.Stopping() {
 			return false
 		}
@@ -378,13 +541,17 @@ func (a *RunOutlierRoomSessionAction) refillBPModal(ctx *maa.Context, tasker *ma
 		}
 
 		slot := slots[slotIdx]
+		stepBP := slot.stepBP
+		if stepBP <= 0 {
+			stepBP = 6
+		}
 		deficit := targetBP - afterBP
 		if afterBP < 0 {
-			deficit = 6
+			deficit = stepBP
 		}
 		bottlesNeeded := (deficit + stepBP - 1) / stepBP
 
-		if bottlesNeeded >= 12 && longPresses < 25 {
+		if bottlesNeeded >= 12 && longPresses < 30 {
 			var pressDur time.Duration
 			switch {
 			case bottlesNeeded >= 50:
@@ -428,15 +595,12 @@ func (a *RunOutlierRoomSessionAction) refillBPModal(ctx *maa.Context, tasker *ma
 			beforeBP = newBefore
 		}
 		if newAfter > afterBP {
-			if afterBP >= 0 && bottlesNeeded == 1 && (newAfter-afterBP) > 0 && (newAfter-afterBP) <= 60 {
-				stepBP = newAfter - afterBP
-			}
 			afterBP = newAfter
 			stagnant = 0
 
 			// If long-press overshot the 900 cap, trim back down with the "-" badge.
 			if afterBP > 900 {
-				for trim := 0; trim < 30 && afterBP > 900; trim++ {
+				for trim := 0; trim < 35 && afterBP > 900; trim++ {
 					if tasker.Stopping() {
 						return false
 					}
@@ -464,10 +628,6 @@ func (a *RunOutlierRoomSessionAction) refillBPModal(ctx *maa.Context, tasker *ma
 					}
 					if imgSw := captureFrame(ctrl); imgSw != nil {
 						if _, swAfter := readBPModalValues(ctx, imgSw); swAfter > afterBP {
-							stepDelta := swAfter - afterBP
-							if stepDelta > 0 && stepDelta <= 60 {
-								stepBP = stepDelta
-							}
 							afterBP = swAfter
 						}
 					}
@@ -495,14 +655,14 @@ func (a *RunOutlierRoomSessionAction) refillBPModal(ctx *maa.Context, tasker *ma
 		if beforeBP >= 3 {
 			return true
 		}
-		notifyMXU(ctx, fmt.Sprintf("⚠️ %s：BP 无法继续增加（当前 %d），停止任务", bossLabel, beforeBP))
+		notifyMXU(ctx, fmt.Sprintf("⚠️ %s：BP 无法继续增加（当前 %d，策略：%s），停止任务", bossLabel, beforeBP, potionPrefDisplayName(potionPref)))
 		return false
 	}
 
 	if beforeBP >= 0 && afterBP > beforeBP {
-		notifyMXU(ctx, fmt.Sprintf("🔋 自动补 BP（%s）：BP %d -> %d（目标 %d）", bossLabel, beforeBP, afterBP, targetBP))
+		notifyMXU(ctx, fmt.Sprintf("🔋 自动补 BP（%s）：BP %d -> %d（目标 %d，%s）", bossLabel, beforeBP, afterBP, targetBP, potionPrefDisplayName(potionPref)))
 	} else {
-		notifyMXU(ctx, fmt.Sprintf("🔋 自动补 BP（%s）：已按目标 %d 执行补充", bossLabel, targetBP))
+		notifyMXU(ctx, fmt.Sprintf("🔋 自动补 BP（%s）：已按目标 %d 执行补充（%s）", bossLabel, targetBP, potionPrefDisplayName(potionPref)))
 	}
 
 	// Click "使用" button ([751, 398, 102, 49]).
@@ -553,7 +713,7 @@ func (a *RunOutlierRoomSessionAction) ensureAutoSortieChecked(tasker *maa.Tasker
 }
 
 func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
-	bossLabel, visibility, refillMode, targetBP, autoRecreate, _, _ := a.state.snapshot()
+	bossLabel, visibility, refillMode, potionPref, targetBP, autoRecreate, _, _ := a.state.snapshot()
 	roomIdx := a.state.nextRoomIndex()
 
 	tasker := ctx.GetTasker()
@@ -588,7 +748,7 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 			if !sleepInterruptible(tasker, 600*time.Millisecond) {
 				return true
 			}
-			if !a.refillBPModal(ctx, tasker, ctrl, targetBP, bossLabel) {
+			if !a.refillBPModal(ctx, tasker, ctrl, targetBP, potionPref, bossLabel) {
 				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_BackHome"}})
 				return true
 			}
@@ -611,7 +771,7 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_BackHome"}})
 				return true
 			}
-			if !a.refillBPModal(ctx, tasker, ctrl, targetBP, bossLabel) {
+			if !a.refillBPModal(ctx, tasker, ctrl, targetBP, potionPref, bossLabel) {
 				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_BackHome"}})
 				return true
 			}
@@ -700,7 +860,7 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_BackHome"}})
 				return true
 			}
-			if !a.refillBPModal(ctx, tasker, ctrl, targetBP, bossLabel) {
+			if !a.refillBPModal(ctx, tasker, ctrl, targetBP, potionPref, bossLabel) {
 				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_BackHome"}})
 				return true
 			}
@@ -780,7 +940,7 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 				if !sleepInterruptible(tasker, 600*time.Millisecond) {
 					return true
 				}
-				if !a.refillBPModal(ctx, tasker, ctrl, targetBP, bossLabel) {
+				if !a.refillBPModal(ctx, tasker, ctrl, targetBP, potionPref, bossLabel) {
 					_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_BackHome"}})
 					return true
 				}

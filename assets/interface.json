@@ -3038,13 +3038,14 @@
         "OutlierBPRefillMode": {
             "type": "select",
             "label": "BP 自动补充策略",
-            "description": "控制何时自动使用 BP 恢复药水（支持长按加速补充，补充前后会记录原 BP -> 现 BP 日志）",
+            "description": "控制何时自动使用 BP 恢复药水（支持大瓶 +6 / 小瓶 +3 偏好选择与长按加速补充，补充前后会记录原 BP -> 现 BP 日志）",
             "default_case": "OnInsufficient",
             "cases": [
                 {
                     "name": "OnInsufficient",
                     "label": "仅 BP 不足出击时补充（推荐）",
                     "option": [
+                        "OutlierBPPotionPref",
                         "OutlierBPTarget"
                     ],
                     "pipeline_override": {
@@ -3065,6 +3066,7 @@
                     "name": "BeforeSortie",
                     "label": "每次出发/重建前低于目标即补充",
                     "option": [
+                        "OutlierBPPotionPref",
                         "OutlierBPTarget"
                     ],
                     "pipeline_override": {
@@ -3092,6 +3094,82 @@
                                     "custom_action": "ConfigOutlierRoom",
                                     "custom_action_param": {
                                         "refill_mode": "Disabled"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "OutlierBPPotionPref": {
+            "type": "select",
+            "label": "BP 药水使用偏好",
+            "description": "当同时持有大瓶（+6 BP）与小瓶（+3 BP）时，按所选优先级自动取消预选并补充；若仅持有一种药水也会按单瓶回复量自动识别",
+            "default_case": "SmallFirst",
+            "cases": [
+                {
+                    "name": "SmallFirst",
+                    "label": "优先小瓶（+3 BP），用完再用大瓶（+6 BP）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBPPotionPref": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "potion_pref": "SmallFirst"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "BigFirst",
+                    "label": "优先大瓶（+6 BP），用完再用小瓶（+3 BP）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBPPotionPref": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "potion_pref": "BigFirst"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "BigOnly",
+                    "label": "仅使用大瓶（+6 BP）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBPPotionPref": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "potion_pref": "BigOnly"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "SmallOnly",
+                    "label": "仅使用小瓶（+3 BP）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgBPPotionPref": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "potion_pref": "SmallOnly"
                                     }
                                 }
                             }
