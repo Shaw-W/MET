@@ -9801,5 +9801,942 @@
             "Common_ErrorFeedbackHint",
             "Common_BackHome"
         ]
+    },
+    "Battle_Outlier_Start": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigOutlierRoom",
+                "custom_action_param": {
+                    "reset_counter": true
+                }
+            }
+        },
+        "next": [
+            "Battle_Outlier_CfgBoss"
+        ]
+    },
+    "Battle_Outlier_CfgBoss": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigOutlierRoom",
+                "custom_action_param": {
+                    "boss_label": "火 · 红莲之影·帕杜玛"
+                }
+            }
+        },
+        "next": [
+            "Battle_Outlier_CfgVisibility"
+        ]
+    },
+    "Battle_Outlier_CfgVisibility": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigOutlierRoom",
+                "custom_action_param": {
+                    "visibility": "Private"
+                }
+            }
+        },
+        "next": [
+            "Battle_Outlier_CfgRefillMode"
+        ]
+    },
+    "Battle_Outlier_CfgRefillMode": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigOutlierRoom",
+                "custom_action_param": {
+                    "refill_mode": "OnInsufficient"
+                }
+            }
+        },
+        "next": [
+            "Battle_Outlier_CfgBPTarget"
+        ]
+    },
+    "Battle_Outlier_CfgBPTarget": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigOutlierRoom",
+                "custom_action_param": {
+                    "target_bp": "600"
+                }
+            }
+        },
+        "next": [
+            "Battle_Outlier_CfgAutoRecreate"
+        ]
+    },
+    "Battle_Outlier_CfgAutoRecreate": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigOutlierRoom",
+                "custom_action_param": {
+                    "auto_recreate": true
+                }
+            }
+        },
+        "next": [
+            "Battle_Outlier_Route"
+        ]
+    },
+    "Battle_Outlier_Route": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_InRoomLobby",
+            "Battle_Outlier_OnRoomListPage",
+            "Battle_Outlier_OnBossPage",
+            "Battle_Outlier_ClickCard",
+            "Battle_Outlier_ClickMultiTab",
+            "Battle_Outlier_EnterDungeon",
+            "[JumpBack]Common_BackHome"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Outlier_EnterDungeon": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    80,
+                    220,
+                    400
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "Battle_Outlier_ClickMultiTab",
+            "Battle_Outlier_EnterDungeon"
+        ]
+    },
+    "Battle_Outlier_ClickMultiTab": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1015,
+                    85,
+                    125,
+                    55
+                ],
+                "expected": [
+                    "多人"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 850,
+        "next": [
+            "Battle_Outlier_FindCard",
+            "Battle_Outlier_ClickMultiTab"
+        ]
+    },
+    "Battle_Outlier_FindCard": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_ClickCard",
+            "[JumpBack]Battle_Outlier_SwipeRightToFind",
+            "[JumpBack]Battle_Outlier_SwipeLeftToFind"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Outlier_ClickCard": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    60,
+                    420,
+                    1160,
+                    130
+                ],
+                "expected": [
+                    "特异点讨伐战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 950,
+        "next": [
+            "Battle_Outlier_OnBossPage",
+            "Battle_Outlier_OnRoomListPage",
+            "Battle_Outlier_ClickCard"
+        ]
+    },
+    "Battle_Outlier_SwipeRightToFind": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    60,
+                    420,
+                    1160,
+                    130
+                ],
+                "expected": [
+                    "器灵镇魂战",
+                    "灵宿蚀契试炼战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    240,
+                    380,
+                    20,
+                    20
+                ],
+                "end": [
+                    1000,
+                    380,
+                    20,
+                    20
+                ],
+                "duration": 600
+            }
+        },
+        "max_hit": 3,
+        "post_delay": 700
+    },
+    "Battle_Outlier_SwipeLeftToFind": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1000,
+                    380,
+                    20,
+                    20
+                ],
+                "end": [
+                    240,
+                    380,
+                    20,
+                    20
+                ],
+                "duration": 600
+            }
+        },
+        "max_hit": 4,
+        "post_delay": 700
+    },
+    "Battle_Outlier_OnBossPage": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    585,
+                    85,
+                    150,
+                    55
+                ],
+                "expected": [
+                    "多人模式"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_SelectBoss"
+        ]
+    },
+    "Battle_Outlier_OnRoomListPage": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1125,
+                    100,
+                    145,
+                    65
+                ],
+                "expected": [
+                    "创建房间"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_SelectBoss"
+        ]
+    },
+    "Battle_Outlier_SelectBoss": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_PickFire"
+        ]
+    },
+    "Battle_Outlier_PickFire": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    25,
+                    110,
+                    180,
+                    65
+                ]
+            }
+        },
+        "post_delay": 650,
+        "next": [
+            "Battle_Outlier_ClickModeCard",
+            "Battle_Outlier_ClickCreateRoom"
+        ]
+    },
+    "Battle_Outlier_PickWater": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    25,
+                    205,
+                    180,
+                    65
+                ]
+            }
+        },
+        "post_delay": 650,
+        "next": [
+            "Battle_Outlier_ClickModeCard",
+            "Battle_Outlier_ClickCreateRoom"
+        ]
+    },
+    "Battle_Outlier_PickEarth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    25,
+                    295,
+                    180,
+                    65
+                ]
+            }
+        },
+        "post_delay": 650,
+        "next": [
+            "Battle_Outlier_ClickModeCard",
+            "Battle_Outlier_ClickCreateRoom"
+        ]
+    },
+    "Battle_Outlier_PickWind": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    25,
+                    390,
+                    180,
+                    65
+                ]
+            }
+        },
+        "post_delay": 650,
+        "next": [
+            "Battle_Outlier_ClickModeCard",
+            "Battle_Outlier_ClickCreateRoom"
+        ]
+    },
+    "Battle_Outlier_PickLight": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    25,
+                    480,
+                    180,
+                    65
+                ]
+            }
+        },
+        "post_delay": 650,
+        "next": [
+            "Battle_Outlier_ClickModeCard",
+            "Battle_Outlier_ClickCreateRoom"
+        ]
+    },
+    "Battle_Outlier_PickDark": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    25,
+                    575,
+                    180,
+                    65
+                ]
+            }
+        },
+        "post_delay": 650,
+        "next": [
+            "Battle_Outlier_ClickModeCard",
+            "Battle_Outlier_ClickCreateRoom"
+        ]
+    },
+    "Battle_Outlier_ClickModeCard": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    620,
+                    260,
+                    120,
+                    60
+                ],
+                "expected": [
+                    "真源",
+                    "神使"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 850,
+        "next": [
+            "Battle_Outlier_ClickCreateRoom",
+            "Battle_Outlier_ClickModeCard"
+        ]
+    },
+    "Battle_Outlier_ClickCreateRoom": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1125,
+                    100,
+                    145,
+                    65
+                ],
+                "expected": [
+                    "创建房间"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Outlier_OnCreateModal",
+            "Battle_Outlier_ClickCreateRoom"
+        ]
+    },
+    "Battle_Outlier_OnCreateModal": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    310,
+                    210,
+                    130,
+                    50
+                ],
+                "expected": [
+                    "公开范围"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_VisibilityDispatch"
+        ]
+    },
+    "Battle_Outlier_VisibilityDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Outlier_SetPrivate",
+            "Battle_Outlier_ConfirmCreate"
+        ]
+    },
+    "Battle_Outlier_SetPrivate": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    521,
+                    231,
+                    14,
+                    14
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        220,
+                        180,
+                        0
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        255,
+                        130
+                    ]
+                ],
+                "count": 95
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    504,
+                    231,
+                    24,
+                    14
+                ]
+            }
+        },
+        "max_hit": 3,
+        "post_delay": 450
+    },
+    "Battle_Outlier_SetPublic": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    497,
+                    231,
+                    14,
+                    14
+                ],
+                "method": 4,
+                "lower": [
+                    [
+                        220,
+                        180,
+                        0
+                    ]
+                ],
+                "upper": [
+                    [
+                        255,
+                        255,
+                        130
+                    ]
+                ],
+                "count": 95
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    504,
+                    231,
+                    24,
+                    14
+                ]
+            }
+        },
+        "max_hit": 3,
+        "post_delay": 450
+    },
+    "Battle_Outlier_ConfirmCreate": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    700,
+                    565,
+                    165,
+                    70
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1200,
+        "next": [
+            "Battle_Outlier_InRoomLobby",
+            "Battle_Outlier_ConfirmCreate"
+        ]
+    },
+    "Battle_Outlier_InRoomLobby": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    100,
+                    635,
+                    140,
+                    60
+                ],
+                "expected": [
+                    "更换阵容"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_ClickChangeLineup"
+        ]
+    },
+    "Battle_Outlier_ClickChangeLineup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    100,
+                    635,
+                    140,
+                    60
+                ],
+                "expected": [
+                    "更换阵容"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800,
+        "next": [
+            "Battle_Outlier_LineupPickInitialSupport",
+            "Battle_Outlier_LineupReady",
+            "Battle_Outlier_ClickChangeLineup"
+        ]
+    },
+    "Battle_Outlier_LineupPickInitialSupport": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    245,
+                    360,
+                    100,
+                    80
+                ]
+            }
+        },
+        "post_delay": 750,
+        "next": [
+            "Battle_Outlier_LineupReady",
+            "Battle_Outlier_LineupPickInitialSupport"
+        ]
+    },
+    "Battle_Outlier_LineupReady": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    10,
+                    75,
+                    140,
+                    45
+                ],
+                "expected": [
+                    "更换阵容"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_WaitRoomAfterLineup",
+            "[JumpBack]Battle_Core_Assist4_Run"
+        ]
+    },
+    "Battle_Outlier_WaitRoomAfterLineup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    815,
+                    645,
+                    200,
+                    50
+                ],
+                "expected": [
+                    "返回房间自动出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_SessionRun"
+        ]
+    },
+    "Battle_Outlier_SessionRun": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "RunOutlierRoomSession"
+            }
+        },
+        "next": [
+            "Battle_Outlier_ClickCreateRoom",
+            "Common_BackHome"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Outlier_RoomClickSortie": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1080,
+                    640,
+                    190,
+                    65
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1200
+    },
+    "Battle_Outlier_RoomBP": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1115,
+                    15,
+                    105,
+                    45
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_Outlier_BPRefillPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    550,
+                    40,
+                    180,
+                    65
+                ],
+                "expected": [
+                    "回复BP"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_Outlier_BP_Before": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    485,
+                    398,
+                    90,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_Outlier_BP_After": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    605,
+                    398,
+                    95,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_Outlier_BP_Stocks": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    400,
+                    315,
+                    480,
+                    45
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_Outlier_BPRefillConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    740,
+                    390,
+                    125,
+                    65
+                ],
+                "expected": [
+                    "使用"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800
+    },
+    "Battle_Outlier_RoomExpiredDialog": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    360,
+                    220,
+                    560,
+                    240
+                ],
+                "expected": [
+                    "房间已",
+                    "超时",
+                    "已解散",
+                    "已过期",
+                    "房间时间"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
     }
 }
