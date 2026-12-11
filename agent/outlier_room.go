@@ -1002,6 +1002,29 @@ func (a *RunOutlierRoomSessionAction) ensureAutoSortieChecked(tasker *maa.Tasker
 	}
 }
 
+// clickSortieUntilLeftRoom ensures "返回房间自动出击" is checked and clicks "出击" up to 3 times
+// whenever the room lobby is still visible (e.g. right after BP refill while a toast is fading).
+func (a *RunOutlierRoomSessionAction) clickSortieUntilLeftRoom(ctx *maa.Context, tasker *maa.Tasker, ctrl *maa.Controller) {
+	for attempt := 0; attempt < 3; attempt++ {
+		if tasker.Stopping() {
+			return
+		}
+		img := captureFrame(ctrl)
+		if img == nil {
+			return
+		}
+		rec, err := ctx.RunRecognition("Battle_Outlier_InRoomLobby", img)
+		if err != nil || rec == nil || !rec.Hit {
+			return
+		}
+		a.ensureAutoSortieChecked(tasker, ctrl)
+		_, _ = ctx.RunTask("Battle_Outlier_RoomClickSortie")
+		if !sleepInterruptible(tasker, 1500*time.Millisecond) {
+			return
+		}
+	}
+}
+
 func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
 	bossLabel, visibility, refillMode, potionPref, targetBP, autoRecreate, freezeTimeoutMs, _, _ := a.state.snapshot()
 	roomIdx := a.state.nextRoomIndex()
@@ -1164,16 +1187,8 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 			if !sleepInterruptible(tasker, 800*time.Millisecond) {
 				return true
 			}
-			// If back in Room Lobby right after BP refill, resume auto-sortie immediately instead of waiting for idle fallback.
-			if imgPost := captureFrame(ctrl); imgPost != nil {
-				if lobRec, lobErr := ctx.RunRecognition("Battle_Outlier_InRoomLobby", imgPost); lobErr == nil && lobRec != nil && lobRec.Hit {
-					a.ensureAutoSortieChecked(tasker, ctrl)
-					_, _ = ctx.RunTask("Battle_Outlier_RoomClickSortie")
-					if !sleepInterruptible(tasker, 1500*time.Millisecond) {
-						return true
-					}
-				}
-			}
+			// Right after BP refill, immediately click "出击" (retrying up to 3 times if still in room lobby).
+			a.clickSortieUntilLeftRoom(ctx, tasker, ctrl)
 			continue
 		}
 
@@ -1243,19 +1258,15 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 					_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_BackHome"}})
 					return true
 				}
-				a.ensureAutoSortieChecked(tasker, ctrl)
-				_, _ = ctx.RunTask("Battle_Outlier_RoomClickSortie")
+				a.clickSortieUntilLeftRoom(ctx, tasker, ctrl)
 				roomIdleStreak = 0
 				roomSortieRetryCount = 0
 				lastProgressTime = time.Now()
-				if !sleepInterruptible(tasker, 1500*time.Millisecond) {
-					return true
-				}
 				continue
 			}
 
 			roomIdleStreak++
-			if roomIdleStreak >= 6 {
+			if roomIdleStreak >= 3 {
 				roomSortieRetryCount++
 				if roomSortieRetryCount >= 4 && freezeTimeout > 0 {
 					saveOutlierFreezeShot(a.root, img, "outlier_room_sortie_stuck")

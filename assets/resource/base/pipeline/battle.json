@@ -10846,7 +10846,15 @@
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Click",
+            "param": {
+                "target": [
+                    1110,
+                    658,
+                    90,
+                    26
+                ]
+            }
         },
         "post_delay": 1200
     },
