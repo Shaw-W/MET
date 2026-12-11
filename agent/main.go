@@ -348,7 +348,7 @@ func runPretaskLaunchPC(optJSON string) int {
 	return 1
 }
 
-func runRestartCoopPC() int {
+func runRestartPC(mode string) int {
 	root := rootDir()
 	logDir := filepath.Join(root, "debug")
 	_ = os.MkdirAll(logDir, 0o755)
@@ -363,7 +363,11 @@ func runRestartCoopPC() int {
 		}
 	}
 
-	logf("检测到联机自动战斗画面卡死，开始执行 PC 客户端强杀与重启续刷流程...")
+	modeLabel := "联机自动战斗"
+	if mode == "outlier" {
+		modeLabel = "特异点讨伐战"
+	}
+	logf("检测到%s画面/流程卡死，开始执行 PC 客户端强杀与重启续刷流程...", modeLabel)
 	time.Sleep(2 * time.Second)
 
 	cfg := loadMXUConfig(root)
@@ -469,10 +473,24 @@ func runRestartCoopPC() int {
 	}
 	// Wait for async controller connect & resource load to finish, with retries on "Tasker not properly initialized".
 	time.Sleep(4 * time.Second)
+
+	resumeEntry := "Battle_Coop_Auto_Start"
+	resumeOverride := "{}"
+	if mode == "outlier" {
+		resumeEntry = "Battle_Outlier_Start"
+		resumePath := filepath.Join(root, "debug", "outlier_resume.json")
+		if raw, rErr := os.ReadFile(resumePath); rErr == nil && len(bytes.TrimSpace(raw)) > 0 {
+			resumeOverride = string(bytes.TrimSpace(raw))
+			logf("已加载特异点续刷配置快照 (%d bytes)", len(resumeOverride))
+		} else {
+			logf("提示: 未找到特异点续刷快照 (%v)，将使用默认配置续刷", rErr)
+		}
+	}
+
 	tasksPayload, _ := json.Marshal(map[string]any{
 		"tasks": []map[string]string{
 			{"entry": "Startup_Launch", "pipeline_override": "{}"},
-			{"entry": "Battle_Coop_Auto_Start", "pipeline_override": "{}"},
+			{"entry": resumeEntry, "pipeline_override": resumeOverride},
 		},
 		"agent_configs": []map[string]any{
 			{
@@ -513,7 +531,10 @@ func main() {
 		}
 	}
 	if len(args) >= 1 && args[0] == "--restart-coop" {
-		os.Exit(runRestartCoopPC())
+		os.Exit(runRestartPC("coop"))
+	}
+	if len(args) >= 1 && args[0] == "--restart-outlier" {
+		os.Exit(runRestartPC("outlier"))
 	}
 	if len(args) >= 2 && args[0] == "--agent" {
 		os.Exit(runAgentServer(args[len(args)-1]))
@@ -521,6 +542,6 @@ func main() {
 	if len(args) == 1 && !strings.HasPrefix(args[0], "-") {
 		os.Exit(runAgentServer(args[0]))
 	}
-	fmt.Fprintln(os.Stderr, "Usage: met-service --pretask LaunchGamePC [optionsJSON] | --restart-coop | --agent <identifier>")
+	fmt.Fprintln(os.Stderr, "Usage: met-service --pretask LaunchGamePC [optionsJSON] | --restart-coop | --restart-outlier | --agent <identifier>")
 	os.Exit(2)
 }

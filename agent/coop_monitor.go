@@ -304,6 +304,10 @@ func (a *CoopAutoMonitorAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) 
 				a.logf("%s", msg)
 				notifyMXU(ctx, msg)
 			}
+			// Auto-click "继续" button whenever present on settlement screen (speeds up transition & avoids stalled countdown).
+			if cRec, cErr := ctx.RunRecognition("Battle_Coop_Auto_ClickContinue", img); cErr == nil && cRec != nil && cRec.Hit {
+				_, _ = ctx.RunTask("Battle_Coop_Auto_ClickContinue")
+			}
 		} else {
 			inSettlement = false
 		}
@@ -607,6 +611,15 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 					stage = strings.TrimSpace(joinOCRText(stageRec.DetailJson, 0.5))
 				}
 				a.reporter.recordAndNotify(ctx, label, stage)
+			}
+			if !chainTerminated {
+				if cRec, cErr := ctx.RunRecognition("Battle_Coop_Auto_ClickContinue", img); cErr == nil && cRec != nil && cRec.Hit {
+					_, _ = ctx.RunTask("Battle_Coop_Auto_ClickContinue")
+					if !sleepInterruptible(tasker, 1200*time.Millisecond) {
+						return true
+					}
+					continue
+				}
 			}
 			if chainTerminated || time.Since(settlementSince) >= 12*time.Second {
 				if !chainTerminated {
@@ -926,64 +939,140 @@ func (a *RunZiweiSweepLoopAction) captureImage(ctrl *maa.Controller) image.Image
 	return img
 }
 
-func (a *RunZiweiSweepLoopAction) tryRefillOnce(ctx *maa.Context, tasker *maa.Tasker, ctrl *maa.Controller, mode, label string) bool {
-	img := a.captureImage(ctrl)
+func readAPModalValues(ctx *maa.Context, img image.Image) (beforeAP, afterAP int) {
+	beforeAP, afterAP = -1, -1
+	if img == nil {
+		return
+	}
+	if rec, err := ctx.RunRecognition("Battle_SoulPurify_AP_Before", img); err == nil && rec != nil {
+		if d := extractDigits(joinOCRText(rec.DetailJson, 0.35)); d != "" {
+			if n, convErr := strconv.Atoi(d); convErr == nil {
+				beforeAP = n
+			}
+		}
+	}
+	if rec, err := ctx.RunRecognition("Battle_SoulPurify_AP_After", img); err == nil && rec != nil {
+		if d := extractDigits(joinOCRText(rec.DetailJson, 0.35)); d != "" {
+			if n, convErr := strconv.Atoi(d); convErr == nil {
+				afterAP = n
+			}
+		}
+	}
+	return
+}
+
+// refillAPOnceDynamic handles both 2-bottle (left Big +100 AP, right Small +50 AP) and 1-bottle centered
+// layouts in the "回复AP" modal, strictly enforcing mode ("BothPotions", "SmallPotion", "BigPotion").
+func refillAPOnceDynamic(ctx *maa.Context, tasker *maa.Tasker, ctrl *maa.Controller, mode, stage string) bool {
+	img := captureFrame(ctrl)
 	if img == nil {
 		return false
 	}
-	smallZero := false
-	if rec, err := ctx.RunRecognition("Battle_Ziwei_SweepRefillSmall_Zero", img); err == nil && rec != nil && rec.Hit {
-		smallZero = true
-	}
-	bigZero := false
-	if rec, err := ctx.RunRecognition("Battle_Ziwei_SweepRefillBoth_BigZero", img); err == nil && rec != nil && rec.Hit {
-		bigZero = true
+
+	beforeAP, afterAP := readAPModalValues(ctx, img)
+	rawSlots, sawZeroOnly := detectBPBottleSlots(ctx, img)
+	if sawZeroOnly {
+		notifyMXU(ctx, fmt.Sprintf("⚠️ %s：大小活力补剂库存均为 0，停止补体", stage))
+		_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+		return false
 	}
 
-	useSmall := false
+	var bigSlot, smallSlot *bpBottleSlot
+	switch len(rawSlots) {
+	case 2:
+		rawSlots[0].stepBP = 100
+		rawSlots[0].kind = "大包活力补剂"
+		rawSlots[1].stepBP = 50
+		rawSlots[1].kind = "小支活力补剂"
+		bigSlot = &rawSlots[0]
+		smallSlot = &rawSlots[1]
+	case 1:
+		// Single centered bottle: distinguish +100 AP (Big) vs +50 AP (Small) from initial pre-selected delta.
+		if beforeAP >= 0 && afterAP > beforeAP && (afterAP-beforeAP) < 75 {
+			rawSlots[0].stepBP = 50
+			rawSlots[0].kind = "小支活力补剂"
+			smallSlot = &rawSlots[0]
+		} else {
+			rawSlots[0].stepBP = 100
+			rawSlots[0].kind = "大包活力补剂"
+			bigSlot = &rawSlots[0]
+		}
+	default:
+		// Fallback to calibrated dual layout when OCR misses stock numbers.
+		b := bpBottleSlot{centerX: 578, iconY: 282, minusX: 614, minusY: 250, stock: 1, stepBP: 100, kind: "大包活力补剂"}
+		s := bpBottleSlot{centerX: 701, iconY: 282, minusX: 737, minusY: 250, stock: 1, stepBP: 50, kind: "小支活力补剂"}
+		bigSlot = &b
+		smallSlot = &s
+	}
+
+	var chosen *bpBottleSlot
+	var deselect *bpBottleSlot
 	switch mode {
 	case "BothPotions":
-		if !smallZero {
-			useSmall = true
-		} else if !bigZero {
-			useSmall = false
-		} else {
-			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：大小活力补剂库存均为 0，停止扫荡", label))
-			_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
-			return false
+		if smallSlot != nil {
+			chosen = smallSlot
+			deselect = bigSlot
+		} else if bigSlot != nil {
+			chosen = bigSlot
 		}
 	case "SmallPotion":
-		if smallZero {
-			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：小支活力补剂库存为 0，停止扫荡", label))
+		if smallSlot == nil {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：未检测到小支活力补剂（+50 AP），停止补体", stage))
 			_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
 			return false
 		}
-		useSmall = true
+		chosen = smallSlot
+		deselect = bigSlot
 	case "BigPotion":
-		if bigZero {
-			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：大包活力补剂库存为 0，停止扫荡", label))
+		if bigSlot == nil {
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：未检测到大包活力补剂（+100 AP），停止补体", stage))
 			_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
 			return false
 		}
-		useSmall = false
+		chosen = bigSlot
+		deselect = smallSlot
 	default:
 		_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
 		return false
 	}
 
-	helper := &SetSweepCountAction{}
-	if useSmall {
-		helper.clickPoint(ctrl, 609, 251)
+	if chosen == nil {
+		notifyMXU(ctx, fmt.Sprintf("⚠️ %s：无可用活力补剂，停止补体", stage))
+		_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillCloseOnly")
+		return false
+	}
+
+	// If another bottle type is currently pre-selected, deselect it first and select 1 of the chosen bottle.
+	if deselect != nil && hasBPMinusBadge(img, deselect.centerX) {
+		clickXY(ctrl, deselect.minusX, deselect.minusY)
 		if !sleepInterruptible(tasker, 350*time.Millisecond) {
 			return false
 		}
-		helper.clickPoint(ctrl, 700, 285)
+		clickXY(ctrl, chosen.centerX, chosen.iconY)
 		if !sleepInterruptible(tasker, 350*time.Millisecond) {
 			return false
 		}
-		_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillLogSmallOnly")
+		if imgSel := captureFrame(ctrl); imgSel != nil {
+			beforeAP, afterAP = readAPModalValues(ctx, imgSel)
+		}
+	} else if !hasBPMinusBadge(img, chosen.centerX) {
+		clickXY(ctrl, chosen.centerX, chosen.iconY)
+		if !sleepInterruptible(tasker, 350*time.Millisecond) {
+			return false
+		}
+		if imgSel := captureFrame(ctrl); imgSel != nil {
+			beforeAP, afterAP = readAPModalValues(ctx, imgSel)
+		}
+	}
+
+	prefix := "🔋 自动补体"
+	if strings.TrimSpace(stage) != "" {
+		prefix = fmt.Sprintf("🔋 自动补体（%s）", strings.TrimSpace(stage))
+	}
+	if beforeAP >= 0 && afterAP > beforeAP {
+		notifyMXU(ctx, fmt.Sprintf("%s：AP %d -> %d，使用了 %s ×1", prefix, beforeAP, afterAP, chosen.kind))
 	} else {
-		_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillLogBigOnly")
+		notifyMXU(ctx, fmt.Sprintf("%s：使用了 %s ×1", prefix, chosen.kind))
 	}
 
 	_, _ = ctx.RunTask("Battle_Ziwei_SweepRefillConfirmOnly")
@@ -995,7 +1084,7 @@ func (a *RunZiweiSweepLoopAction) tryRefillOnce(ctx *maa.Context, tasker *maa.Ta
 		if tasker.Stopping() {
 			return false
 		}
-		img2 := a.captureImage(ctrl)
+		img2 := captureFrame(ctrl)
 		if img2 == nil {
 			break
 		}
@@ -1016,6 +1105,38 @@ func (a *RunZiweiSweepLoopAction) tryRefillOnce(ctx *maa.Context, tasker *maa.Ta
 		break
 	}
 	return true
+}
+
+type RefillAPOnceAction struct{}
+
+type refillAPOnceParam struct {
+	Mode     string `json:"mode"`
+	Stage    string `json:"stage"`
+	OkNext   string `json:"ok_next"`
+	FailNext string `json:"fail_next"`
+}
+
+func (a *RefillAPOnceAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
+	p := refillAPOnceParam{Mode: "BothPotions", Stage: "自动补体"}
+	if strings.TrimSpace(arg.CustomActionParam) != "" {
+		_ = json.Unmarshal([]byte(arg.CustomActionParam), &p)
+	}
+	tasker := ctx.GetTasker()
+	ctrl := tasker.GetController()
+	if ctrl == nil {
+		return false
+	}
+	ok := refillAPOnceDynamic(ctx, tasker, ctrl, p.Mode, p.Stage)
+	if ok && strings.TrimSpace(p.OkNext) != "" {
+		_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: strings.TrimSpace(p.OkNext)}})
+	} else if !ok && strings.TrimSpace(p.FailNext) != "" {
+		_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: strings.TrimSpace(p.FailNext)}})
+	}
+	return true
+}
+
+func (a *RunZiweiSweepLoopAction) tryRefillOnce(ctx *maa.Context, tasker *maa.Tasker, ctrl *maa.Controller, mode, label string) bool {
+	return refillAPOnceDynamic(ctx, tasker, ctrl, mode, label)
 }
 
 func (a *RunZiweiSweepLoopAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
@@ -1275,6 +1396,10 @@ func runAgentServer(identifier string) int {
 		fmt.Fprintf(os.Stderr, "[MET] register LogAPRefill failed: %v\n", err)
 		return 1
 	}
+	if err := maa.AgentServerRegisterCustomAction("RefillAPOnce", &RefillAPOnceAction{}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register RefillAPOnce failed: %v\n", err)
+		return 1
+	}
 	if err := maa.AgentServerRegisterCustomAction("SetSweepCount", &SetSweepCountAction{}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register SetSweepCount failed: %v\n", err)
 		return 1
@@ -1293,18 +1418,23 @@ func runAgentServer(identifier string) int {
 		return 1
 	}
 	outlierRoomState := &OutlierRoomState{
-		bossLabel:    "特异点讨伐战",
-		visibility:   "Private",
-		refillMode:   "OnInsufficient",
-		potionPref:   "SmallFirst",
-		targetBP:     600,
-		autoRecreate: true,
+		bossLabel:       "特异点讨伐战",
+		visibility:      "Private",
+		refillMode:      "OnInsufficient",
+		potionPref:      "SmallFirst",
+		targetBP:        600,
+		autoRecreate:    true,
+		freezeTimeoutMs: 300000,
 	}
-	if err := maa.AgentServerRegisterCustomAction("ConfigOutlierRoom", &ConfigOutlierRoomAction{state: outlierRoomState}); err != nil {
+	if err := maa.AgentServerRegisterCustomAction("ConfigOutlierRoom", &ConfigOutlierRoomAction{state: outlierRoomState, root: root}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register ConfigOutlierRoom failed: %v\n", err)
 		return 1
 	}
-	if err := maa.AgentServerRegisterCustomAction("RunOutlierRoomSession", &RunOutlierRoomSessionAction{state: outlierRoomState}); err != nil {
+	if err := maa.AgentServerRegisterCustomAction("ConfirmCreateOutlierRoom", &ConfirmCreateOutlierRoomAction{state: outlierRoomState, root: root}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register ConfirmCreateOutlierRoom failed: %v\n", err)
+		return 1
+	}
+	if err := maa.AgentServerRegisterCustomAction("RunOutlierRoomSession", &RunOutlierRoomSessionAction{state: outlierRoomState, root: root}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register RunOutlierRoomSession failed: %v\n", err)
 		return 1
 	}

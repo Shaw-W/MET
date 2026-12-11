@@ -328,6 +328,26 @@
             "type": "DoNothing"
         }
     },
+    "Battle_Coop_Auto_ClickContinue": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    885,
+                    635,
+                    198,
+                    70
+                ],
+                "expected": [
+                    "^继续$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600
+    },
     "Battle_Coop_Auto_StageName": {
         "recognition": {
             "type": "OCR",
@@ -5199,11 +5219,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "BothPotions",
+                    "stage": "MANIAC",
+                    "ok_next": "Battle_SoulPurify_RunOneManiac",
+                    "fail_next": "Battle_SoulPurify_OneBattleDone"
+                }
+            }
         },
         "next": [
-            "Battle_SoulPurify_ManiacRefillBoth_SmallZero",
-            "Battle_SoulPurify_ManiacRefillSmall_DeselectBig"
+            "Battle_SoulPurify_RunOneManiac",
+            "Battle_SoulPurify_OneBattleDone"
         ]
     },
     "Battle_SoulPurify_AP_Before": {
@@ -5294,11 +5323,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "BigPotion",
+                    "stage": "MANIAC",
+                    "ok_next": "Battle_SoulPurify_RunOneManiac",
+                    "fail_next": "Battle_SoulPurify_OneBattleDone"
+                }
+            }
         },
         "next": [
-            "Battle_SoulPurify_ManiacRefillBoth_BigZero",
-            "Battle_SoulPurify_ManiacRefillLogBig"
+            "Battle_SoulPurify_RunOneManiac",
+            "Battle_SoulPurify_OneBattleDone"
         ]
     },
     "Battle_SoulPurify_ManiacRefillSmall": {
@@ -5306,11 +5344,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "SmallPotion",
+                    "stage": "MANIAC",
+                    "ok_next": "Battle_SoulPurify_RunOneManiac",
+                    "fail_next": "Battle_SoulPurify_OneBattleDone"
+                }
+            }
         },
         "next": [
-            "Battle_SoulPurify_ManiacRefillSmall_Zero",
-            "Battle_SoulPurify_ManiacRefillSmall_DeselectBig"
+            "Battle_SoulPurify_RunOneManiac",
+            "Battle_SoulPurify_OneBattleDone"
         ]
     },
     "Battle_SoulPurify_ManiacRefillSmall_Zero": {
@@ -5852,11 +5899,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "BothPotions",
+                    "stage": "VERYHARD",
+                    "ok_next": "Battle_SoulPurify_VH_Entry",
+                    "fail_next": "Battle_SoulPurify_VH_Done"
+                }
+            }
         },
         "next": [
-            "Battle_SoulPurify_VH_RefillBoth_SmallZero",
-            "Battle_SoulPurify_VH_RefillSmall_DeselectBig"
+            "Battle_SoulPurify_VH_Entry",
+            "Battle_SoulPurify_VH_Done"
         ]
     },
     "Battle_SoulPurify_VH_RefillBoth_SmallZero": {
@@ -5909,11 +5965,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "BigPotion",
+                    "stage": "VERYHARD",
+                    "ok_next": "Battle_SoulPurify_VH_Entry",
+                    "fail_next": "Battle_SoulPurify_VH_Done"
+                }
+            }
         },
         "next": [
-            "Battle_SoulPurify_VH_RefillBoth_BigZero",
-            "Battle_SoulPurify_VH_RefillLogBig"
+            "Battle_SoulPurify_VH_Entry",
+            "Battle_SoulPurify_VH_Done"
         ]
     },
     "Battle_SoulPurify_VH_RefillSmall": {
@@ -5921,11 +5986,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "SmallPotion",
+                    "stage": "VERYHARD",
+                    "ok_next": "Battle_SoulPurify_VH_Entry",
+                    "fail_next": "Battle_SoulPurify_VH_Done"
+                }
+            }
         },
         "next": [
-            "Battle_SoulPurify_VH_RefillSmall_Zero",
-            "Battle_SoulPurify_VH_RefillSmall_DeselectBig"
+            "Battle_SoulPurify_VH_Entry",
+            "Battle_SoulPurify_VH_Done"
         ]
     },
     "Battle_SoulPurify_VH_RefillSmall_Zero": {
@@ -8805,11 +8879,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "BothPotions",
+                    "stage": "紫微星垣连战",
+                    "ok_next": "Battle_Ziwei_OnStageList",
+                    "fail_next": "Common_BackHome"
+                }
+            }
         },
         "next": [
-            "Battle_Ziwei_ChainRefillBoth_SmallZero",
-            "Battle_Ziwei_ChainRefillSmall_DeselectBig"
+            "Battle_Ziwei_OnStageList",
+            "Common_BackHome"
         ]
     },
     "Battle_Ziwei_ChainRefillBoth_SmallZero": {
@@ -8862,11 +8945,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "BigPotion",
+                    "stage": "紫微星垣连战",
+                    "ok_next": "Battle_Ziwei_OnStageList",
+                    "fail_next": "Common_BackHome"
+                }
+            }
         },
         "next": [
-            "Battle_Ziwei_ChainRefillBoth_BigZero",
-            "Battle_Ziwei_ChainRefillLogBig"
+            "Battle_Ziwei_OnStageList",
+            "Common_BackHome"
         ]
     },
     "Battle_Ziwei_ChainRefillSmall": {
@@ -8874,11 +8966,20 @@
             "type": "DirectHit"
         },
         "action": {
-            "type": "DoNothing"
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "SmallPotion",
+                    "stage": "紫微星垣连战",
+                    "ok_next": "Battle_Ziwei_OnStageList",
+                    "fail_next": "Common_BackHome"
+                }
+            }
         },
         "next": [
-            "Battle_Ziwei_ChainRefillSmall_Zero",
-            "Battle_Ziwei_ChainRefillSmall_DeselectBig"
+            "Battle_Ziwei_OnStageList",
+            "Common_BackHome"
         ]
     },
     "Battle_Ziwei_ChainRefillSmall_Zero": {
@@ -9918,6 +10019,24 @@
             }
         },
         "next": [
+            "Battle_Outlier_CfgFreezeTimeout"
+        ]
+    },
+    "Battle_Outlier_CfgFreezeTimeout": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfigOutlierRoom",
+                "custom_action_param": {
+                    "freeze_timeout_ms": 300000,
+                    "save_snapshot": true
+                }
+            }
+        },
+        "next": [
             "Battle_Outlier_Route"
         ]
     },
@@ -9929,6 +10048,7 @@
             "type": "DoNothing"
         },
         "next": [
+            "Battle_Outlier_NetworkDisconnect",
             "Battle_Outlier_InRoomLobby",
             "Battle_Outlier_OnRoomListPage",
             "Battle_Outlier_OnBossPage",
@@ -9938,8 +10058,7 @@
             "[JumpBack]Common_BackHome"
         ],
         "on_error": [
-            "Common_ErrorFeedbackHint",
-            "Common_BackHome"
+            "Battle_Outlier_FreezeRecover"
         ]
     },
     "Battle_Outlier_EnterDungeon": {
@@ -10354,7 +10473,7 @@
             "type": "DoNothing"
         },
         "next": [
-            "[JumpBack]Battle_Outlier_SetPrivate",
+            "Battle_Outlier_SetPrivate",
             "Battle_Outlier_ConfirmCreate"
         ]
     },
@@ -10397,8 +10516,10 @@
                 ]
             }
         },
-        "max_hit": 3,
-        "post_delay": 450
+        "post_delay": 450,
+        "next": [
+            "Battle_Outlier_ConfirmCreate"
+        ]
     },
     "Battle_Outlier_SetPublic": {
         "recognition": {
@@ -10439,10 +10560,32 @@
                 ]
             }
         },
-        "max_hit": 3,
-        "post_delay": 450
+        "post_delay": 450,
+        "next": [
+            "Battle_Outlier_ConfirmCreate"
+        ]
     },
     "Battle_Outlier_ConfirmCreate": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ConfirmCreateOutlierRoom"
+            }
+        },
+        "next": [
+            "Battle_Outlier_InRoomLobby",
+            "Battle_Outlier_NetworkDisconnect",
+            "Battle_Outlier_FreezeRecover",
+            "Common_BackHome"
+        ],
+        "on_error": [
+            "Battle_Outlier_FreezeRecover"
+        ]
+    },
+    "Battle_Outlier_ConfirmCreateBtn": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -10460,11 +10603,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 1200,
-        "next": [
-            "Battle_Outlier_InRoomLobby",
-            "Battle_Outlier_ConfirmCreate"
-        ]
+        "post_delay": 800
     },
     "Battle_Outlier_InRoomLobby": {
         "recognition": {
@@ -10603,11 +10742,92 @@
         },
         "next": [
             "Battle_Outlier_ClickCreateRoom",
+            "Battle_Outlier_NetworkDisconnect",
+            "Battle_Outlier_FreezeRecover",
             "Common_BackHome"
         ],
         "on_error": [
-            "Common_ErrorFeedbackHint",
-            "Common_BackHome"
+            "Battle_Outlier_FreezeRecover"
+        ]
+    },
+    "Battle_Outlier_NetworkDisconnect": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    420,
+                    260,
+                    440,
+                    160
+                ],
+                "expected": [
+                    "连接失败",
+                    "网络已断开",
+                    "重新登录",
+                    "跨日"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Common_ClickConfirm",
+            "Battle_Outlier_WaitRelogin"
+        ]
+    },
+    "Battle_Outlier_WaitRelogin": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "rate_limit": 1000,
+        "timeout": 45000,
+        "next": [
+            "Battle_Outlier_ReloginReady",
+            "[JumpBack]Startup_ClickStart",
+            "[JumpBack]Startup_CloseDailyAttendance",
+            "[JumpBack]Startup_ClosePopupIcon",
+            "[JumpBack]Common_ClickBlankClose"
+        ],
+        "on_error": [
+            "Battle_Outlier_FreezeRecover"
+        ]
+    },
+    "Battle_Outlier_ReloginReady": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    80,
+                    220,
+                    400
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Outlier_Route"
+        ]
+    },
+    "Battle_Outlier_FreezeRecover": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Common_RestartApp",
+            "Battle_Outlier_Route"
         ]
     },
     "Battle_Outlier_RoomClickSortie": {
