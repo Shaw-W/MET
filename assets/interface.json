@@ -184,13 +184,14 @@
         {
             "name": "BattleOutlier",
             "label": "特异点讨伐战",
-            "description": "自动进入「出击 → 多人 → 特异点讨伐战」创建房间并挂机连刷：支持 6 属性 Boss、公开/非公开配置、4.0 通用选队与智能支援、自动勾选「返回房间自动出击」、BP 自动补充（上限 900）、实时场次统计及 1 小时房间到期自动重建续刷",
+            "description": "自动进入「出击 → 多人 → 特异点讨伐战」创建房间并挂机连刷：支持 6 属性 Boss、公开/非公开配置、4.0 通用选队与智能支援、自动勾选「返回房间自动出击」、BP 自动补充（上限 900）、实时场次统计、1 小时房间到期自动重建及卡死强杀重启续刷",
             "entry": "Battle_Outlier_Start",
             "option": [
                 "OutlierBoss",
                 "OutlierRoomVisibility",
                 "OutlierBPRefillMode",
                 "OutlierAutoRecreate",
+                "OutlierFreezeTimeout",
                 "BattleTeamElement",
                 "BattleTeamSlot",
                 "BattleSupportStrategy"
@@ -3004,7 +3005,7 @@
                         },
                         "Battle_Outlier_VisibilityDispatch": {
                             "next": [
-                                "[JumpBack]Battle_Outlier_SetPrivate",
+                                "Battle_Outlier_SetPrivate",
                                 "Battle_Outlier_ConfirmCreate"
                             ]
                         }
@@ -3027,7 +3028,7 @@
                         },
                         "Battle_Outlier_VisibilityDispatch": {
                             "next": [
-                                "[JumpBack]Battle_Outlier_SetPublic",
+                                "Battle_Outlier_SetPublic",
                                 "Battle_Outlier_ConfirmCreate"
                             ]
                         }
@@ -3240,6 +3241,104 @@
                                     "custom_action": "ConfigOutlierRoom",
                                     "custom_action_param": {
                                         "auto_recreate": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "OutlierFreezeTimeout": {
+            "type": "select",
+            "label": "卡死强杀重启判定时间",
+            "description": "当创建房间弹窗连续点击无响应、房间出击卡住或战斗画面连续无进度推进超过设定时长时，自动强杀重启游戏并按当前配置与累计场次无缝续刷",
+            "default_case": "5min",
+            "cases": [
+                {
+                    "name": "5min",
+                    "label": "5 分钟（推荐）",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgFreezeTimeout": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "freeze_timeout_ms": 300000,
+                                        "save_snapshot": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "3min",
+                    "label": "3 分钟",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgFreezeTimeout": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "freeze_timeout_ms": 180000,
+                                        "save_snapshot": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "2min",
+                    "label": "2 分钟",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgFreezeTimeout": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "freeze_timeout_ms": 120000,
+                                        "save_snapshot": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "10min",
+                    "label": "10 分钟",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgFreezeTimeout": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "freeze_timeout_ms": 600000,
+                                        "save_snapshot": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Disabled",
+                    "label": "关闭自动强杀重启",
+                    "pipeline_override": {
+                        "Battle_Outlier_CfgFreezeTimeout": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "ConfigOutlierRoom",
+                                    "custom_action_param": {
+                                        "freeze_timeout_ms": 0,
+                                        "save_snapshot": true
                                     }
                                 }
                             }

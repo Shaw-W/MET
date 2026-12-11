@@ -16,5 +16,23 @@
         "next": [
             "Common_Stop"
         ]
+    },
+    "Battle_Outlier_FreezeRecover": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Command",
+            "param": {
+                "exec": "{RESOURCE_DIR}/../../agent/met-service.exe",
+                "args": [
+                    "--restart-outlier"
+                ],
+                "detach": true
+            }
+        },
+        "next": [
+            "Common_Stop"
+        ]
     }
 }
