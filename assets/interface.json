@@ -149,12 +149,14 @@
         {
             "name": "BattleCoopAuto",
             "label": "联机自动战斗",
-            "description": "进入「联机 → 自动战斗」按游戏内已配置计划挂机连战，并自动监测画面卡死强杀重启续刷",
+            "description": "进入「联机 → 自动战斗」按游戏内已配置计划挂机连战，支持多轮大厅续刷、结算「继续」模板重试及画面卡死强杀重启续刷",
             "entry": "Battle_Coop_Auto_Start",
             "option": [
                 "CoopFreezeTimeout",
                 "CoopWipedWaitTimeout",
-                "CoopApplySettings"
+                "CoopApplySettings",
+                "ContinueClickTiming",
+                "CoopRepeatCount"
             ]
         },
         {
@@ -194,7 +196,29 @@
                 "OutlierFreezeTimeout",
                 "BattleTeamElement",
                 "BattleTeamSlot",
-                "BattleSupportStrategy"
+                "BattleSupportStrategy",
+                "ContinueClickTiming"
+            ]
+        },
+        {
+            "name": "BattleTaoyuan",
+            "label": "神狱桃源乡",
+            "description": "自动从主页菜单进入「神狱桃源乡」扫荡（支持 6 属性、60/80/100~200 级、材料不足自动向下刷门票并补充 SAP 活力补剂、以及自定义或无限再次扫荡）",
+            "entry": "Battle_Taoyuan_Start",
+            "option": [
+                "TaoyuanElement",
+                "TaoyuanBossLevel",
+                "TaoyuanRepeatCount"
+            ]
+        },
+        {
+            "name": "BattleShenmian",
+            "label": "神眠之地",
+            "description": "自动从主页菜单进入「神眠之地」：90/100/120/150/160 级走扫荡（支持材料不足自动回刷 90 级并补充 SAP、自定义/无限再次扫荡）；200/245/260/275 级复用 4.0 通用选队、智能支援与系统连战看护（含场次与掉落统计）",
+            "entry": "Battle_Shenmian_Start",
+            "option": [
+                "ShenmianElement",
+                "ShenmianLevel"
             ]
         },
         {
@@ -207,6 +231,15 @@
                 "ClaimTasksSwitch",
                 "ClaimSeekerBookSwitch",
                 "ClaimHandbookSwitch"
+            ]
+        },
+        {
+            "name": "ViewDropReport",
+            "label": "查看掉落日报",
+            "description": "汇总战斗结算掉落记录（data/drops/YYYY-MM-DD.json），在日志输出今日战报并打开本地交互式掉落日报页（支持按日/近7天/全部切换、分关卡掉率统计、复制文本与导出 PNG 长图）",
+            "entry": "Battle_Drop_OpenReport",
+            "option": [
+                "DropReportOpenBrowser"
             ]
         }
     ],
@@ -2165,8 +2198,8 @@
         },
         "BattleTeamSlot": {
             "type": "select",
-            "label": "出战编队（1~5 队）",
-            "description": "进入出击界面后是否切换右侧编队槽位（I ~ V）",
+            "label": "出战编队（1~6 队）",
+            "description": "进入出击界面后是否切换右侧编队槽位（I ~ VI）",
             "default_case": "Default",
             "cases": [
                 {
@@ -2224,6 +2257,17 @@
                         "Battle_Core_Assist4_TeamSlot": {
                             "next": [
                                 "Battle_Core_Assist4_Slot5"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Slot6",
+                    "label": "编队 6（VI）",
+                    "pipeline_override": {
+                        "Battle_Core_Assist4_TeamSlot": {
+                            "next": [
+                                "Battle_Core_Assist4_Slot6"
                             ]
                         }
                     }
@@ -3346,6 +3390,1299 @@
                     }
                 }
             ]
+        },
+        "DropReportOpenBrowser": {
+            "type": "switch",
+            "label": "自动在浏览器打开日报页面",
+            "description": "开启后生成最新掉落日报并立即在默认浏览器打开（data/drops/report.html）；关闭则仅更新日报文件并在日志播报摘要",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "开启（推荐）",
+                    "pipeline_override": {
+                        "Battle_Drop_OpenReport": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "OpenDropReport",
+                                    "custom_action_param": {
+                                        "open_browser": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "仅更新文件并输出日志摘要",
+                    "pipeline_override": {
+                        "Battle_Drop_OpenReport": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "OpenDropReport",
+                                    "custom_action_param": {
+                                        "open_browser": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "ContinueClickTiming": {
+            "type": "select",
+            "label": "结算「继续」点击时机",
+            "description": "结算画面识别到「继续」按钮（模板匹配）后的等待时间，点击后自动校验按钮消失并在必要时重试",
+            "default_case": "Delay1",
+            "cases": [
+                {
+                    "name": "Delay1",
+                    "label": "1 秒（默认）",
+                    "pipeline_override": {
+                        "Battle_Continue_Config": {
+                            "enabled": true,
+                            "pre_delay": 1000,
+                            "rate_limit": 250,
+                            "max_hit": 6,
+                            "timeout": 3000
+                        }
+                    }
+                },
+                {
+                    "name": "Delay2",
+                    "label": "2 秒",
+                    "pipeline_override": {
+                        "Battle_Continue_Config": {
+                            "enabled": true,
+                            "pre_delay": 2000,
+                            "rate_limit": 250,
+                            "max_hit": 6,
+                            "timeout": 3000
+                        }
+                    }
+                },
+                {
+                    "name": "Delay3",
+                    "label": "3 秒",
+                    "pipeline_override": {
+                        "Battle_Continue_Config": {
+                            "enabled": true,
+                            "pre_delay": 3000,
+                            "rate_limit": 250,
+                            "max_hit": 6,
+                            "timeout": 3000
+                        }
+                    }
+                },
+                {
+                    "name": "Instant",
+                    "label": "秒点（不等待）",
+                    "pipeline_override": {
+                        "Battle_Continue_Config": {
+                            "enabled": true,
+                            "pre_delay": 0,
+                            "rate_limit": 150,
+                            "max_hit": 6,
+                            "timeout": 3000
+                        }
+                    }
+                },
+                {
+                    "name": "Disabled",
+                    "label": "关闭（不自动点继续）",
+                    "pipeline_override": {
+                        "Battle_Continue_Config": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "CoopRepeatCount": {
+            "type": "input",
+            "label": "多轮续刷轮数",
+            "description": "联机自动战斗满轮结束后是否在大厅直接开启下一轮（1~99 指定轮数，0 表示无限续刷，默认 1 轮；精力不足时仍自动停止）",
+            "inputs": [
+                {
+                    "name": "RepeatCount",
+                    "label": "执行轮数（0=无限）",
+                    "default": "1",
+                    "pipeline_type": "string",
+                    "verify": "^(0|[1-9]|[1-9][0-9])$",
+                    "pattern_msg": "请填写 0~99 之间的整数（0 表示无限续刷）"
+                }
+            ],
+            "pipeline_override": {
+                "Battle_Coop_Auto_RepeatGate_Lobby": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "TaskRepeat",
+                            "custom_action_param": {
+                                "key": "coop",
+                                "max": "{RepeatCount}",
+                                "label": "联机自动战斗",
+                                "repeat_next": [
+                                    "Battle_Coop_Auto_OpenSettings"
+                                ],
+                                "exit_next": [
+                                    "Common_BackHome"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "Battle_Coop_Auto_RepeatGate_Dialog": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "TaskRepeat",
+                            "custom_action_param": {
+                                "key": "coop",
+                                "max": "{RepeatCount}",
+                                "label": "联机自动战斗",
+                                "repeat_next": [
+                                    "[JumpBack]Common_ClickConfirm",
+                                    "Battle_Coop_Auto_OpenSettings"
+                                ],
+                                "exit_next": [
+                                    "[JumpBack]Common_ClickConfirm",
+                                    "Common_BackHome"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "TaoyuanElement": {
+            "type": "select",
+            "label": "桃源乡属性",
+            "default_case": "Fire",
+            "cases": [
+                {
+                    "name": "Fire",
+                    "label": "火（朱雀）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        283,
+                                        480,
+                                        972,
+                                        151
+                                    ],
+                                    "expected": [
+                                        "朱雀"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectLost80": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/lost_fire.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectBoss": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/boss_fire.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Water",
+                    "label": "水（玄武）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        283,
+                                        480,
+                                        972,
+                                        151
+                                    ],
+                                    "expected": [
+                                        "玄武"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectLost80": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/lost_water.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectBoss": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/boss_water.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Earth",
+                    "label": "土（白虎）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        283,
+                                        480,
+                                        972,
+                                        151
+                                    ],
+                                    "expected": [
+                                        "白虎"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectLost80": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/lost_earth.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectBoss": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/boss_earth.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Wind",
+                    "label": "风（青龙）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        283,
+                                        480,
+                                        972,
+                                        151
+                                    ],
+                                    "expected": [
+                                        "青龙"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectLost80": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/lost_wind.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectBoss": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/boss_wind.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Light",
+                    "label": "光（勾陈）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        283,
+                                        480,
+                                        972,
+                                        151
+                                    ],
+                                    "expected": [
+                                        "勾陈"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectLost80": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/lost_light.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectBoss": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/boss_light.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Dark",
+                    "label": "暗（腾蛇）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        283,
+                                        480,
+                                        972,
+                                        151
+                                    ],
+                                    "expected": [
+                                        "腾蛇"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectLost80": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/lost_dark.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        },
+                        "Battle_Taoyuan_SelectBoss": {
+                            "recognition": {
+                                "type": "TemplateMatch",
+                                "param": {
+                                    "roi": [
+                                        78,
+                                        232,
+                                        1184,
+                                        227
+                                    ],
+                                    "template": "taoyuan/boss_dark.png",
+                                    "threshold": 0.78
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "TaoyuanBossLevel": {
+            "type": "select",
+            "label": "目标关卡与等级",
+            "default_case": "Lv60",
+            "cases": [
+                {
+                    "name": "Lv60",
+                    "label": "60 级（迷失之物）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_StageDispatch": {
+                            "next": [
+                                "Battle_Taoyuan_SelectLost60"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Lv80",
+                    "label": "80 级（遗落之物）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_StageDispatch": {
+                            "next": [
+                                "Battle_Taoyuan_SelectLost80",
+                                "Battle_Taoyuan_SelectLost80_OCR"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Lv100",
+                    "label": "100 级（神狱之主）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_StageDispatch": {
+                            "next": [
+                                "Battle_Taoyuan_SelectBoss"
+                            ]
+                        },
+                        "Battle_Taoyuan_BossDifficulty": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        794,
+                                        123,
+                                        46,
+                                        65
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv120",
+                    "label": "120 级（神狱之主）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_StageDispatch": {
+                            "next": [
+                                "Battle_Taoyuan_SelectBoss"
+                            ]
+                        },
+                        "Battle_Taoyuan_BossDifficulty": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        801,
+                                        226,
+                                        34,
+                                        68
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv150",
+                    "label": "150 级（神狱之主）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_StageDispatch": {
+                            "next": [
+                                "Battle_Taoyuan_SelectBoss"
+                            ]
+                        },
+                        "Battle_Taoyuan_BossDifficulty": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        801,
+                                        339,
+                                        29,
+                                        62
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv175",
+                    "label": "175 级（神狱之主）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_StageDispatch": {
+                            "next": [
+                                "Battle_Taoyuan_SelectBoss"
+                            ]
+                        },
+                        "Battle_Taoyuan_BossDifficulty": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        800,
+                                        448,
+                                        35,
+                                        66
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv200",
+                    "label": "200 级（神狱之主）",
+                    "pipeline_override": {
+                        "Battle_Taoyuan_StageDispatch": {
+                            "next": [
+                                "Battle_Taoyuan_SelectBoss"
+                            ]
+                        },
+                        "Battle_Taoyuan_BossDifficulty": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        800,
+                                        559,
+                                        38,
+                                        60
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "TaoyuanRepeatCount": {
+            "type": "input",
+            "label": "扫荡次数",
+            "description": "扫荡结果页连续点击「再次扫荡」的总次数（1~99，0 表示无限再次扫荡，默认 1 次）",
+            "inputs": [
+                {
+                    "name": "RepeatCount",
+                    "label": "扫荡次数（0=无限）",
+                    "default": "1",
+                    "pipeline_type": "string",
+                    "verify": "^(0|[1-9]|[1-9][0-9])$",
+                    "pattern_msg": "请填写 0~99 之间的整数（0 表示无限）"
+                }
+            ],
+            "pipeline_override": {
+                "Battle_Taoyuan_SweepGate": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "TaskRepeat",
+                            "custom_action_param": {
+                                "key": "taoyuan",
+                                "max": "{RepeatCount}",
+                                "label": "神狱桃源乡扫荡",
+                                "repeat_next": [
+                                    "Battle_Taoyuan_SweepAgain",
+                                    "Battle_Taoyuan_SweepConfirmDone"
+                                ],
+                                "exit_next": [
+                                    "Battle_Taoyuan_SweepConfirmDone",
+                                    "Common_BackHome"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "ShenmianElement": {
+            "type": "select",
+            "label": "神眠属性",
+            "default_case": "Fire",
+            "cases": [
+                {
+                    "name": "Fire",
+                    "label": "火（熔岩）",
+                    "pipeline_override": {
+                        "Battle_Shenmian_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        440,
+                                        11,
+                                        806,
+                                        667
+                                    ],
+                                    "expected": [
+                                        "熔岩"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Water",
+                    "label": "水（礼赞）",
+                    "pipeline_override": {
+                        "Battle_Shenmian_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        440,
+                                        11,
+                                        806,
+                                        667
+                                    ],
+                                    "expected": [
+                                        "礼赞"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Earth",
+                    "label": "土（巨灵）",
+                    "pipeline_override": {
+                        "Battle_Shenmian_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        440,
+                                        11,
+                                        806,
+                                        667
+                                    ],
+                                    "expected": [
+                                        "巨灵"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Wind",
+                    "label": "风（迷雾）",
+                    "pipeline_override": {
+                        "Battle_Shenmian_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        440,
+                                        11,
+                                        806,
+                                        667
+                                    ],
+                                    "expected": [
+                                        "迷雾"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Light",
+                    "label": "光（浊光）",
+                    "pipeline_override": {
+                        "Battle_Shenmian_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        440,
+                                        11,
+                                        806,
+                                        667
+                                    ],
+                                    "expected": [
+                                        "浊光"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Dark",
+                    "label": "暗（歧路）",
+                    "pipeline_override": {
+                        "Battle_Shenmian_SelectElement": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        440,
+                                        11,
+                                        806,
+                                        667
+                                    ],
+                                    "expected": [
+                                        "歧路"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "ShenmianLevel": {
+            "type": "select",
+            "label": "目标等级",
+            "default_case": "Lv90",
+            "cases": [
+                {
+                    "name": "Lv90",
+                    "label": "神眠 90（可扫荡）",
+                    "option": [
+                        "ShenmianRepeatCount"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectLv90"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Lv100",
+                    "label": "神眠 100（可扫荡）",
+                    "option": [
+                        "ShenmianRepeatCount"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectFaded"
+                            ]
+                        },
+                        "Battle_Shenmian_Faded_SelectDiff": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        796,
+                                        124,
+                                        42,
+                                        60
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_Faded_ConfirmDiff": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1040,
+                                        105,
+                                        130,
+                                        58
+                                    ],
+                                    "expected": [
+                                        "100"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv120",
+                    "label": "神眠 120（可扫荡）",
+                    "option": [
+                        "ShenmianRepeatCount"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectFaded"
+                            ]
+                        },
+                        "Battle_Shenmian_Faded_SelectDiff": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        800,
+                                        234,
+                                        36,
+                                        56
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_Faded_ConfirmDiff": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1040,
+                                        105,
+                                        130,
+                                        58
+                                    ],
+                                    "expected": [
+                                        "120"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv150",
+                    "label": "神眠 150（可扫荡）",
+                    "option": [
+                        "ShenmianRepeatCount"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectFaded"
+                            ]
+                        },
+                        "Battle_Shenmian_Faded_SelectDiff": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        800,
+                                        349,
+                                        36,
+                                        45
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_Faded_ConfirmDiff": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1040,
+                                        105,
+                                        130,
+                                        58
+                                    ],
+                                    "expected": [
+                                        "150"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv160",
+                    "label": "神眠 160（可扫荡）",
+                    "option": [
+                        "ShenmianRepeatCount"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectFaded"
+                            ]
+                        },
+                        "Battle_Shenmian_Faded_SelectDiff": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        801,
+                                        457,
+                                        35,
+                                        55
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_Faded_ConfirmDiff": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1040,
+                                        105,
+                                        130,
+                                        58
+                                    ],
+                                    "expected": [
+                                        "160"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv200",
+                    "label": "神眠 200（系统连战）",
+                    "option": [
+                        "BattleTeamElement",
+                        "BattleTeamSlot",
+                        "BattleSupportStrategy",
+                        "ContinueClickTiming"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectHigh"
+                            ]
+                        },
+                        "Battle_Shenmian_SelectHigh": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        797,
+                                        347,
+                                        218,
+                                        189
+                                    ],
+                                    "expected": [
+                                        "罪人"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_High_SelectDiff": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        807,
+                                        134,
+                                        23,
+                                        33
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_High_ConfirmDiff": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1040,
+                                        105,
+                                        130,
+                                        58
+                                    ],
+                                    "expected": [
+                                        "200"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv245",
+                    "label": "神眠 245（系统连战）",
+                    "option": [
+                        "BattleTeamElement",
+                        "BattleTeamSlot",
+                        "BattleSupportStrategy",
+                        "ContinueClickTiming"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectHigh"
+                            ]
+                        },
+                        "Battle_Shenmian_SelectHigh": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        797,
+                                        347,
+                                        218,
+                                        189
+                                    ],
+                                    "expected": [
+                                        "罪人"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_High_SelectDiff": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        805,
+                                        243,
+                                        26,
+                                        37
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_High_ConfirmDiff": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1040,
+                                        105,
+                                        130,
+                                        58
+                                    ],
+                                    "expected": [
+                                        "245"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv260",
+                    "label": "神眠 260（系统连战）",
+                    "option": [
+                        "BattleTeamElement",
+                        "BattleTeamSlot",
+                        "BattleSupportStrategy",
+                        "ContinueClickTiming"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectHigh"
+                            ]
+                        },
+                        "Battle_Shenmian_SelectHigh": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1009,
+                                        347,
+                                        218,
+                                        189
+                                    ],
+                                    "expected": [
+                                        "天使"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_High_SelectDiff": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        807,
+                                        134,
+                                        23,
+                                        33
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_High_ConfirmDiff": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1040,
+                                        105,
+                                        130,
+                                        58
+                                    ],
+                                    "expected": [
+                                        "260"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Lv275",
+                    "label": "神眠 275（系统连战）",
+                    "option": [
+                        "BattleTeamElement",
+                        "BattleTeamSlot",
+                        "BattleSupportStrategy",
+                        "ContinueClickTiming"
+                    ],
+                    "pipeline_override": {
+                        "Battle_Shenmian_StageDispatch": {
+                            "next": [
+                                "Battle_Shenmian_SelectHigh"
+                            ]
+                        },
+                        "Battle_Shenmian_SelectHigh": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1009,
+                                        347,
+                                        218,
+                                        189
+                                    ],
+                                    "expected": [
+                                        "天使"
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_High_SelectDiff": {
+                            "action": {
+                                "type": "Click",
+                                "param": {
+                                    "target": [
+                                        805,
+                                        243,
+                                        26,
+                                        37
+                                    ]
+                                }
+                            }
+                        },
+                        "Battle_Shenmian_High_ConfirmDiff": {
+                            "recognition": {
+                                "type": "OCR",
+                                "param": {
+                                    "roi": [
+                                        1040,
+                                        105,
+                                        130,
+                                        58
+                                    ],
+                                    "expected": [
+                                        "275"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "ShenmianRepeatCount": {
+            "type": "input",
+            "label": "扫荡次数",
+            "description": "扫荡结果页连续点击「再次扫荡」的总次数（1~99，0 表示无限再次扫荡，默认 1 次）",
+            "inputs": [
+                {
+                    "name": "RepeatCount",
+                    "label": "扫荡次数（0=无限）",
+                    "default": "1",
+                    "pipeline_type": "string",
+                    "verify": "^(0|[1-9]|[1-9][0-9])$",
+                    "pattern_msg": "请填写 0~99 之间的整数（0 表示无限）"
+                }
+            ],
+            "pipeline_override": {
+                "Battle_Shenmian_SweepGate": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "TaskRepeat",
+                            "custom_action_param": {
+                                "key": "shenmian",
+                                "max": "{RepeatCount}",
+                                "label": "神眠之地扫荡",
+                                "repeat_next": [
+                                    "Battle_Shenmian_SweepAgain",
+                                    "Battle_Shenmian_SweepConfirmDone"
+                                ],
+                                "exit_next": [
+                                    "Battle_Shenmian_SweepConfirmDone",
+                                    "Common_BackHome"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

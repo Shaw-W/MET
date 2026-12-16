@@ -110,8 +110,8 @@ def main() -> int:
         action="store_true",
         help="Download Windows x86_64 MaaFramework and MXU into deps/.",
     )
-    parser.add_argument("--maafw-version", default="", help="Pin MaaFramework tag (e.g. v5.16.1).")
-    parser.add_argument("--mxu-version", default="", help="Pin MXU tag (e.g. v2.11.2).")
+    parser.add_argument("--maafw-version", default="", help="Pin MaaFramework tag (e.g. v6.0.0).")
+    parser.add_argument("--mxu-version", default="", help="Pin MXU tag (e.g. v2.13.0).")
     args = parser.parse_args()
 
     configure_ocr_model(force=args.force_ocr)

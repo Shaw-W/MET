@@ -536,12 +536,25 @@ func main() {
 	if len(args) >= 1 && args[0] == "--restart-outlier" {
 		os.Exit(runRestartPC("outlier"))
 	}
+	if len(args) >= 1 && args[0] == "--open-report" {
+		dt := newDropTracker(rootDir())
+		reportPath, err := dt.GenerateHTMLReport()
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "generate drop report failed: %v\n", err)
+			os.Exit(1)
+		}
+		if err := openFileInBrowser(reportPath); err != nil {
+			fmt.Fprintf(os.Stderr, "open browser failed: %v\n", err)
+			os.Exit(1)
+		}
+		os.Exit(0)
+	}
 	if len(args) >= 2 && args[0] == "--agent" {
 		os.Exit(runAgentServer(args[len(args)-1]))
 	}
 	if len(args) == 1 && !strings.HasPrefix(args[0], "-") {
 		os.Exit(runAgentServer(args[0]))
 	}
-	fmt.Fprintln(os.Stderr, "Usage: met-service --pretask LaunchGamePC [optionsJSON] | --restart-coop | --restart-outlier | --agent <identifier>")
+	fmt.Fprintln(os.Stderr, "Usage: met-service --pretask LaunchGamePC [optionsJSON] | --restart-coop | --restart-outlier | --open-report | --agent <identifier>")
 	os.Exit(2)
 }
