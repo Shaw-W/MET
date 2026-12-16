@@ -133,6 +133,27 @@
             "type": "DirectHit"
         },
         "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "TaskRepeat",
+                "custom_action_param": {
+                    "key": "coop",
+                    "reset": true
+                }
+            }
+        },
+        "next": [
+            "Battle_Coop_Auto_EntryDispatch"
+        ],
+        "on_error": [
+            "Battle_Coop_Auto_FreezeRecover"
+        ]
+    },
+    "Battle_Coop_Auto_EntryDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
             "type": "DoNothing"
         },
         "next": [
@@ -142,7 +163,35 @@
             "Battle_Coop_Cfg_Ready",
             "Battle_Coop_Auto_OpenSettings",
             "Battle_Coop_Auto_EnterCoop",
-            "[JumpBack]Common_BackHome"
+            "[JumpBack]Battle_Coop_Auto_BackHome"
+        ],
+        "on_error": [
+            "Battle_Coop_Auto_FreezeRecover"
+        ]
+    },
+    "Battle_Coop_Auto_BackHome": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 2,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]Startup_CloseGiftStar",
+            "[JumpBack]Startup_CloseGiftPopup",
+            "[JumpBack]Startup_CloseDailyAttendance",
+            "[JumpBack]Startup_ClosePopupIcon",
+            "Common_HomeCheck",
+            "Common_HomeCheck_Icon",
+            "[JumpBack]Common_NetworkDisconnect",
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Common_SweepEndConfirm",
+            "[JumpBack]Common_BattleEndReturn",
+            "[JumpBack]Common_ClickCancel",
+            "[JumpBack]Common_ClickTopHomeIcon",
+            "[JumpBack]Common_TapHomeIcon"
         ],
         "on_error": [
             "Battle_Coop_Auto_FreezeRecover"
@@ -328,25 +377,37 @@
             "type": "DoNothing"
         }
     },
+    "Battle_Continue_Config": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "enabled": true,
+        "pre_delay": 1000,
+        "rate_limit": 250,
+        "max_hit": 6,
+        "timeout": 3000
+    },
     "Battle_Coop_Auto_ClickContinue": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    885,
-                    635,
-                    198,
-                    70
+                    850,
+                    590,
+                    430,
+                    130
                 ],
-                "expected": [
-                    "^继续$"
-                ]
+                "template": "coop/continue_btn.png",
+                "threshold": 0.85
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 600
+        "post_delay": 400
     },
     "Battle_Coop_Auto_StageName": {
         "recognition": {
@@ -467,7 +528,32 @@
             "type": "DoNothing"
         },
         "next": [
-            "Battle_Coop_Auto_OpenSettings"
+            "Battle_Coop_Auto_RepeatGate_Lobby"
+        ]
+    },
+    "Battle_Coop_Auto_RepeatGate_Lobby": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "TaskRepeat",
+                "custom_action_param": {
+                    "key": "coop",
+                    "max": "1",
+                    "label": "联机自动战斗",
+                    "repeat_next": [
+                        "Battle_Coop_Auto_OpenSettings"
+                    ],
+                    "exit_next": [
+                        "Common_BackHome"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "Common_BackHome"
         ]
     },
     "Battle_Coop_Auto_FinishedDialog": {
@@ -490,6 +576,58 @@
         },
         "action": {
             "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Coop_Auto_FinishedNoStamina",
+            "Battle_Coop_Auto_RepeatGate_Dialog"
+        ]
+    },
+    "Battle_Coop_Auto_FinishedNoStamina": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    320,
+                    200,
+                    640,
+                    280
+                ],
+                "expected": [
+                    "精力不足",
+                    "次数已用尽"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Common_ClickConfirm",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Coop_Auto_RepeatGate_Dialog": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "TaskRepeat",
+                "custom_action_param": {
+                    "key": "coop",
+                    "max": "1",
+                    "label": "联机自动战斗",
+                    "repeat_next": [
+                        "[JumpBack]Common_ClickConfirm",
+                        "Battle_Coop_Auto_OpenSettings"
+                    ],
+                    "exit_next": [
+                        "[JumpBack]Common_ClickConfirm",
+                        "Common_BackHome"
+                    ]
+                }
+            }
         },
         "next": [
             "[JumpBack]Common_ClickConfirm",
@@ -561,7 +699,7 @@
             "type": "DoNothing"
         },
         "next": [
-            "Battle_Coop_Auto_Start"
+            "Battle_Coop_Auto_EntryDispatch"
         ]
     },
     "Battle_Coop_Auto_FreezeRecover": {
@@ -573,7 +711,7 @@
         },
         "next": [
             "[JumpBack]Common_RestartApp",
-            "Battle_Coop_Auto_Start"
+            "Battle_Coop_Auto_EntryDispatch"
         ]
     },
     "Battle_Multi_Start": {
@@ -3253,6 +3391,26 @@
                 "target": [
                     1146,
                     425,
+                    24,
+                    24
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Core_Assist4_SupportDispatch"
+        ]
+    },
+    "Battle_Core_Assist4_Slot6": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1146,
+                    486,
                     24,
                     24
                 ]
@@ -10055,7 +10213,35 @@
             "Battle_Outlier_ClickCard",
             "Battle_Outlier_ClickMultiTab",
             "Battle_Outlier_EnterDungeon",
-            "[JumpBack]Common_BackHome"
+            "[JumpBack]Battle_Outlier_BackHome"
+        ],
+        "on_error": [
+            "Battle_Outlier_FreezeRecover"
+        ]
+    },
+    "Battle_Outlier_BackHome": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 2,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]Startup_CloseGiftStar",
+            "[JumpBack]Startup_CloseGiftPopup",
+            "[JumpBack]Startup_CloseDailyAttendance",
+            "[JumpBack]Startup_ClosePopupIcon",
+            "Common_HomeCheck",
+            "Common_HomeCheck_Icon",
+            "[JumpBack]Battle_Outlier_NetworkDisconnect",
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Common_SweepEndConfirm",
+            "[JumpBack]Common_BattleEndReturn",
+            "[JumpBack]Common_ClickCancel",
+            "[JumpBack]Common_ClickTopHomeIcon",
+            "[JumpBack]Common_TapHomeIcon"
         ],
         "on_error": [
             "Battle_Outlier_FreezeRecover"
@@ -10846,15 +11032,7 @@
             }
         },
         "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    1110,
-                    658,
-                    90,
-                    26
-                ]
-            }
+            "type": "Click"
         },
         "post_delay": 1200
     },
@@ -10983,5 +11161,1632 @@
         "action": {
             "type": "DoNothing"
         }
+    },
+    "Battle_Drop_CellQty": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    74,
+                    578,
+                    88,
+                    26
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Battle_Drop_OpenReport": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "OpenDropReport",
+                "custom_action_param": {
+                    "open_browser": true
+                }
+            }
+        }
+    },
+    "Battle_SAP_Refill_Open": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    722,
+                    3,
+                    191,
+                    86
+                ],
+                "template": "battle/sap_plus.png",
+                "threshold": 0.78
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 400,
+        "next": [
+            "Battle_SAP_Refill_Dialog"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_SAP_Refill_Dialog": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    513,
+                    104,
+                    240,
+                    119
+                ],
+                "expected": [
+                    "回复"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 200,
+        "next": [
+            "Battle_SAP_Refill_AddTo60",
+            "Battle_SAP_Refill_Exchange"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_SAP_Refill_AddTo60": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    579,
+                    295,
+                    115,
+                    71
+                ],
+                "expected": [
+                    "60"
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    747,
+                    316,
+                    41,
+                    20
+                ]
+            }
+        },
+        "max_hit": 15,
+        "pre_delay": 100,
+        "post_delay": 120,
+        "next": [
+            "Battle_SAP_Refill_AddTo60",
+            "Battle_SAP_Refill_Exchange"
+        ]
+    },
+    "Battle_SAP_Refill_Exchange": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    553,
+                    416,
+                    183,
+                    85
+                ],
+                "expected": [
+                    "兑换"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600
+    },
+    "Battle_Taoyuan_Start": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "TaskRepeat",
+                "custom_action_param": {
+                    "key": "taoyuan",
+                    "reset": true
+                }
+            }
+        },
+        "next": [
+            "Battle_Taoyuan_EnterFromDrawer",
+            "Battle_Taoyuan_OpenMenu",
+            "[JumpBack]Common_BackHome"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_OpenMenu": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1190,
+                    0,
+                    90,
+                    90
+                ],
+                "template": "home/menu_icon.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "next": [
+            "Battle_Taoyuan_EnterFromDrawer",
+            "Battle_Taoyuan_OpenMenu"
+        ]
+    },
+    "Battle_Taoyuan_EnterFromDrawer": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    740,
+                    260,
+                    220,
+                    70
+                ],
+                "expected": [
+                    "神狱桃源乡",
+                    "桃源乡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 250,
+        "post_delay": 1500,
+        "timeout": 15000,
+        "next": [
+            "Battle_Taoyuan_SelectElement",
+            "Battle_Taoyuan_EnterFromDrawer"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_SelectElement": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    283,
+                    480,
+                    972,
+                    151
+                ],
+                "expected": [
+                    "朱雀"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 300,
+        "post_delay": 500,
+        "timeout": 10000,
+        "next": [
+            "Battle_Taoyuan_StageDispatch",
+            "Battle_Taoyuan_SelectElement"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_StageDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Taoyuan_SelectLost60"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_SelectLost60": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    78,
+                    232,
+                    1184,
+                    227
+                ],
+                "expected": [
+                    "迷失"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    -70,
+                    0,
+                    0
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "post_delay": 900,
+        "timeout": 10000,
+        "next": [
+            "Battle_Taoyuan_Lost60_Ready",
+            "Battle_Taoyuan_Lost60_SelectRow",
+            "Battle_Taoyuan_SelectLost60"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_Lost60_SelectRow": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    865,
+                    107,
+                    234,
+                    84
+                ],
+                "expected": [
+                    "之",
+                    "物"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    810,
+                    446,
+                    19,
+                    18
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "post_delay": 400,
+        "timeout": 8000,
+        "next": [
+            "Battle_Taoyuan_Lost60_Ready",
+            "Battle_Taoyuan_Lost60_SelectRow"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_Lost60_Ready": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    861,
+                    111,
+                    240,
+                    110
+                ],
+                "expected": [
+                    "60"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 250,
+        "next": [
+            "Battle_Taoyuan_Sweep60"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_Sweep60": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    592,
+                    171,
+                    114
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 300,
+        "post_delay": 400,
+        "next": [
+            "Battle_Taoyuan_ConfirmSweep",
+            "Battle_Taoyuan_Insufficient60",
+            "Battle_Taoyuan_NotCleared"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_Insufficient60": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    508,
+                    319,
+                    259,
+                    76
+                ],
+                "expected": [
+                    "所需材料"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SAP_Refill_Open",
+            "Battle_Taoyuan_Sweep60"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_SelectLost80": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    78,
+                    232,
+                    1184,
+                    227
+                ],
+                "template": "taoyuan/lost_fire.png",
+                "threshold": 0.78
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    -70,
+                    0,
+                    0
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "post_delay": 600,
+        "timeout": 8000,
+        "next": [
+            "Battle_Taoyuan_Sweep80",
+            "Battle_Taoyuan_SelectLost80"
+        ],
+        "on_error": [
+            "Battle_Taoyuan_SelectLost80_OCR"
+        ]
+    },
+    "Battle_Taoyuan_SelectLost80_OCR": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    78,
+                    232,
+                    1184,
+                    227
+                ],
+                "expected": [
+                    "遗落"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    -70,
+                    0,
+                    0
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "post_delay": 600,
+        "next": [
+            "Battle_Taoyuan_Sweep80"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_Sweep80": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    592,
+                    171,
+                    114
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 300,
+        "post_delay": 400,
+        "next": [
+            "Battle_Taoyuan_ConfirmSweep",
+            "Battle_Taoyuan_Insufficient80",
+            "Battle_Taoyuan_NotCleared"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_Insufficient80": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    508,
+                    319,
+                    259,
+                    76
+                ],
+                "expected": [
+                    "所需材料"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Taoyuan_SelectLost60"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_SelectBoss": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    78,
+                    232,
+                    1184,
+                    227
+                ],
+                "template": "taoyuan/boss_fire.png",
+                "threshold": 0.78
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    -70,
+                    0,
+                    0
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "post_delay": 600,
+        "timeout": 8000,
+        "next": [
+            "Battle_Taoyuan_BossDifficulty",
+            "Battle_Taoyuan_SelectBoss"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_BossDifficulty": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    592,
+                    171,
+                    114
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    800,
+                    559,
+                    38,
+                    60
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "post_delay": 400,
+        "next": [
+            "Battle_Taoyuan_SweepBoss"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_SweepBoss": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    592,
+                    171,
+                    114
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 300,
+        "post_delay": 400,
+        "next": [
+            "Battle_Taoyuan_ConfirmSweep",
+            "Battle_Taoyuan_InsufficientBoss",
+            "Battle_Taoyuan_NotCleared"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_InsufficientBoss": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    508,
+                    319,
+                    259,
+                    76
+                ],
+                "expected": [
+                    "所需材料"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Taoyuan_SelectLost80",
+            "Battle_Taoyuan_SelectLost80_OCR"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_ConfirmSweep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    535,
+                    423,
+                    207,
+                    109
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 250,
+        "post_delay": 600,
+        "next": [
+            "Battle_Taoyuan_SweepResultWait"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_SweepResultWait": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    791,
+                    612,
+                    224,
+                    107
+                ],
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "timeout": 60000,
+        "pre_delay": 300,
+        "next": [
+            "Battle_Taoyuan_SweepGate"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_SweepGate": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "TaskRepeat",
+                "custom_action_param": {
+                    "key": "taoyuan",
+                    "max": "1",
+                    "label": "神狱桃源乡扫荡",
+                    "repeat_next": [
+                        "Battle_Taoyuan_SweepAgain",
+                        "Battle_Taoyuan_SweepConfirmDone"
+                    ],
+                    "exit_next": [
+                        "Battle_Taoyuan_SweepConfirmDone",
+                        "Common_BackHome"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "Battle_Taoyuan_SweepConfirmDone",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_SweepAgain": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1030,
+                    635,
+                    175,
+                    70
+                ],
+                "expected": [
+                    "再次扫荡",
+                    "再次"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 350,
+        "post_delay": 900,
+        "timeout": 4000,
+        "next": [
+            "Battle_Taoyuan_SweepResultWait",
+            "Battle_Taoyuan_SweepConfirmDone"
+        ],
+        "on_error": [
+            "Battle_Taoyuan_SweepConfirmDone"
+        ]
+    },
+    "Battle_Taoyuan_SweepConfirmDone": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    791,
+                    612,
+                    224,
+                    107
+                ],
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 300,
+        "post_delay": 900,
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "Common_BackHome"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Taoyuan_NotCleared": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    473,
+                    321,
+                    333,
+                    74
+                ],
+                "expected": [
+                    "需要通过"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "⚠️ 该难度尚未通关，无法扫荡，自动返回主页"
+        },
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_Start": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "TaskRepeat",
+                "custom_action_param": {
+                    "key": "shenmian",
+                    "reset": true
+                }
+            }
+        },
+        "next": [
+            "Battle_Shenmian_EnterFromDrawer",
+            "Battle_Shenmian_OpenMenu",
+            "[JumpBack]Common_BackHome"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_OpenMenu": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1190,
+                    0,
+                    90,
+                    90
+                ],
+                "template": "home/menu_icon.png",
+                "threshold": 0.75
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "next": [
+            "Battle_Shenmian_EnterFromDrawer",
+            "Battle_Shenmian_OpenMenu"
+        ]
+    },
+    "Battle_Shenmian_EnterFromDrawer": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    760,
+                    330,
+                    200,
+                    70
+                ],
+                "expected": [
+                    "神眠之地",
+                    "神眠"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 250,
+        "post_delay": 1500,
+        "timeout": 15000,
+        "next": [
+            "Battle_Shenmian_SelectElement",
+            "Battle_Shenmian_EnterFromDrawer"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_SelectElement": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    440,
+                    11,
+                    806,
+                    667
+                ],
+                "expected": [
+                    "熔岩"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -40,
+                    -40,
+                    0,
+                    0
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "post_delay": 600,
+        "timeout": 10000,
+        "next": [
+            "Battle_Shenmian_OnStageMap",
+            "Battle_Shenmian_SelectElement"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_OnStageMap": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    60,
+                    340,
+                    1180,
+                    220
+                ],
+                "expected": [
+                    "懊悔",
+                    "褪色",
+                    "罪人",
+                    "天使"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Shenmian_StageDispatch"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_StageDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Shenmian_SelectLv90"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_SelectLv90": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    90,
+                    492,
+                    1120,
+                    45
+                ],
+                "expected": [
+                    "懊悔的新生",
+                    "懊悔"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "timeout": 12000,
+        "next": [
+            "Battle_Shenmian_Lv90_SelectDiff",
+            "Battle_Shenmian_SelectLv90"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_Lv90_SelectDiff": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    592,
+                    171,
+                    114
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    807,
+                    354,
+                    24,
+                    34
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Shenmian_Lv90_ConfirmDiff",
+            "Battle_Shenmian_Sweep90"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_Lv90_ConfirmDiff": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1040,
+                    105,
+                    130,
+                    58
+                ],
+                "expected": [
+                    "90"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 250,
+        "next": [
+            "Battle_Shenmian_Sweep90"
+        ]
+    },
+    "Battle_Shenmian_Sweep90": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    592,
+                    171,
+                    114
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Shenmian_ConfirmSweep",
+            "Battle_Shenmian_Insufficient90",
+            "Battle_Taoyuan_NotCleared"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_Insufficient90": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    508,
+                    319,
+                    259,
+                    76
+                ],
+                "expected": [
+                    "所需材料"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SAP_Refill_Open",
+            "Battle_Shenmian_Sweep90"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_SelectFaded": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    90,
+                    492,
+                    1120,
+                    45
+                ],
+                "expected": [
+                    "褪色的罪人",
+                    "褪色"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "timeout": 12000,
+        "next": [
+            "Battle_Shenmian_Faded_SelectDiff",
+            "Battle_Shenmian_SelectFaded"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_Faded_SelectDiff": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    592,
+                    171,
+                    114
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    796,
+                    124,
+                    42,
+                    60
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Shenmian_Faded_ConfirmDiff",
+            "Battle_Shenmian_SweepFaded"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_Faded_ConfirmDiff": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1040,
+                    105,
+                    130,
+                    58
+                ],
+                "expected": [
+                    "100"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 250,
+        "next": [
+            "Battle_Shenmian_SweepFaded"
+        ]
+    },
+    "Battle_Shenmian_SweepFaded": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    592,
+                    171,
+                    114
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Shenmian_ConfirmSweep",
+            "Battle_Shenmian_InsufficientFaded",
+            "Battle_Taoyuan_NotCleared"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_InsufficientFaded": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    508,
+                    319,
+                    259,
+                    76
+                ],
+                "expected": [
+                    "所需材料"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Shenmian_SelectLv90"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_ConfirmSweep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    535,
+                    423,
+                    207,
+                    109
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 250,
+        "post_delay": 600,
+        "next": [
+            "Battle_Shenmian_SweepResultWait"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_SweepResultWait": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    791,
+                    612,
+                    224,
+                    107
+                ],
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "timeout": 60000,
+        "pre_delay": 300,
+        "next": [
+            "Battle_Shenmian_SweepGate"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_SweepGate": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "TaskRepeat",
+                "custom_action_param": {
+                    "key": "shenmian",
+                    "max": "1",
+                    "label": "神眠之地扫荡",
+                    "repeat_next": [
+                        "Battle_Shenmian_SweepAgain",
+                        "Battle_Shenmian_SweepConfirmDone"
+                    ],
+                    "exit_next": [
+                        "Battle_Shenmian_SweepConfirmDone",
+                        "Common_BackHome"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "Battle_Shenmian_SweepConfirmDone",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_SweepAgain": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1030,
+                    635,
+                    180,
+                    75
+                ],
+                "expected": [
+                    "再次扫荡",
+                    "再次"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 350,
+        "post_delay": 900,
+        "timeout": 4000,
+        "next": [
+            "Battle_Shenmian_SweepResultWait",
+            "Battle_Shenmian_SweepConfirmDone"
+        ],
+        "on_error": [
+            "Battle_Shenmian_SweepConfirmDone"
+        ]
+    },
+    "Battle_Shenmian_SweepConfirmDone": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    791,
+                    612,
+                    224,
+                    107
+                ],
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 300,
+        "post_delay": 900,
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "Common_BackHome"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_SelectHigh": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    797,
+                    347,
+                    218,
+                    189
+                ],
+                "expected": [
+                    "罪人"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "timeout": 12000,
+        "next": [
+            "Battle_Shenmian_High_SelectDiff",
+            "Battle_Shenmian_SelectHigh"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_High_SelectDiff": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1034,
+                    605,
+                    227,
+                    92
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    807,
+                    134,
+                    23,
+                    33
+                ]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Battle_Shenmian_High_ConfirmDiff",
+            "Battle_Shenmian_High_ClickSortie"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_High_ConfirmDiff": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1040,
+                    105,
+                    130,
+                    58
+                ],
+                "expected": [
+                    "200"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 250,
+        "next": [
+            "Battle_Shenmian_High_ClickSortie"
+        ]
+    },
+    "Battle_Shenmian_High_ClickSortie": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    859,
+                    453,
+                    420,
+                    266
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "timeout": 8000,
+        "next": [
+            "Battle_Shenmian_High_NoTicket",
+            "Battle_Shenmian_High_InitialSupport",
+            "Battle_Shenmian_High_ChainPrep"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_High_NoTicket": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    360,
+                    240,
+                    560,
+                    240
+                ],
+                "expected": [
+                    "不足"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "⚠️ 神眠之地：邀请函/门票不足，停止挑战并返回主页"
+        },
+        "next": [
+            "[JumpBack]Common_ClickConfirm",
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_High_InitialSupport": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    480,
+                    30,
+                    320,
+                    75
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    360,
+                    220,
+                    220,
+                    80
+                ]
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Shenmian_High_ChainPrep",
+            "Battle_Shenmian_High_InitialSupport"
+        ]
+    },
+    "Battle_Shenmian_High_ChainPrep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1040,
+                    565,
+                    230,
+                    105
+                ],
+                "expected": [
+                    "出击"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
+            "[JumpBack]Battle_Core_Assist4_Run",
+            "Battle_Shenmian_High_ChainWaitEnd"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
+    },
+    "Battle_Shenmian_High_ChainWaitEnd": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MonitorChainBattle",
+                "custom_action_param": {
+                    "label": "神眠之地连战",
+                    "return_node": "Battle_Shenmian_OnStageMap"
+                }
+            }
+        },
+        "next": [
+            "Common_BackHome"
+        ],
+        "on_error": [
+            "Common_BackHome"
+        ]
     }
 }

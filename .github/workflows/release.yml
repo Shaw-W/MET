@@ -1,7 +1,7 @@
 name: Build & Release (Windows x86_64)
 
 env:
-  # 留空自动拉取最新 Release；如需锁版本可填写具体 tag（如 v5.16.1 / v2.11.2）
+  # 留空自动拉取最新 Release；如需锁版本可填写具体 tag（如 v6.0.0 / v2.13.0）
   MAAFW_VERSION: ""
   MXU_VERSION: ""
 

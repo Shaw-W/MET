@@ -36,6 +36,7 @@
         "action": {
             "type": "Click"
         },
+        "max_hit": 8,
         "post_delay": 800,
         "next": [
             "Daily_MonthlyCard_CheckEmpty",
@@ -63,6 +64,7 @@
         "action": {
             "type": "Click"
         },
+        "max_hit": 8,
         "post_delay": 600,
         "next": [
             "Daily_MonthlyCard_CheckEmpty",
@@ -81,8 +83,10 @@
                     45
                 ],
                 "expected": [
-                    "0关/0次",
-                    "0关"
+                    "[^\\d]0关/0次",
+                    "^0关/0次",
+                    "[^\\d]0关",
+                    "^0关"
                 ]
             }
         },
@@ -104,7 +108,9 @@
                     70
                 ],
                 "expected": [
-                    "一键扫荡"
+                    "一键扫荡",
+                    "键扫荡",
+                    "扫荡"
                 ]
             }
         },
