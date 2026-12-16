@@ -119,9 +119,14 @@ jobs:
 
       - name: Extract MaaFramework & MXU
         run: |
-          mkdir -p deps/maafw deps/mxu
-          unzip -q deps/downloads/maafw/*.zip -d deps/maafw
-          unzip -q deps/downloads/mxu/*.zip -d deps/mxu
+          python -c "
+          import glob, pathlib, zipfile
+          for pattern, dest in [('deps/downloads/maafw/*.zip', 'deps/maafw'), ('deps/downloads/mxu/*.zip', 'deps/mxu')]:
+              pathlib.Path(dest).mkdir(parents=True, exist_ok=True)
+              for z in glob.glob(pattern):
+                  with zipfile.ZipFile(z) as zf:
+                      zf.extractall(dest)
+          "
 
       - name: Fetch OCR models (MaaCommonAssets)
         run: python tools/configure.py
