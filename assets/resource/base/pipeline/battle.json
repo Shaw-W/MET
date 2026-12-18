@@ -283,6 +283,7 @@
             "type": "Click"
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_Coop_Auto_OpenSettings",
             "Battle_Coop_Auto_EnterCoop"
@@ -307,6 +308,7 @@
             "type": "Click"
         },
         "post_delay": 600,
+        "max_hit": 8,
         "next": [
             "Battle_Coop_Cfg_Ready",
             "Battle_Coop_Auto_OpenSettings"
@@ -1449,6 +1451,7 @@
             "type": "Click"
         },
         "post_delay": 1500,
+        "max_hit": 8,
         "next": [
             "Battle_GodSleep_SelectAttribute",
             "Battle_GodSleep_SelectEntry"
@@ -1481,6 +1484,7 @@
             }
         },
         "post_delay": 800,
+        "max_hit": 8,
         "next": [
             "Battle_GodSleep_SelectBoss",
             "Battle_GodSleep_SelectAttribute"
@@ -3484,7 +3488,66 @@
         "post_delay": 600,
         "next": [
             "Battle_Core_Assist4_WaitPopupForGods",
-            "Battle_Core_Assist4_OpenPopupForGods"
+            "Battle_Core_Assist4_OpenPopupForGods_Retry1",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopupForGods_Retry1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_WaitPopupForGods",
+            "Battle_Core_Assist4_OpenPopupForGods_Retry2",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopupForGods_Retry2": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800,
+        "next": [
+            "Battle_Core_Assist4_WaitPopupForGods",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
         ]
     },
     "Battle_Core_Assist4_WaitPopupForGods": {
@@ -3617,7 +3680,66 @@
         "post_delay": 600,
         "next": [
             "Battle_Core_Assist4_WaitPopupForTitan",
-            "Battle_Core_Assist4_OpenPopupForTitan"
+            "Battle_Core_Assist4_OpenPopupForTitan_Retry1",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopupForTitan_Retry1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_WaitPopupForTitan",
+            "Battle_Core_Assist4_OpenPopupForTitan_Retry2",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopupForTitan_Retry2": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800,
+        "next": [
+            "Battle_Core_Assist4_WaitPopupForTitan",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
         ]
     },
     "Battle_Core_Assist4_WaitPopupForTitan": {
@@ -3750,7 +3872,66 @@
         "post_delay": 600,
         "next": [
             "Battle_Core_Assist4_WaitPopup",
-            "Battle_Core_Assist4_OpenPopup"
+            "Battle_Core_Assist4_OpenPopup_Retry1",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopup_Retry1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "Battle_Core_Assist4_WaitPopup",
+            "Battle_Core_Assist4_OpenPopup_Retry2",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
+        ]
+    },
+    "Battle_Core_Assist4_OpenPopup_Retry2": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    970,
+                    380,
+                    120,
+                    45
+                ],
+                "expected": [
+                    "支援"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800,
+        "next": [
+            "Battle_Core_Assist4_WaitPopup",
+            "Battle_Core_Assist4_PreSortie"
+        ],
+        "on_error": [
+            "Battle_Core_Assist4_PreSortie"
         ]
     },
     "Battle_Core_Assist4_WaitPopup": {
@@ -4037,6 +4218,7 @@
             "type": "Click"
         },
         "post_delay": 500,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_ClickDrawerItem",
             "Battle_SoulPurify_OpenMenu"
@@ -4239,6 +4421,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitStage_Fire",
             "Battle_SoulPurify_StepFire"
@@ -4368,6 +4551,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitSix_AfterFire",
             "Battle_SoulPurify_BackSix_Fire"
@@ -4424,6 +4608,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitStage_Water",
             "Battle_SoulPurify_StepWater"
@@ -4553,6 +4738,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitSix_AfterWater",
             "Battle_SoulPurify_BackSix_Water"
@@ -4609,6 +4795,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitStage_Earth",
             "Battle_SoulPurify_StepEarth"
@@ -4738,6 +4925,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitSix_AfterEarth",
             "Battle_SoulPurify_BackSix_Earth"
@@ -4794,6 +4982,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitStage_Wind",
             "Battle_SoulPurify_StepWind"
@@ -4923,6 +5112,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitSix_AfterWind",
             "Battle_SoulPurify_BackSix_Wind"
@@ -4979,6 +5169,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitStage_Light",
             "Battle_SoulPurify_StepLight"
@@ -5108,6 +5299,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitSix_AfterLight",
             "Battle_SoulPurify_BackSix_Light"
@@ -5164,6 +5356,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_WaitStage_Dark",
             "Battle_SoulPurify_StepDark"
@@ -5747,6 +5940,35 @@
             "Battle_SoulPurify_OneBattleDone"
         ]
     },
+    "Battle_Core_DismissInitialSupport": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    45,
+                    280,
+                    55
+                ],
+                "expected": [
+                    "选择支援",
+                    "支援虚数体"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    245,
+                    360,
+                    100,
+                    80
+                ]
+            }
+        },
+        "post_delay": 700
+    },
     "Battle_SoulPurify_WaitPrep": {
         "recognition": {
             "type": "OCR",
@@ -5765,7 +5987,9 @@
         "action": {
             "type": "DoNothing"
         },
+        "post_delay": 700,
         "next": [
+            "Battle_SoulPurify_InitialSupportPopup",
             "[JumpBack]Battle_Core_Assist4_Run",
             "Battle_SoulPurify_WaitBattle"
         ]
@@ -5782,6 +6006,7 @@
         "next": [
             "Battle_SoulPurify_Settlement",
             "Battle_SoulPurify_OneBattleDone",
+            "[JumpBack]Battle_Core_DismissInitialSupport",
             "[JumpBack]Battle_Core_Assist4_ClickSortie",
             "[JumpBack]Battle_Core_EnableAuto",
             "[JumpBack]Battle_SoulPurify_AllWipedSelect",
@@ -6362,7 +6587,9 @@
         "action": {
             "type": "DoNothing"
         },
+        "post_delay": 700,
         "next": [
+            "Battle_SoulPurify_VH_AfterClickSupport",
             "[JumpBack]Battle_SoulPurify_VH_EnsureChainOff",
             "[JumpBack]Battle_SoulPurify_VH_DoOneBattle",
             "Battle_SoulPurify_VH_Loop"
@@ -6505,7 +6732,9 @@
         "action": {
             "type": "DoNothing"
         },
+        "post_delay": 700,
         "next": [
+            "Battle_SoulPurify_VH_ChainSupport",
             "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
             "Battle_SoulPurify_VH_ChainSyncAP",
             "Battle_SoulPurify_VH_ChainAfterSettings"
@@ -6993,6 +7222,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitFire",
             "Battle_SoulPurify_M_EnterFire"
@@ -7037,6 +7267,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitSixFire",
             "Battle_SoulPurify_M_BackFire"
@@ -7093,6 +7324,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitWater",
             "Battle_SoulPurify_M_EnterWater"
@@ -7137,6 +7369,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitSixWater",
             "Battle_SoulPurify_M_BackWater"
@@ -7193,6 +7426,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitEarth",
             "Battle_SoulPurify_M_EnterEarth"
@@ -7237,6 +7471,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitSixEarth",
             "Battle_SoulPurify_M_BackEarth"
@@ -7293,6 +7528,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitWind",
             "Battle_SoulPurify_M_EnterWind"
@@ -7337,6 +7573,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitSixWind",
             "Battle_SoulPurify_M_BackWind"
@@ -7393,6 +7630,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitLight",
             "Battle_SoulPurify_M_EnterLight"
@@ -7437,6 +7675,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitSixLight",
             "Battle_SoulPurify_M_BackLight"
@@ -7493,6 +7732,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitDark",
             "Battle_SoulPurify_M_EnterDark"
@@ -7537,6 +7777,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_M_WaitSixDark",
             "Battle_SoulPurify_M_BackDark"
@@ -7598,6 +7839,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_VH_WaitStage",
             "Battle_SoulPurify_VH_EnterFire"
@@ -7621,6 +7863,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_VH_WaitStage",
             "Battle_SoulPurify_VH_EnterWater"
@@ -7644,6 +7887,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_VH_WaitStage",
             "Battle_SoulPurify_VH_EnterEarth"
@@ -7667,6 +7911,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_VH_WaitStage",
             "Battle_SoulPurify_VH_EnterWind"
@@ -7690,6 +7935,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_VH_WaitStage",
             "Battle_SoulPurify_VH_EnterLight"
@@ -7713,6 +7959,7 @@
             }
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_SoulPurify_VH_WaitStage",
             "Battle_SoulPurify_VH_EnterDark"
@@ -7837,7 +8084,8 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 550,
+        "max_hit": 6,
+        "post_delay": 750,
         "next": [
             "Battle_Ziwei_ClickDrawerItem",
             "Battle_Ziwei_OpenMenu"
@@ -7862,6 +8110,7 @@
             "type": "Click"
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Battle_Ziwei_OnSixScreen",
             "Battle_Ziwei_OnStageList",
@@ -8102,13 +8351,16 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    1095,
-                    160,
-                    65,
-                    175
+                    750,
+                    515,
+                    290,
+                    70
                 ],
                 "expected": [
-                    "^40$"
+                    "紫微歼星战",
+                    "歼星战",
+                    "简单",
+                    "普通"
                 ]
             }
         },
@@ -8476,9 +8728,9 @@
             "param": {
                 "roi": [
                     1030,
-                    457,
-                    115,
-                    55
+                    452,
+                    185,
+                    65
                 ],
                 "expected": [
                     "讨伐"
@@ -8489,6 +8741,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "max_hit": 8,
         "next": [
             "Battle_Ziwei_ChainRefillPopup",
             "Battle_Ziwei_ChainSupport",
@@ -8542,9 +8795,9 @@
             "param": {
                 "roi": [
                     1030,
-                    576,
-                    115,
-                    55
+                    570,
+                    185,
+                    65
                 ],
                 "expected": [
                     "讨伐"
@@ -8555,6 +8808,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "max_hit": 8,
         "next": [
             "Battle_Ziwei_ChainRefillPopup",
             "Battle_Ziwei_ChainSupport",
@@ -9274,7 +9528,8 @@
                     65
                 ],
                 "expected": [
-                    "选择支援虚数体"
+                    "选择支援",
+                    "支援虚数体"
                 ]
             }
         },
@@ -9290,6 +9545,7 @@
             }
         },
         "post_delay": 700,
+        "max_hit": 8,
         "next": [
             "Battle_Ziwei_ChainPrep",
             "Battle_Ziwei_ChainSupport"
@@ -9313,7 +9569,9 @@
         "action": {
             "type": "DoNothing"
         },
+        "post_delay": 700,
         "next": [
+            "Battle_Ziwei_ChainSupport",
             "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
             "Battle_Ziwei_ChainOpenSettings",
             "Battle_Ziwei_ChainAfterSettings"
@@ -9338,6 +9596,7 @@
             "type": "Click"
         },
         "post_delay": 650,
+        "max_hit": 8,
         "next": [
             "Battle_Ziwei_ChainWaitSettings",
             "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
@@ -11162,36 +11421,6 @@
             "type": "DoNothing"
         }
     },
-    "Battle_Drop_CellQty": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    74,
-                    578,
-                    88,
-                    26
-                ]
-            }
-        },
-        "action": {
-            "type": "DoNothing"
-        }
-    },
-    "Battle_Drop_OpenReport": {
-        "recognition": {
-            "type": "DirectHit"
-        },
-        "action": {
-            "type": "Custom",
-            "param": {
-                "custom_action": "OpenDropReport",
-                "custom_action_param": {
-                    "open_browser": true
-                }
-            }
-        }
-    },
     "Battle_SAP_Refill_Open": {
         "recognition": {
             "type": "TemplateMatch",
@@ -11340,6 +11569,7 @@
             "type": "Click"
         },
         "post_delay": 500,
+        "max_hit": 8,
         "next": [
             "Battle_Taoyuan_EnterFromDrawer",
             "Battle_Taoyuan_OpenMenu"
@@ -11367,6 +11597,7 @@
         "pre_delay": 250,
         "post_delay": 1500,
         "timeout": 15000,
+        "max_hit": 8,
         "next": [
             "Battle_Taoyuan_SelectElement",
             "Battle_Taoyuan_EnterFromDrawer"
@@ -11396,6 +11627,7 @@
         "pre_delay": 300,
         "post_delay": 500,
         "timeout": 10000,
+        "max_hit": 8,
         "next": [
             "Battle_Taoyuan_StageDispatch",
             "Battle_Taoyuan_SelectElement"
@@ -11447,6 +11679,7 @@
         "pre_delay": 300,
         "post_delay": 900,
         "timeout": 10000,
+        "max_hit": 8,
         "next": [
             "Battle_Taoyuan_Lost60_Ready",
             "Battle_Taoyuan_Lost60_SelectRow",
@@ -11486,6 +11719,7 @@
         "pre_delay": 300,
         "post_delay": 400,
         "timeout": 8000,
+        "max_hit": 8,
         "next": [
             "Battle_Taoyuan_Lost60_Ready",
             "Battle_Taoyuan_Lost60_SelectRow"
@@ -11603,6 +11837,7 @@
         "pre_delay": 300,
         "post_delay": 600,
         "timeout": 8000,
+        "max_hit": 8,
         "next": [
             "Battle_Taoyuan_Sweep80",
             "Battle_Taoyuan_SelectLost80"
@@ -11728,6 +11963,7 @@
         "pre_delay": 300,
         "post_delay": 600,
         "timeout": 8000,
+        "max_hit": 8,
         "next": [
             "Battle_Taoyuan_BossDifficulty",
             "Battle_Taoyuan_SelectBoss"
@@ -12032,6 +12268,7 @@
             "type": "Click"
         },
         "post_delay": 500,
+        "max_hit": 8,
         "next": [
             "Battle_Shenmian_EnterFromDrawer",
             "Battle_Shenmian_OpenMenu"
@@ -12059,6 +12296,7 @@
         "pre_delay": 250,
         "post_delay": 1500,
         "timeout": 15000,
+        "max_hit": 8,
         "next": [
             "Battle_Shenmian_SelectElement",
             "Battle_Shenmian_EnterFromDrawer"
@@ -12096,6 +12334,7 @@
         "pre_delay": 300,
         "post_delay": 600,
         "timeout": 10000,
+        "max_hit": 8,
         "next": [
             "Battle_Shenmian_OnStageMap",
             "Battle_Shenmian_SelectElement"
@@ -12167,6 +12406,7 @@
         },
         "post_delay": 500,
         "timeout": 12000,
+        "max_hit": 8,
         "next": [
             "Battle_Shenmian_Lv90_SelectDiff",
             "Battle_Shenmian_SelectLv90"
@@ -12308,6 +12548,7 @@
         },
         "post_delay": 500,
         "timeout": 12000,
+        "max_hit": 8,
         "next": [
             "Battle_Shenmian_Faded_SelectDiff",
             "Battle_Shenmian_SelectFaded"
@@ -12587,6 +12828,7 @@
         },
         "post_delay": 500,
         "timeout": 12000,
+        "max_hit": 8,
         "next": [
             "Battle_Shenmian_High_SelectDiff",
             "Battle_Shenmian_SelectHigh"
@@ -12736,6 +12978,7 @@
             }
         },
         "post_delay": 600,
+        "max_hit": 8,
         "next": [
             "Battle_Shenmian_High_ChainPrep",
             "Battle_Shenmian_High_InitialSupport"
@@ -12759,7 +13002,9 @@
         "action": {
             "type": "DoNothing"
         },
+        "post_delay": 700,
         "next": [
+            "Battle_Shenmian_High_InitialSupport",
             "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
             "[JumpBack]Battle_Core_Assist4_Run",
             "Battle_Shenmian_High_ChainWaitEnd"

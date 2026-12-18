@@ -31,8 +31,7 @@ type ocrDetailJSON struct {
 }
 
 type CoopAutoMonitorAction struct {
-	root    string
-	tracker *DropTracker
+	root string
 }
 
 func (a *CoopAutoMonitorAction) saveDebugScreenshot(img image.Image, tag string) string {
@@ -288,7 +287,6 @@ func (a *CoopAutoMonitorAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) 
 
 		// 4. Rising-edge detection on "战斗结算" screen ([40, 5, 200, 55]).
 		if rec, err := ctx.RunRecognition("Battle_Coop_Auto_Settlement", img); err == nil && rec != nil && rec.Hit {
-			checkImg := img
 			if !inSettlement {
 				inSettlement = true
 				completed++
@@ -303,17 +301,11 @@ func (a *CoopAutoMonitorAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) 
 				} else {
 					msg = fmt.Sprintf("⚔️ 联机连战：已完成第 %d 场", completed)
 				}
-				if dropSummary := a.tracker.RecordSettlementWithRetry(ctx, tasker, ctrl, img, "联机自动战斗", stage); dropSummary != "" {
-					msg += " | " + dropSummary
-				}
 				a.logf("%s", msg)
 				notifyMXU(ctx, msg)
-				if fresh, fErr := ctrl.CacheImage(); fErr == nil && fresh != nil {
-					checkImg = fresh
-				}
 			}
 			// Auto-click "继续" button with configurable delay & vanish-verification retry.
-			if cRec, cErr := ctx.RunRecognition("Battle_Coop_Auto_ClickContinue", checkImg); cErr == nil && cRec != nil && cRec.Hit {
+			if cRec, cErr := ctx.RunRecognition("Battle_Coop_Auto_ClickContinue", img); cErr == nil && cRec != nil && cRec.Hit {
 				clickContinueWithRetry(ctx, tasker, ctrl, a.logf)
 			}
 		} else {
@@ -417,10 +409,9 @@ func (a *SaveRewardSnapshotAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 }
 
 type ReportBattleResultAction struct {
-	mu      sync.Mutex
-	counts  map[string]int
-	total   int
-	tracker *DropTracker
+	mu     sync.Mutex
+	counts map[string]int
+	total  int
 }
 
 type reportBattleParam struct {
@@ -444,7 +435,7 @@ func normalizeStageKey(s string) string {
 	return replacer.Replace(s)
 }
 
-func (a *ReportBattleResultAction) recordAndNotify(ctx *maa.Context, tasker *maa.Tasker, ctrl *maa.Controller, img image.Image, label, stage string) {
+func (a *ReportBattleResultAction) recordAndNotify(ctx *maa.Context, label, stage string) {
 	normStage := normalizeStageKey(stage)
 	key := normStage
 	if key == "" {
@@ -465,11 +456,6 @@ func (a *ReportBattleResultAction) recordAndNotify(ctx *maa.Context, tasker *maa
 		msg = fmt.Sprintf("⚔️ %s：已完成第 %d 场（本次累计 %d 场）", normStage, stageCount, totalCount)
 	} else {
 		msg = fmt.Sprintf("⚔️ %s：已完成第 %d 场", label, stageCount)
-	}
-	if img != nil && a.tracker != nil {
-		if dropSummary := a.tracker.RecordSettlementWithRetry(ctx, tasker, ctrl, img, label, normStage); dropSummary != "" {
-			msg += " | " + dropSummary
-		}
 	}
 	notifyMXU(ctx, msg)
 }
@@ -492,7 +478,6 @@ func (a *ReportBattleResultAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 	}
 
 	stage := ""
-	var snapImg image.Image
 	tasker := ctx.GetTasker()
 	var ctrl *maa.Controller
 	if tasker != nil {
@@ -503,14 +488,13 @@ func (a *ReportBattleResultAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			job.Wait()
 		}
 		if img, err := ctrl.CacheImage(); err == nil && img != nil {
-			snapImg = img
 			if stageRec, sErr := ctx.RunRecognition("Battle_Coop_Auto_StageName", img); sErr == nil && stageRec != nil {
 				stage = strings.TrimSpace(joinOCRText(stageRec.DetailJson, 0.5))
 			}
 		}
 	}
 
-	a.recordAndNotify(ctx, tasker, ctrl, snapImg, p.Label, stage)
+	a.recordAndNotify(ctx, p.Label, stage)
 	return true
 }
 
@@ -631,7 +615,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 				if stageRec, sErr := ctx.RunRecognition("Battle_Coop_Auto_StageName", img); sErr == nil && stageRec != nil {
 					stage = strings.TrimSpace(joinOCRText(stageRec.DetailJson, 0.5))
 				}
-				a.reporter.recordAndNotify(ctx, tasker, ctrl, img, label, stage)
+				a.reporter.recordAndNotify(ctx, label, stage)
 			}
 			if !chainTerminated {
 				checkImg := img
@@ -1400,9 +1384,7 @@ func runAgentServer(identifier string) int {
 	}
 	defer func() { _ = maa.Release() }()
 
-	dropTracker := newDropTracker(root)
-
-	if err := maa.AgentServerRegisterCustomAction("CoopAutoMonitor", &CoopAutoMonitorAction{root: root, tracker: dropTracker}); err != nil {
+	if err := maa.AgentServerRegisterCustomAction("CoopAutoMonitor", &CoopAutoMonitorAction{root: root}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register CoopAutoMonitor failed: %v\n", err)
 		return 1
 	}
@@ -1410,13 +1392,9 @@ func runAgentServer(identifier string) int {
 		fmt.Fprintf(os.Stderr, "[MET] register SaveRewardSnapshot failed: %v\n", err)
 		return 1
 	}
-	reporter := &ReportBattleResultAction{tracker: dropTracker}
+	reporter := &ReportBattleResultAction{}
 	if err := maa.AgentServerRegisterCustomAction("ReportBattleResult", reporter); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register ReportBattleResult failed: %v\n", err)
-		return 1
-	}
-	if err := maa.AgentServerRegisterCustomAction("OpenDropReport", &OpenDropReportAction{tracker: dropTracker}); err != nil {
-		fmt.Fprintf(os.Stderr, "[MET] register OpenDropReport failed: %v\n", err)
 		return 1
 	}
 	if err := maa.AgentServerRegisterCustomAction("TaskRepeat", &TaskRepeatAction{}); err != nil {
@@ -1469,7 +1447,7 @@ func runAgentServer(identifier string) int {
 		fmt.Fprintf(os.Stderr, "[MET] register ConfirmCreateOutlierRoom failed: %v\n", err)
 		return 1
 	}
-	if err := maa.AgentServerRegisterCustomAction("RunOutlierRoomSession", &RunOutlierRoomSessionAction{state: outlierRoomState, root: root, tracker: dropTracker}); err != nil {
+	if err := maa.AgentServerRegisterCustomAction("RunOutlierRoomSession", &RunOutlierRoomSessionAction{state: outlierRoomState, root: root}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register RunOutlierRoomSession failed: %v\n", err)
 		return 1
 	}

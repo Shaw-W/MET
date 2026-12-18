@@ -204,6 +204,7 @@
             "type": "DoNothing"
         },
         "next": [
+            "Daily_Welfare_Ready",
             "Daily_Welfare_EnterActivity",
             "[JumpBack]Common_BackHome"
         ],
@@ -318,6 +319,7 @@
             "type": "Click"
         },
         "post_delay": 450,
+        "max_hit": 8,
         "next": [
             "Daily_Tasks_EnterFromDrawer",
             "Daily_Tasks_OpenMenu"
@@ -342,6 +344,7 @@
             "type": "Click"
         },
         "post_delay": 800,
+        "max_hit": 8,
         "next": [
             "Daily_Tasks_MainReady",
             "Daily_Tasks_EnterFromDrawer"
@@ -687,6 +690,7 @@
             "type": "Click"
         },
         "post_delay": 800,
+        "max_hit": 8,
         "next": [
             "Daily_Book_Ready",
             "Daily_Book_Enter"
@@ -1171,6 +1175,7 @@
             "type": "Click"
         },
         "post_delay": 800,
+        "max_hit": 8,
         "next": [
             "Daily_Handbook_Ready",
             "Daily_Handbook_Enter"
@@ -1244,6 +1249,7 @@
             "type": "Click"
         },
         "post_delay": 700,
+        "max_hit": 8,
         "next": [
             "Daily_Welfare_Ready",
             "[JumpBack]Daily_Supply_SelectWelfareCategory",
@@ -1257,12 +1263,13 @@
                 "roi": [
                     100,
                     40,
-                    190,
-                    580
+                    210,
+                    660
                 ],
                 "expected": [
                     "福利放送",
                     "每日物资",
+                    "每日奖励",
                     "在线奖励"
                 ]
             }
@@ -1299,10 +1306,11 @@
                 "roi": [
                     100,
                     90,
-                    185,
-                    530
+                    210,
+                    610
                 ],
                 "expected": [
+                    "每日奖励",
                     "在线奖励"
                 ]
             }
@@ -1350,6 +1358,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "max_hit": 8,
         "next": [
             "Daily_Supply_SelectTab",
             "[JumpBack]Daily_Supply_SelectWelfareCategory",
@@ -1374,10 +1383,10 @@
             "type": "Click",
             "param": {
                 "target": [
-                    18,
-                    264,
-                    36,
-                    40
+                    30,
+                    278,
+                    40,
+                    42
                 ]
             }
         },
@@ -1391,8 +1400,8 @@
                 "roi": [
                     100,
                     90,
-                    185,
-                    420
+                    210,
+                    610
                 ],
                 "expected": [
                     "每日物资"
@@ -1403,6 +1412,7 @@
             "type": "Click"
         },
         "post_delay": 800,
+        "max_hit": 8,
         "next": [
             "Daily_Supply_VerifyPage",
             "Daily_Supply_SelectTab"
@@ -1518,6 +1528,7 @@
             "type": "Click"
         },
         "post_delay": 450,
+        "max_hit": 8,
         "next": [
             "Daily_Guild_Enter",
             "Daily_Guild_OpenMenu"
@@ -1543,6 +1554,7 @@
             "type": "Click"
         },
         "post_delay": 900,
+        "max_hit": 8,
         "next": [
             "Daily_Guild_MainReady",
             "Daily_Guild_Enter"
@@ -2382,6 +2394,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "max_hit": 8,
         "next": [
             "Daily_Quests_Main",
             "Daily_Quests_Open"
@@ -2593,10 +2606,11 @@
                 "roi": [
                     100,
                     90,
-                    185,
-                    530
+                    210,
+                    610
                 ],
                 "expected": [
+                    "每日奖励",
                     "在线奖励"
                 ]
             }
@@ -2663,147 +2677,45 @@
     },
     "Daily_Online_Claim": {
         "recognition": {
-            "type": "And",
+            "type": "TemplateMatch",
             "param": {
-                "all_of": [
-                    {
-                        "sub_name": "gold_block",
-                        "recognition": {
-                            "type": "ColorMatch",
-                            "param": {
-                                "roi": [
-                                    450,
-                                    266,
-                                    815,
-                                    48
-                                ],
-                                "method": 4,
-                                "lower": [
-                                    [
-                                        210,
-                                        180,
-                                        95
-                                    ]
-                                ],
-                                "upper": [
-                                    [
-                                        255,
-                                        235,
-                                        170
-                                    ]
-                                ],
-                                "count": 220,
-                                "connected": true
-                            }
-                        }
-                    },
-                    {
-                        "sub_name": "ribbon_shape",
-                        "recognition": {
-                            "type": "TemplateMatch",
-                            "param": {
-                                "roi": "gold_block",
-                                "roi_offset": [
-                                    -6,
-                                    -6,
-                                    12,
-                                    12
-                                ],
-                                "template": "daily/online_claim_ribbon.png",
-                                "threshold": 0.68,
-                                "green_mask": true
-                            }
-                        }
-                    }
+                "roi": [
+                    430,
+                    260,
+                    730,
+                    42
                 ],
-                "box_index": 1
+                "template": "daily/online_claim_btn.png",
+                "threshold": 0.82,
+                "order_by": "Horizontal"
             }
         },
         "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    16,
-                    24,
-                    0,
-                    0
-                ]
-            }
+            "type": "Click"
         },
         "max_hit": 12,
-        "post_delay": 350
+        "post_delay": 500
     },
     "Daily_Online_ClaimBottom": {
         "recognition": {
-            "type": "And",
+            "type": "TemplateMatch",
             "param": {
-                "all_of": [
-                    {
-                        "sub_name": "gold_block",
-                        "recognition": {
-                            "type": "ColorMatch",
-                            "param": {
-                                "roi": [
-                                    440,
-                                    446,
-                                    780,
-                                    48
-                                ],
-                                "method": 4,
-                                "lower": [
-                                    [
-                                        210,
-                                        180,
-                                        95
-                                    ]
-                                ],
-                                "upper": [
-                                    [
-                                        255,
-                                        235,
-                                        170
-                                    ]
-                                ],
-                                "count": 220,
-                                "connected": true
-                            }
-                        }
-                    },
-                    {
-                        "sub_name": "ribbon_shape",
-                        "recognition": {
-                            "type": "TemplateMatch",
-                            "param": {
-                                "roi": "gold_block",
-                                "roi_offset": [
-                                    -6,
-                                    -6,
-                                    12,
-                                    12
-                                ],
-                                "template": "daily/online_claim_ribbon.png",
-                                "threshold": 0.68,
-                                "green_mask": true
-                            }
-                        }
-                    }
+                "roi": [
+                    430,
+                    435,
+                    730,
+                    42
                 ],
-                "box_index": 1
+                "template": "daily/online_claim_btn.png",
+                "threshold": 0.82,
+                "order_by": "Horizontal"
             }
         },
         "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    16,
-                    24,
-                    0,
-                    0
-                ]
-            }
+            "type": "Click"
         },
-        "max_hit": 10,
-        "post_delay": 350
+        "max_hit": 12,
+        "post_delay": 500
     },
     "Daily_Online_ScrollRight": {
         "recognition": {
@@ -2860,8 +2772,8 @@
                 "roi": [
                     100,
                     90,
-                    185,
-                    530
+                    210,
+                    610
                 ],
                 "expected": [
                     "每日物资"
