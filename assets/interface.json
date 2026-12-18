@@ -12,8 +12,8 @@
     "description": "MET 悠久之树自动化助手，基于 MaaFramework 开发。",
     "welcome": [
         "欢迎使用 MET（Maa Eternal Tree）！",
-        "当前已支持「启动游戏 / 体力补给 / 行会日常 / 领取奖励 / 联机自动战斗（实时场次统计 + 防卡死重启续刷）」，推荐使用「核心日常（推荐）」预设一键运行。",
-        "其余扫荡、战斗与活动模块正在按 4.0 界面陆续校准中，欢迎在 GitHub 反馈问题或建议。"
+        "已完整支持「启动游戏 / 体力补给 / 月卡扫荡 / 行会日常 / 联机自动战斗 / 涤魂之仪 / 紫微星垣 / 特异点讨伐战 / 神狱桃源乡 / 神眠之地 / 领取奖励」，推荐使用「核心日常（推荐）」预设一键运行。",
+        "内置 Mirror酱 + GitHub Release 双通道自动更新，欢迎在 GitHub 反馈问题或建议。"
     ],
     "agent": {
         "child_exec": "agent/met-service.exe",
@@ -123,7 +123,7 @@
         {
             "name": "StaminaSupply",
             "label": "体力补给",
-            "description": "前置进入「活动 → 福利放送」连续领取每日物资（12点/18点）与在线奖励",
+            "description": "前置进入「活动 → 福利放送」连续领取每日物资（12点/18点）与每日奖励（在线时长 / 多人作战）",
             "entry": "Daily_StaminaSupply",
             "option": [
                 "WelfareClaimSupply",
@@ -214,7 +214,7 @@
         {
             "name": "BattleShenmian",
             "label": "神眠之地",
-            "description": "自动从主页菜单进入「神眠之地」：90/100/120/150/160 级走扫荡（支持材料不足自动回刷 90 级并补充 SAP、自定义/无限再次扫荡）；200/245/260/275 级复用 4.0 通用选队、智能支援与系统连战看护（含场次与掉落统计）",
+            "description": "自动从主页菜单进入「神眠之地」：90/100/120/150/160 级走扫荡（支持材料不足自动回刷 90 级并补充 SAP、自定义/无限再次扫荡）；200/245/260/275 级复用 4.0 通用选队、智能支援与系统连战看护（含实时场次统计）",
             "entry": "Battle_Shenmian_Start",
             "option": [
                 "ShenmianElement",
@@ -231,15 +231,6 @@
                 "ClaimTasksSwitch",
                 "ClaimSeekerBookSwitch",
                 "ClaimHandbookSwitch"
-            ]
-        },
-        {
-            "name": "ViewDropReport",
-            "label": "查看掉落日报",
-            "description": "汇总战斗结算掉落记录（data/drops/YYYY-MM-DD.json），在日志输出今日战报并打开本地交互式掉落日报页（支持按日/近7天/全部切换、分关卡掉率统计、复制文本与导出 PNG 长图）",
-            "entry": "Battle_Drop_OpenReport",
-            "option": [
-                "DropReportOpenBrowser"
             ]
         }
     ],
@@ -3383,48 +3374,6 @@
                                     "custom_action_param": {
                                         "freeze_timeout_ms": 0,
                                         "save_snapshot": true
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            ]
-        },
-        "DropReportOpenBrowser": {
-            "type": "switch",
-            "label": "自动在浏览器打开日报页面",
-            "description": "开启后生成最新掉落日报并立即在默认浏览器打开（data/drops/report.html）；关闭则仅更新日报文件并在日志播报摘要",
-            "default_case": "Yes",
-            "cases": [
-                {
-                    "name": "Yes",
-                    "label": "开启（推荐）",
-                    "pipeline_override": {
-                        "Battle_Drop_OpenReport": {
-                            "action": {
-                                "type": "Custom",
-                                "param": {
-                                    "custom_action": "OpenDropReport",
-                                    "custom_action_param": {
-                                        "open_browser": true
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                {
-                    "name": "No",
-                    "label": "仅更新文件并输出日志摘要",
-                    "pipeline_override": {
-                        "Battle_Drop_OpenReport": {
-                            "action": {
-                                "type": "Custom",
-                                "param": {
-                                    "custom_action": "OpenDropReport",
-                                    "custom_action_param": {
-                                        "open_browser": false
                                     }
                                 }
                             }

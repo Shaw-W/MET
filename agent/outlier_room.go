@@ -380,9 +380,8 @@ func (a *ConfirmCreateOutlierRoomAction) Run(ctx *maa.Context, arg *maa.CustomAc
 }
 
 type RunOutlierRoomSessionAction struct {
-	state   *OutlierRoomState
-	root    string
-	tracker *DropTracker
+	state *OutlierRoomState
+	root  string
 }
 
 type ocrBoxDetailJSON struct {
@@ -1229,17 +1228,10 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 					stage = bossLabel
 				}
 				msg := fmt.Sprintf("⚔️ 特异点讨伐战：已完成第 %d 场（%s，第 %d 房第 %d 场）", total, stage, roomIdx, roomCount)
-				if dropSummary := a.tracker.RecordSettlementWithRetry(ctx, tasker, ctrl, img, "特异点讨伐战", stage); dropSummary != "" {
-					msg += " | " + dropSummary
-				}
 				notifyMXU(ctx, msg)
 			}
 			// Auto-click "继续" button with configurable delay & vanish-verification retry.
-			checkImg := img
-			if fresh, fErr := ctrl.CacheImage(); fErr == nil && fresh != nil {
-				checkImg = fresh
-			}
-			if cRec, cErr := ctx.RunRecognition("Battle_Coop_Auto_ClickContinue", checkImg); cErr == nil && cRec != nil && cRec.Hit {
+			if cRec, cErr := ctx.RunRecognition("Battle_Coop_Auto_ClickContinue", img); cErr == nil && cRec != nil && cRec.Hit {
 				clickContinueWithRetry(ctx, tasker, ctrl, nil)
 			}
 			if !sleepInterruptible(tasker, 2*time.Second) {
