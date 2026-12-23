@@ -163,6 +163,7 @@
             "Battle_Coop_Cfg_Ready",
             "Battle_Coop_Auto_OpenSettings",
             "Battle_Coop_Auto_EnterCoop",
+            "Common_ServerMaintenance",
             "[JumpBack]Battle_Coop_Auto_BackHome"
         ],
         "on_error": [
@@ -185,7 +186,11 @@
             "[JumpBack]Startup_ClosePopupIcon",
             "Common_HomeCheck",
             "Common_HomeCheck_Icon",
+            "Common_ServerMaintenance",
+            "[JumpBack]Common_CancelUnfinishedBattle",
             "[JumpBack]Common_NetworkDisconnect",
+            "[JumpBack]Startup_ClickStart",
+            "[JumpBack]Startup_ClickTitleScreen",
             "[JumpBack]Common_ClickBlankClose",
             "[JumpBack]Common_SweepEndConfirm",
             "[JumpBack]Common_BattleEndReturn",
@@ -358,6 +363,9 @@
             "Battle_Coop_Auto_NetworkDisconnect",
             "Battle_Coop_Auto_FreezeRecover",
             "Common_Stop"
+        ],
+        "on_error": [
+            "Battle_Coop_Auto_FreezeRecover"
         ]
     },
     "Battle_Coop_Auto_Settlement": {
@@ -670,16 +678,45 @@
             "type": "DoNothing"
         },
         "rate_limit": 1000,
-        "timeout": 45000,
+        "timeout": 60000,
         "next": [
+            "Battle_Coop_Auto_QuickJoinSearching",
             "Battle_Coop_Auto_ReloginReady",
+            "Battle_Coop_Auto_FinishedLobby",
+            "Common_ServerMaintenance",
+            "[JumpBack]Common_CancelUnfinishedBattle",
+            "[JumpBack]Common_NetworkDisconnect",
             "[JumpBack]Startup_ClickStart",
+            "[JumpBack]Startup_ClickTitleScreen",
             "[JumpBack]Startup_CloseDailyAttendance",
             "[JumpBack]Startup_ClosePopupIcon",
             "[JumpBack]Common_ClickBlankClose"
         ],
         "on_error": [
             "Battle_Coop_Auto_FreezeRecover"
+        ]
+    },
+    "Battle_Coop_Auto_QuickJoinSearching": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    420,
+                    200,
+                    440,
+                    260
+                ],
+                "expected": [
+                    "正在寻找房间",
+                    "快速加入"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Battle_Coop_Auto_Monitor"
         ]
     },
     "Battle_Coop_Auto_ReloginReady": {
@@ -10472,6 +10509,7 @@
             "Battle_Outlier_ClickCard",
             "Battle_Outlier_ClickMultiTab",
             "Battle_Outlier_EnterDungeon",
+            "Common_ServerMaintenance",
             "[JumpBack]Battle_Outlier_BackHome"
         ],
         "on_error": [
@@ -10494,7 +10532,11 @@
             "[JumpBack]Startup_ClosePopupIcon",
             "Common_HomeCheck",
             "Common_HomeCheck_Icon",
+            "Common_ServerMaintenance",
+            "[JumpBack]Common_CancelUnfinishedBattle",
             "[JumpBack]Battle_Outlier_NetworkDisconnect",
+            "[JumpBack]Startup_ClickStart",
+            "[JumpBack]Startup_ClickTitleScreen",
             "[JumpBack]Common_ClickBlankClose",
             "[JumpBack]Common_SweepEndConfirm",
             "[JumpBack]Common_BattleEndReturn",
@@ -11229,10 +11271,15 @@
             "type": "DoNothing"
         },
         "rate_limit": 1000,
-        "timeout": 45000,
+        "timeout": 60000,
         "next": [
+            "Battle_Outlier_InRoomLobby",
             "Battle_Outlier_ReloginReady",
+            "Common_ServerMaintenance",
+            "[JumpBack]Common_CancelUnfinishedBattle",
+            "[JumpBack]Common_NetworkDisconnect",
             "[JumpBack]Startup_ClickStart",
+            "[JumpBack]Startup_ClickTitleScreen",
             "[JumpBack]Startup_CloseDailyAttendance",
             "[JumpBack]Startup_ClosePopupIcon",
             "[JumpBack]Common_ClickBlankClose"
