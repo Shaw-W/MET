@@ -940,5 +940,1287 @@
         },
         "max_hit": 10,
         "post_delay": 1200
+    },
+    "Activity_Astral_Start": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ReportBattleResult",
+                "custom_action_param": {
+                    "label": "星垣异闻",
+                    "reset": true
+                }
+            }
+        },
+        "next": [
+            "Activity_Astral_PlanInit"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Common_BackHome"
+        ]
+    },
+    "Activity_Astral_PlanInit": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "AstralChainPlan",
+                "custom_action_param": {
+                    "mode": "init",
+                    "total": "300"
+                }
+            }
+        },
+        "next": [
+            "Activity_Astral_OnLobby",
+            "Activity_Astral_StartFromTaskPage",
+            "Activity_Astral_StartFromStageCards",
+            "Activity_Astral_StartFromHighCards",
+            "Activity_Astral_OnLimitedTab",
+            "Activity_Astral_SelectLimitedTab",
+            "Activity_Astral_EnterDungeon",
+            "[JumpBack]Common_BackHome"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Common_BackHome"
+        ]
+    },
+    "Activity_Astral_StartFromTaskPage": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [940, 640, 130, 50],
+                "expected": ["当前积分"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_StepPreClaim"
+        ]
+    },
+    "Activity_Astral_StartFromStageCards": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [200, 565, 880, 95],
+                "expected": ["开始战斗"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [38, 28, 18, 18]
+            }
+        },
+        "post_delay": 900,
+        "max_hit": 6,
+        "next": [
+            "Activity_Astral_OnLobby",
+            "Activity_Astral_StartFromStageCards"
+        ]
+    },
+    "Activity_Astral_StartFromHighCards": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [340, 110, 580, 60],
+                "expected": ["HELL"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [38, 28, 18, 18]
+            }
+        },
+        "post_delay": 900,
+        "max_hit": 6,
+        "next": [
+            "Activity_Astral_OnLobby",
+            "Activity_Astral_StartFromHighCards"
+        ]
+    },
+    "Activity_Astral_EnterDungeon": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [1060, 80, 220, 400],
+                "expected": ["出击"]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 900,
+        "max_hit": 8,
+        "next": [
+            "Activity_Astral_OnLimitedTab",
+            "Activity_Astral_SelectLimitedTab",
+            "Activity_Astral_EnterDungeon"
+        ]
+    },
+    "Activity_Astral_SelectLimitedTab": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [540, 80, 160, 60],
+                "expected": ["限时"]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 900,
+        "max_hit": 8,
+        "next": [
+            "Activity_Astral_OnLimitedTab",
+            "Activity_Astral_SwipeFindCard",
+            "Activity_Astral_SelectLimitedTab"
+        ]
+    },
+    "Activity_Astral_OnLimitedTab": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [30, 440, 1220, 175],
+                "expected": ["星垣异闻", "星坦异闻", "异闻", "ASTRAL"]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "max_hit": 8,
+        "next": [
+            "Activity_Astral_OnLobby",
+            "Activity_Astral_OnLimitedTab"
+        ]
+    },
+    "Activity_Astral_SwipeFindCard": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [540, 80, 160, 60],
+                "expected": ["限时"]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [1050, 440, 20, 20],
+                "end": [250, 440, 20, 20],
+                "duration": 450
+            }
+        },
+        "post_delay": 700,
+        "max_hit": 4,
+        "next": [
+            "Activity_Astral_OnLimitedTab",
+            "Activity_Astral_SwipeFindCard"
+        ],
+        "on_error": [
+            "Activity_Astral_NotOpenHint"
+        ]
+    },
+    "Activity_Astral_NotOpenHint": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Action.Succeeded": "⚠️ 未在「出击 → 限时」中找到「星垣异闻」，活动可能尚未开启或已结束，返回主页。"
+        },
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Activity_Astral_OnLobby": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [75, 72, 240, 50],
+                "expected": ["距活动结束", "活动结束", "还剩", "还利"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_StepPreClaim"
+        ]
+    },
+    "Activity_Astral_StepPreClaim": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Claim_FindTask"
+        ]
+    },
+    "Activity_Astral_StepBattle": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Battle_FindPortal"
+        ]
+    },
+    "Activity_Astral_StepPostClaim": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Claim_FindTask"
+        ]
+    },
+    "Activity_Astral_MidRound_Dispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Claim_FindTask": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Task_OnPage",
+            "Activity_Astral_Claim_ClickTask",
+            "Activity_Astral_Claim_WalkLeft",
+            "Activity_Astral_Claim_BackDone"
+        ]
+    },
+    "Activity_Astral_Claim_ClickTask": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [80, 250, 1100, 70],
+                "expected": ["任务"]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 900,
+        "max_hit": 60,
+        "next": [
+            "Activity_Astral_Task_OnPage",
+            "Activity_Astral_Claim_ClickTask"
+        ]
+    },
+    "Activity_Astral_Claim_WalkLeft": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [75, 72, 240, 50],
+                "expected": ["距活动结束", "活动结束", "还剩", "还利"]
+            }
+        },
+        "action": {
+            "type": "LongPress",
+            "param": {
+                "target": [165, 610, 28, 28],
+                "duration": 900
+            }
+        },
+        "post_delay": 350,
+        "max_hit": 80,
+        "next": [
+            "Activity_Astral_Claim_ClickTask",
+            "Activity_Astral_Claim_WalkLeft"
+        ]
+    },
+    "Activity_Astral_Task_OnPage": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [940, 640, 130, 50],
+                "expected": ["当前积分"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Task_AlreadyOnTask",
+            "Activity_Astral_Task_SwitchTask"
+        ]
+    },
+    "Activity_Astral_Task_AlreadyOnTask": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [0, 140, 230, 80],
+                "expected": ["特别任务", "SPECIAL"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Task_TabTask"
+        ]
+    },
+    "Activity_Astral_Task_SwitchTask": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [140, 88, 30, 14]
+            }
+        },
+        "post_delay": 450,
+        "next": [
+            "Activity_Astral_Task_TabTask"
+        ]
+    },
+    "Activity_Astral_Task_TabTask": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Activity_Astral_Task_ClaimGolden",
+            "Activity_Astral_Task_SwitchAchieve"
+        ]
+    },
+    "Activity_Astral_Task_SwitchAchieve": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [355, 88, 30, 14]
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Activity_Astral_Task_TabAchieve"
+        ]
+    },
+    "Activity_Astral_Task_TabAchieve": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Activity_Astral_Task_ClaimGolden",
+            "Activity_Astral_Task_SwitchPoints"
+        ]
+    },
+    "Activity_Astral_Task_SwitchPoints": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [570, 88, 30, 14]
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "Activity_Astral_Task_TabPoints"
+        ]
+    },
+    "Activity_Astral_Task_TabPoints": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Activity_Astral_Task_ClaimGolden",
+            "Activity_Astral_Claim_ClickBack"
+        ]
+    },
+    "Activity_Astral_Task_ClaimGolden": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [15, 228, 385, 430],
+                "method": 4,
+                "lower": [[150, 120, 55]],
+                "upper": [[235, 205, 135]],
+                "count": 1500,
+                "connected": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 850,
+        "max_hit": 200
+    },
+    "Activity_Astral_Claim_ClickBack": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [940, 640, 130, 50],
+                "expected": ["当前积分"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [38, 28, 18, 18]
+            }
+        },
+        "post_delay": 850,
+        "max_hit": 60,
+        "next": [
+            "Activity_Astral_Claim_BackDone",
+            "Activity_Astral_Claim_ClickBack"
+        ]
+    },
+    "Activity_Astral_Claim_BackDone": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [75, 72, 240, 50],
+                "expected": ["距活动结束", "活动结束", "还剩", "还利"]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "AstralChainPlan",
+                "custom_action_param": {
+                    "mode": "after_claim",
+                    "continue_next": [
+                        "Activity_Astral_StepBattle"
+                    ],
+                    "finish_next": [
+                        "Common_BackHome"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "Common_BackHome"
+        ]
+    },
+    "Activity_Astral_Battle_FindPortal": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Battle_OnStageCards",
+            "Activity_Astral_Battle_ClickPortal",
+            "Activity_Astral_Battle_WalkRight",
+            "Activity_Astral_StepPostClaim"
+        ]
+    },
+    "Activity_Astral_Battle_ClickPortal": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [80, 250, 1100, 70],
+                "expected": ["讨伐", "讨伏"]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "max_hit": 60,
+        "next": [
+            "Activity_Astral_Battle_OnStageCards",
+            "Activity_Astral_Battle_ClickPortal"
+        ]
+    },
+    "Activity_Astral_Battle_WalkRight": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [75, 72, 240, 50],
+                "expected": ["距活动结束", "活动结束", "还剩", "还利"]
+            }
+        },
+        "action": {
+            "type": "LongPress",
+            "param": {
+                "target": [383, 610, 28, 28],
+                "duration": 1000
+            }
+        },
+        "post_delay": 350,
+        "max_hit": 80,
+        "next": [
+            "Activity_Astral_Battle_ClickPortal",
+            "Activity_Astral_Battle_WalkRight"
+        ]
+    },
+    "Activity_Astral_Battle_OnStageCards": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [200, 565, 880, 95],
+                "expected": ["开始战斗"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Battle_SelectStage"
+        ]
+    },
+    "Activity_Astral_Battle_SelectStage": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [870, 110, 220, 60],
+                                "expected": ["暗紫之机械", "暗柴之机械", "暗紫", "暗柴", "机械"]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [875, 600, 200, 75],
+                                "expected": ["开始战斗"]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 900,
+        "max_hit": 60,
+        "next": [
+            "Activity_Astral_Battle_RefillPopup",
+            "Activity_Astral_Battle_InitialSupport",
+            "Activity_Astral_Battle_ChainPrep",
+            "Activity_Astral_Battle_SelectStage"
+        ],
+        "on_error": [
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_RefillPopup": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [550, 40, 180, 65],
+                "expected": ["回复AP"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "max_hit": 20,
+        "next": [
+            "Activity_Astral_Battle_RefillClose"
+        ]
+    },
+    "Activity_Astral_Battle_RefillClose": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [1180, 82, 28, 33]
+            }
+        },
+        "post_delay": 550,
+        "next": [
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_RefillBoth": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "BothPotions",
+                    "stage": "星垣异闻连战",
+                    "ok_next": "Activity_Astral_Battle_ResumeAfterRefill",
+                    "fail_next": "Activity_Astral_Battle_BackToLobby"
+                }
+            }
+        },
+        "next": [
+            "Activity_Astral_Battle_ResumeAfterRefill",
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_RefillBig": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "BigPotion",
+                    "stage": "星垣异闻连战",
+                    "ok_next": "Activity_Astral_Battle_ResumeAfterRefill",
+                    "fail_next": "Activity_Astral_Battle_BackToLobby"
+                }
+            }
+        },
+        "next": [
+            "Activity_Astral_Battle_ResumeAfterRefill",
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_RefillSmall": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "RefillAPOnce",
+                "custom_action_param": {
+                    "mode": "SmallPotion",
+                    "stage": "星垣异闻连战",
+                    "ok_next": "Activity_Astral_Battle_ResumeAfterRefill",
+                    "fail_next": "Activity_Astral_Battle_BackToLobby"
+                }
+            }
+        },
+        "next": [
+            "Activity_Astral_Battle_ResumeAfterRefill",
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_OnAnyStageCards": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [220, 600, 860, 75],
+                "expected": ["开始战斗", "挑战"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Activity_Astral_High_FindPortal": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_High_OnStageCards",
+            "Activity_Astral_High_ClickPortal",
+            "Activity_Astral_High_WalkRight",
+            "Activity_Astral_StepPostClaim"
+        ]
+    },
+    "Activity_Astral_High_ClickPortal": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [80, 250, 1120, 70],
+                "expected": ["高难度", "高难电", "高难"]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "max_hit": 60,
+        "next": [
+            "Activity_Astral_High_OnStageCards",
+            "Activity_Astral_High_ClickPortal"
+        ]
+    },
+    "Activity_Astral_High_WalkRight": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [75, 72, 240, 50],
+                "expected": ["距活动结束", "活动结束", "还剩", "还利"]
+            }
+        },
+        "action": {
+            "type": "LongPress",
+            "param": {
+                "target": [383, 610, 28, 28],
+                "duration": 1000
+            }
+        },
+        "post_delay": 350,
+        "max_hit": 80,
+        "next": [
+            "Activity_Astral_High_ClickPortal",
+            "Activity_Astral_High_WalkRight"
+        ]
+    },
+    "Activity_Astral_High_OnStageCards": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [340, 110, 580, 60],
+                "expected": ["HELL"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_High_SelectStage"
+        ]
+    },
+    "Activity_Astral_High_SelectStage": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [380, 115, 190, 50],
+                                "expected": ["^HELL$"]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [380, 605, 190, 70],
+                                "expected": ["挑战"]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 900,
+        "max_hit": 60,
+        "next": [
+            "Activity_Astral_High_NoAttempts",
+            "Activity_Astral_Battle_RefillPopup",
+            "Activity_Astral_Battle_InitialSupport",
+            "Activity_Astral_Battle_ChainPrep",
+            "Activity_Astral_High_SelectStage"
+        ],
+        "on_error": [
+            "Activity_Astral_High_NoAttemptsHint"
+        ]
+    },
+    "Activity_Astral_High_NoAttempts": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [340, 240, 600, 240],
+                "expected": ["次数不足", "剩余次数", "无法挑战", "未解锁"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "⚠️ 星垣异闻高难度：当前无可挑战次数或未解锁，返回大厅继续后续流程。"
+        },
+        "next": [
+            "[JumpBack]Common_ClickConfirm",
+            "[JumpBack]Common_ClickBlankClose",
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_High_NoAttemptsHint": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Action.Succeeded": "⚠️ 星垣异闻高难度：未能进入备战（可能剩余次数为 0 或尚未解锁），返回大厅继续后续流程。"
+        },
+        "next": [
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_ResumeAfterRefill": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Battle_ChainPrep",
+            "Activity_Astral_Battle_OnStageCards",
+            "Activity_Astral_High_OnStageCards",
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_InitialSupport": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [480, 30, 320, 75],
+                "expected": ["选择支援", "支援虚数体"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [360, 220, 220, 80]
+            }
+        },
+        "post_delay": 600,
+        "max_hit": 60,
+        "next": [
+            "Activity_Astral_Battle_ChainPrep",
+            "Activity_Astral_Battle_InitialSupport"
+        ]
+    },
+    "Activity_Astral_Battle_ChainPrep": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [1040, 565, 230, 105],
+                "expected": ["出击"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 700,
+        "next": [
+            "Activity_Astral_Battle_InitialSupport",
+            "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
+            "Activity_Astral_ChainOpenSettings",
+            "Activity_Astral_ChainAfterSettings"
+        ]
+    },
+    "Activity_Astral_ChainOpenSettings": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [795, 595, 85, 38],
+                "expected": ["设置"]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 650,
+        "max_hit": 60,
+        "next": [
+            "Activity_Astral_ChainWaitSettings",
+            "[JumpBack]Battle_SoulPurify_VH_EnsureChainOn",
+            "Activity_Astral_ChainOpenSettings"
+        ]
+    },
+    "Activity_Astral_ChainWaitSettings": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [540, 60, 200, 50],
+                "expected": ["自动连战设置"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_ChainApplyBatch"
+        ]
+    },
+    "Activity_Astral_ChainReadCount": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [565, 210, 150, 50]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
+    },
+    "Activity_Astral_ChainApplyBatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "AstralChainPlan",
+                "custom_action_param": {
+                    "mode": "apply_batch"
+                }
+            }
+        },
+        "next": [
+            "Activity_Astral_ChainRetryDispatch"
+        ]
+    },
+    "Activity_Astral_ChainFocusCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [600, 224, 80, 24]
+            }
+        },
+        "post_delay": 250
+    },
+    "Activity_Astral_ChainClearCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": [8, 8, 8, 8]
+            }
+        },
+        "post_delay": 200
+    },
+    "Activity_Astral_ChainInputCount": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "InputText",
+            "param": {
+                "input_text": "300"
+            }
+        },
+        "post_delay": 350
+    },
+    "Activity_Astral_ChainRetryDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_ChainAPDispatch"
+        ]
+    },
+    "Activity_Astral_ChainRetry_TurnOn": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [494, 373, 26, 26],
+                "method": 4,
+                "lower": [[180, 130, 20]],
+                "upper": [[255, 230, 120]],
+                "count": 85
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [501, 380, 10, 10]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Activity_Astral_ChainAPDispatch"
+        ]
+    },
+    "Activity_Astral_ChainRetry_TurnOff": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [494, 373, 26, 26],
+                "method": 4,
+                "lower": [[180, 130, 20]],
+                "upper": [[255, 230, 120]],
+                "count": 85
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [501, 380, 10, 10]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Activity_Astral_ChainAPDispatch"
+        ]
+    },
+    "Activity_Astral_ChainAPDispatch": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_ChainAP_TurnOff",
+            "Activity_Astral_ChainSettingsConfirm"
+        ]
+    },
+    "Activity_Astral_ChainAP_TurnOn": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [494, 439, 26, 26],
+                "method": 4,
+                "lower": [[180, 130, 20]],
+                "upper": [[255, 230, 120]],
+                "count": 85
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [501, 446, 10, 10]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Activity_Astral_ChainSettingsConfirm"
+        ]
+    },
+    "Activity_Astral_ChainAP_TurnOff": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [494, 439, 26, 26],
+                "method": 4,
+                "lower": [[180, 130, 20]],
+                "upper": [[255, 230, 120]],
+                "count": 85
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [501, 446, 10, 10]
+            }
+        },
+        "post_delay": 350,
+        "next": [
+            "Activity_Astral_ChainSettingsConfirm"
+        ]
+    },
+    "Activity_Astral_ChainSettingsConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [690, 580, 185, 55],
+                "expected": ["确定"]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 550,
+        "next": [
+            "Activity_Astral_ChainAfterSettings"
+        ]
+    },
+    "Activity_Astral_ChainAfterSettings": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Battle_Core_Assist4_Run",
+            "Activity_Astral_Battle_RefillPopup",
+            "Activity_Astral_ChainWaitEnd"
+        ]
+    },
+    "Activity_Astral_ChainWaitEnd": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MonitorChainBattle",
+                "custom_action_param": {
+                    "label": "星垣异闻连战",
+                    "return_node": "Activity_Astral_Battle_OnAnyStageCards"
+                }
+            }
+        },
+        "next": [
+            "Activity_Astral_Battle_NextRoundGate"
+        ],
+        "on_error": [
+            "Common_ErrorFeedbackHint",
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_NextRoundGate": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "AstralChainPlan",
+                "custom_action_param": {
+                    "mode": "after_round",
+                    "repeat_next": [
+                        "Activity_Astral_MidRound_Dispatch"
+                    ],
+                    "exit_next": [
+                        "Activity_Astral_Battle_BackToLobby"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "Activity_Astral_Battle_BackToLobby"
+        ]
+    },
+    "Activity_Astral_Battle_BackToLobby": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_Battle_LobbyReached",
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Activity_Astral_Battle_ClosePrepX",
+            "[JumpBack]Activity_Astral_Battle_ClickStageBack",
+            "[JumpBack]Activity_Astral_Battle_ClickHighBack",
+            "Common_BackHome"
+        ]
+    },
+    "Activity_Astral_Battle_LobbyReached": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [75, 72, 240, 50],
+                "expected": ["距活动结束", "活动结束", "还剩", "还利"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_StepPostClaim"
+        ]
+    },
+    "Activity_Astral_Battle_ClosePrepX": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [1040, 565, 230, 105],
+                "expected": ["出击"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [1225, 76, 36, 36]
+            }
+        },
+        "post_delay": 700,
+        "max_hit": 60
+    },
+    "Activity_Astral_Battle_ClickStageBack": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [200, 565, 880, 95],
+                "expected": ["开始战斗"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [38, 28, 18, 18]
+            }
+        },
+        "post_delay": 900,
+        "max_hit": 60
+    },
+    "Activity_Astral_Battle_ClickHighBack": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [340, 110, 580, 60],
+                "expected": ["HELL"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [38, 28, 18, 18]
+            }
+        },
+        "post_delay": 900,
+        "max_hit": 60
     }
 }

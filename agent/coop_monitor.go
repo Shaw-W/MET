@@ -508,7 +508,25 @@ func (a *ReportBattleResultAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 }
 
 type MonitorChainBattleAction struct {
-	reporter *ReportBattleResultAction
+	reporter           *ReportBattleResultAction
+	mu                 sync.Mutex
+	lastSessionCount   int
+	lastGoalCompleted  bool
+	lastStoppedOutOfAP bool
+}
+
+func (a *MonitorChainBattleAction) setLastResult(sessionCount int, goalCompleted, stoppedOutOfAP bool) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	a.lastSessionCount = sessionCount
+	a.lastGoalCompleted = goalCompleted
+	a.lastStoppedOutOfAP = stoppedOutOfAP
+}
+
+func (a *MonitorChainBattleAction) LastResult() (sessionCount int, goalCompleted, stoppedOutOfAP bool) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.lastSessionCount, a.lastGoalCompleted, a.lastStoppedOutOfAP
 }
 
 type monitorChainParam struct {
@@ -542,10 +560,14 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 	inSettlement := false
 	var settlementSince time.Time
 	chainTerminated := false
+	goalCompleted := false
+	stoppedOutOfAP := false
 	sessionCount := 0
+	a.setLastResult(0, false, false)
 
 	for {
 		if tasker.Stopping() {
+			a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
 			return true
 		}
 
@@ -555,6 +577,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 		img, err := ctrl.CacheImage()
 		if err != nil || img == nil {
 			if !sleepInterruptible(tasker, 2*time.Second) {
+				a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
 				return true
 			}
 			continue
@@ -562,6 +585,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 
 		// 1. Returned to stage page -> chain finished!
 		if rec, err := ctx.RunRecognition(returnNode, img); err == nil && rec != nil && rec.Hit {
+			a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
 			notifyMXU(ctx, fmt.Sprintf("✅ %s：系统连战已结束（本轮共完成 %d 场），继续后续流程", label, sessionCount))
 			return true
 		}
@@ -570,10 +594,12 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_CloseRefillKeepGoing", img); err == nil && rec != nil && rec.Hit {
 			if !chainTerminated {
 				chainTerminated = true
+				stoppedOutOfAP = true
 				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：检测到体力不足（回复AP弹窗），关闭并终止连战", label))
 			}
 			_, _ = ctx.RunTask("Battle_SoulPurify_VH_CloseRefillKeepGoing")
 			if !sleepInterruptible(tasker, 1*time.Second) {
+				a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
 				return true
 			}
 			continue
@@ -583,10 +609,12 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_ChainGoalClose", img); err == nil && rec != nil && rec.Hit {
 			if !chainTerminated {
 				chainTerminated = true
+				goalCompleted = true
 				notifyMXU(ctx, fmt.Sprintf("✅ %s：已完成连战设置目标，正在关闭弹窗并返回", label))
 			}
 			_, _ = ctx.RunTask("Battle_SoulPurify_VH_ChainGoalClose")
 			if !sleepInterruptible(tasker, 1*time.Second) {
+				a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
 				return true
 			}
 			continue
@@ -599,6 +627,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 		if rec, err := ctx.RunRecognition("Battle_SoulPurify_VH_ChainOutOfAP", img); err == nil && rec != nil && rec.Hit {
 			if !chainTerminated {
 				chainTerminated = true
+				stoppedOutOfAP = true
 				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：检测到体力不足/连战终止提示，正在关闭弹窗并结束连战", label))
 			}
 			if cRec, cErr := ctx.RunRecognition("Battle_SoulPurify_VH_ChainEndConfirm", img); cErr == nil && cRec != nil && cRec.Hit {
@@ -1410,8 +1439,14 @@ func runAgentServer(identifier string) int {
 		fmt.Fprintf(os.Stderr, "[MET] register TaskRepeat failed: %v\n", err)
 		return 1
 	}
-	if err := maa.AgentServerRegisterCustomAction("MonitorChainBattle", &MonitorChainBattleAction{reporter: reporter}); err != nil {
+	chainMonitor := &MonitorChainBattleAction{reporter: reporter}
+	if err := maa.AgentServerRegisterCustomAction("MonitorChainBattle", chainMonitor); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register MonitorChainBattle failed: %v\n", err)
+		return 1
+	}
+	astralChainState := &AstralChainState{totalTarget: astralChainMaxBatch, remaining: astralChainMaxBatch}
+	if err := maa.AgentServerRegisterCustomAction("AstralChainPlan", &AstralChainPlanAction{state: astralChainState, monitor: chainMonitor}); err != nil {
+		fmt.Fprintf(os.Stderr, "[MET] register AstralChainPlan failed: %v\n", err)
 		return 1
 	}
 	if err := maa.AgentServerRegisterCustomAction("LogAPRefill", &LogAPRefillAction{}); err != nil {
