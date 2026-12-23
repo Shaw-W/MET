@@ -47,10 +47,12 @@
             "[JumpBack]Startup_CloseAnnouncement",
             "Common_HomeCheck",
             "Common_HomeCheck_Icon",
+            "Common_ServerMaintenance",
             "[JumpBack]Common_UpdateConfirm",
             "[JumpBack]Common_ReconnectRoom",
             "[JumpBack]Common_NetworkDisconnect",
             "[JumpBack]Startup_ClickStart",
+            "[JumpBack]Startup_ClickTitleScreen",
             "[JumpBack]Common_ClickBlankClose",
             "[JumpBack]Common_ClickCancel",
             "[JumpBack]Common_BattleEndReturn",
@@ -91,6 +93,22 @@
             "type": "Click"
         },
         "post_delay": 3000
+    },
+    "Startup_ClickTitleScreen": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [200, 150, 880, 560],
+                "expected": ["抵制不良游戏", "健康游戏忠告", "健康游戏"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [580, 540, 120, 60]
+            }
+        },
+        "post_delay": 4000
     },
     "Startup_ClosePopupIcon": {
         "recognition": {

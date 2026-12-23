@@ -222,7 +222,10 @@ func (a *CoopAutoMonitorAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) 
 			msg := fmt.Sprintf("✅ 联机自动战斗已结束，本次共完成 %d 场", completed)
 			a.logf("%s", msg)
 			notifyMXU(ctx, msg)
-			_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Battle_Coop_Auto_FinishedDialog"}})
+			_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{
+				{Name: "Battle_Coop_Auto_FinishedDialog"},
+				{Name: "Battle_Coop_Auto_Monitor"},
+			})
 			return true
 		}
 
@@ -233,7 +236,10 @@ func (a *CoopAutoMonitorAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) 
 				msg := fmt.Sprintf("🔄 检测到持续停留在联机大厅（本轮已完成 %d 场），检查是否进入下一轮", completed)
 				a.logf("%s", msg)
 				notifyMXU(ctx, msg)
-				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Battle_Coop_Auto_FinishedLobby"}})
+				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{
+					{Name: "Battle_Coop_Auto_FinishedLobby"},
+					{Name: "Battle_Coop_Auto_Monitor"},
+				})
 				return true
 			}
 		} else {
@@ -246,7 +252,10 @@ func (a *CoopAutoMonitorAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) 
 			msg := fmt.Sprintf("⚠️ 检测到网络连接断开（本次已完成 %d 场），正在尝试重连续刷...", completed)
 			a.logf("%s", msg)
 			notifyMXU(ctx, msg)
-			_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Battle_Coop_Auto_NetworkDisconnect"}})
+			_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{
+				{Name: "Battle_Coop_Auto_NetworkDisconnect"},
+				{Name: "Battle_Coop_Auto_WaitRelogin"},
+			})
 			return true
 		}
 

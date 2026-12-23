@@ -74,6 +74,7 @@
             "[JumpBack]Startup_ClosePopupIcon",
             "Common_HomeCheck",
             "Common_HomeCheck_Icon",
+            "Common_ServerMaintenance",
             "[JumpBack]Common_NetworkDisconnect",
             "[JumpBack]Common_ClickBlankClose",
             "[JumpBack]Common_SweepEndConfirm",
@@ -218,6 +219,39 @@
         },
         "next": [
             "Common_ClickConfirm"
+        ]
+    },
+    "Common_CancelUnfinishedBattle": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [248, 101, 784, 456],
+                "expected": ["未完成", "是否继续"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Common_ClickCancel"
+        ]
+    },
+    "Common_ServerMaintenance": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [320, 220, 640, 260],
+                "expected": ["正在维护", "维护中", "服务器维护中", "停服维护", "暂未开服", "尚未开服"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Action.Succeeded": "⚠️ 检测到游戏服务器正在维护，已自动停止当前任务。"
+        },
+        "next": [
+            "Common_Stop"
         ]
     },
     "Common_NetworkDisconnect": {

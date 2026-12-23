@@ -1,6 +1,6 @@
 # MET（Maa Eternal Tree）开发进度计划
 
-> 本文档跟踪 MET 各阶段已交付能力与下一步开发优先级。当前已发布至 **`v1.3.1`**（已接入 GitHub Release + Mirror酱双通道自动更新）。
+> 本文档跟踪 MET 各阶段已交付能力与下一步开发优先级。当前已发布至 **`v1.3.2`**（已接入 GitHub Release + Mirror酱双通道自动更新）。
 
 ---
 
@@ -30,6 +30,7 @@
    - [x] 新增通用 `TaskRepeat` Custom Action，支持「联机自动战斗」多轮续刷（1~99 轮或 0 无限，满轮大厅直接开下一轮，精力不足自动停止）
    - [x] 结算页「继续」按钮改用 720p `TemplateMatch`（`coop/continue_btn.png`）+ 可配点击延迟（`ContinueClickTiming`）+ 按钮消失校验重试；`Battle_Outlier_RoomClickSortie` 改为直接点击 OCR 识别框中心
    - [x] 同步上游运行库：`MaaFramework v6.0.0`、`MXU v2.13.0`（Go Agent 保持 `maa-framework-go v4.0.0` 以兼容正式版 `MaaFramework v6.0.0`）
+   - [x] 适配新 UI（每日物资亮金按钮、探求者之书/器灵讨伐书三页签底部栏）并加固联机/特异点断线重登、PC 重启互斥防踩踏、停服维护识别与连续重启熔断（15 分钟上限 3 次）
 4. **后续备选扩展**
    - [ ] 「出击 → 多人」其余副本按需适配（虚数体/幻象一键扫荡、英杰击退战、机偶试炼战、器灵镇魂战、灵宿蚀契试炼战）
    - [ ] ADB 安卓模拟器端全任务端到端回归校准

@@ -25,20 +25,25 @@ var (
 	procIsIconic                 = user32.NewProc("IsIconic")
 	procIsWindowVisible          = user32.NewProc("IsWindowVisible")
 	procShowWindow               = user32.NewProc("ShowWindow")
+	procSetForegroundWindow      = user32.NewProc("SetForegroundWindow")
 	procCreateToolhelp32Snapshot = kernel32.NewProc("CreateToolhelp32Snapshot")
 	procProcess32FirstW          = kernel32.NewProc("Process32FirstW")
 	procProcess32NextW           = kernel32.NewProc("Process32NextW")
 	procOpenProcess              = kernel32.NewProc("OpenProcess")
 	procTerminateProcess         = kernel32.NewProc("TerminateProcess")
 	procWaitForSingleObject      = kernel32.NewProc("WaitForSingleObject")
+	procCreateMutexW             = kernel32.NewProc("CreateMutexW")
 )
 
 const (
-	th32csSnapProcess = 0x00000002
-	processTerminate  = 0x0001
-	synchronizeAccess = 0x00100000
-	waitInfinite      = 0xFFFFFFFF
-	swRestore         = 9
+	th32csSnapProcess      = 0x00000002
+	processTerminate       = 0x0001
+	synchronizeAccess      = 0x00100000
+	waitInfinite           = 0xFFFFFFFF
+	swRestore              = 9
+	errorAlreadyExists     = 183
+	restartBreakerWindow   = 15 * time.Minute
+	restartBreakerMaxCount = 3
 )
 
 type processEntry32 struct {
@@ -348,6 +353,67 @@ func runPretaskLaunchPC(optJSON string) int {
 	return 1
 }
 
+func acquireRestartMutex() (syscall.Handle, bool) {
+	namePtr, err := syscall.UTF16PtrFromString("Local\\MET_RestartPC_Lock")
+	if err != nil {
+		return 0, true
+	}
+	h, _, callErr := procCreateMutexW.Call(0, 1, uintptr(unsafe.Pointer(namePtr)))
+	if h == 0 {
+		return 0, true
+	}
+	if errno, ok := callErr.(syscall.Errno); ok && errno == errorAlreadyExists {
+		_ = syscall.CloseHandle(syscall.Handle(h))
+		return 0, false
+	}
+	return syscall.Handle(h), true
+}
+
+func pruneRestartHistory(timestamps []int64, now time.Time, window time.Duration) []int64 {
+	if len(timestamps) == 0 {
+		return nil
+	}
+	cutoff := now.Add(-window).Unix()
+	maxFuture := now.Unix() + 60
+	out := make([]int64, 0, len(timestamps))
+	for _, ts := range timestamps {
+		if ts >= cutoff && ts <= maxFuture {
+			out = append(out, ts)
+		}
+	}
+	return out
+}
+
+func loadRestartHistory(historyPath string, now time.Time, window time.Duration) []int64 {
+	data, err := os.ReadFile(historyPath)
+	if err != nil || len(bytes.TrimSpace(data)) == 0 {
+		return nil
+	}
+	var raw []int64
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return nil
+	}
+	return pruneRestartHistory(raw, now, window)
+}
+
+func checkRestartCircuitBreaker(historyPath string, now time.Time, window time.Duration, maxCount int) (bool, int) {
+	recent := loadRestartHistory(historyPath, now, window)
+	if maxCount > 0 && len(recent) >= maxCount {
+		return false, len(recent)
+	}
+	return true, len(recent)
+}
+
+func recordRestartAttempt(historyPath string, now time.Time, window time.Duration) (int, error) {
+	recent := loadRestartHistory(historyPath, now, window)
+	recent = append(recent, now.Unix())
+	payload, err := json.Marshal(recent)
+	if err != nil {
+		return len(recent), err
+	}
+	return len(recent), os.WriteFile(historyPath, payload, 0o644)
+}
+
 func runRestartPC(mode string) int {
 	root := rootDir()
 	logDir := filepath.Join(root, "debug")
@@ -363,12 +429,20 @@ func runRestartPC(mode string) int {
 		}
 	}
 
-	modeLabel := "联机自动战斗"
-	if mode == "outlier" {
-		modeLabel = "特异点讨伐战"
+	// Prevent concurrent --restart-coop / --restart-outlier stampedes that kill each other's newly launched window.
+	mtx, acquired := acquireRestartMutex()
+	if !acquired {
+		logf("已有重启续刷流程正在执行，跳过重复触发 (mode=%s)", mode)
+		return 0
 	}
-	logf("检测到%s画面/流程卡死，开始执行 PC 客户端强杀与重启续刷流程...", modeLabel)
-	time.Sleep(2 * time.Second)
+	if mtx != 0 {
+		defer syscall.CloseHandle(mtx)
+	}
+	stampPath := filepath.Join(logDir, "met_restart_last.ts")
+	if st, err := os.Stat(stampPath); err == nil && time.Since(st.ModTime()) < 25*time.Second {
+		logf("距上次重启完成不足 25 秒（%.0fs），跳过重复触发 (mode=%s)", time.Since(st.ModTime()).Seconds(), mode)
+		return 0
+	}
 
 	cfg := loadMXUConfig(root)
 	instanceID := ""
@@ -386,6 +460,44 @@ func runRestartPC(mode string) int {
 			instanceID = cfg.Instances[0].ID
 		}
 	}
+
+	client := &http.Client{Timeout: 30 * time.Second}
+	baseURL := fmt.Sprintf("http://127.0.0.1:%d", port)
+
+	// Circuit breaker: stop auto-restarting if triggered too frequently (e.g. during server maintenance).
+	historyPath := filepath.Join(logDir, "met_restart_history.json")
+	now := time.Now()
+	allowed, recentCount := checkRestartCircuitBreaker(historyPath, now, restartBreakerWindow, restartBreakerMaxCount)
+	if !allowed {
+		logf("熔断触发: 最近 %d 分钟内已连续重启 %d 次（上限 %d 次），疑似停服维护或客户端持续异常，已自动停止续刷 (mode=%s)。",
+			int(restartBreakerWindow.Minutes()), recentCount, restartBreakerMaxCount, mode)
+		if webEnabled && instanceID != "" {
+			if stopResp, sErr := client.Post(fmt.Sprintf("%s/api/maa/instances/%s/tasks/stop", baseURL, instanceID), "application/json", bytes.NewReader([]byte("{}"))); sErr == nil {
+				_, _ = io.ReadAll(stopResp.Body)
+				_ = stopResp.Body.Close()
+			}
+		}
+		return 0
+	}
+	attemptCount, _ := recordRestartAttempt(historyPath, now, restartBreakerWindow)
+
+	modeLabel := "联机自动战斗"
+	if mode == "outlier" {
+		modeLabel = "特异点讨伐战"
+	}
+	logf("检测到%s画面/流程卡死，开始执行 PC 客户端强杀与重启续刷流程（近%d分钟第 %d/%d 次）...",
+		modeLabel, int(restartBreakerWindow.Minutes()), attemptCount, restartBreakerMaxCount)
+
+	// Stop any running MXU task queue BEFORE killing eternaltree.exe so the old task
+	// cannot keep running against a dead white window or block /tasks/start.
+	if webEnabled && instanceID != "" {
+		if stopResp, sErr := client.Post(fmt.Sprintf("%s/api/maa/instances/%s/tasks/stop", baseURL, instanceID), "application/json", bytes.NewReader([]byte("{}"))); sErr == nil {
+			sBody, _ := io.ReadAll(stopResp.Body)
+			_ = stopResp.Body.Close()
+			logf("前置停止旧任务队列响应 (%d): %s", stopResp.StatusCode, strings.TrimSpace(string(sBody)))
+		}
+	}
+	time.Sleep(2 * time.Second)
 
 	for _, pid := range findProcessPIDs("eternaltree.exe") {
 		logf("强杀卡死进程 eternaltree.exe (PID=%d)", pid)
@@ -417,6 +529,7 @@ func runRestartPC(mode string) int {
 				stableSince = time.Now()
 			} else if time.Since(stableSince) >= 3*time.Second {
 				restoreIfMinimized(hwnd)
+				_, _, _ = procSetForegroundWindow.Call(hwnd)
 				break
 			}
 		} else {
@@ -433,11 +546,9 @@ func runRestartPC(mode string) int {
 
 	if !webEnabled || instanceID == "" {
 		logf("提示: MXU 本地 Web 服务未启用或未找到实例 ID，已完成客户端重启。")
+		_ = os.WriteFile(stampPath, []byte(time.Now().Format(time.RFC3339)), 0o644)
 		return 0
 	}
-
-	client := &http.Client{Timeout: 10 * time.Second}
-	baseURL := fmt.Sprintf("http://127.0.0.1:%d", port)
 
 	connectPayload, _ := json.Marshal(map[string]any{
 		"type":               "Win32",
@@ -511,7 +622,15 @@ func runRestartPC(mode string) int {
 		msg2 := strings.TrimSpace(string(body2))
 		logf("续刷响应 (尝试 %d/6, status=%d): %s", attempt, resp2.StatusCode, msg2)
 		if resp2.StatusCode < 300 {
+			_ = os.WriteFile(stampPath, []byte(time.Now().Format(time.RFC3339)), 0o644)
 			return 0
+		}
+		if strings.Contains(msg2, "TASK_QUEUE_ALREADY_RUNNING") {
+			if stopResp, sErr := client.Post(fmt.Sprintf("%s/api/maa/instances/%s/tasks/stop", baseURL, instanceID), "application/json", bytes.NewReader([]byte("{}"))); sErr == nil {
+				_, _ = io.ReadAll(stopResp.Body)
+				_ = stopResp.Body.Close()
+				logf("检测到旧队列仍在运行，已补发 tasks/stop 等待退出后重试")
+			}
 		}
 		time.Sleep(3 * time.Second)
 	}

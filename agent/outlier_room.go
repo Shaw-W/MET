@@ -346,7 +346,10 @@ func (a *ConfirmCreateOutlierRoomAction) Run(ctx *maa.Context, arg *maa.CustomAc
 				saveOutlierFreezeShot(a.root, img, "outlier_create_disconnect")
 				saveOutlierResumeSnapshot(ctx, a.root, a.state)
 				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：创建房间时检测到网络断开/跨日提示（累计已完成 %d 场），正在尝试重连续刷…", bossLabel, total))
-				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Battle_Outlier_NetworkDisconnect"}})
+				_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{
+					{Name: "Battle_Outlier_NetworkDisconnect"},
+					{Name: "Battle_Outlier_WaitRelogin"},
+				})
 				return true
 			}
 			if rec, err := ctx.RunRecognition("Battle_Outlier_ConfirmCreateBtn", img); err == nil && rec != nil && rec.Hit {
@@ -1140,7 +1143,10 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 				saveOutlierResumeSnapshot(ctx, a.root, a.state)
 				if autoRecreate {
 					notifyMXU(ctx, fmt.Sprintf("🔄 %s：第 %d 房已到期（本房 %d 场，累计 %d 场），自动重建房间续刷…", bossLabel, roomIdx, roomCount, total))
-					_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Battle_Outlier_ClickCreateRoom"}})
+					_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{
+						{Name: "Battle_Outlier_ClickCreateRoom"},
+						{Name: "Battle_Outlier_Route"},
+					})
 				} else {
 					notifyMXU(ctx, fmt.Sprintf("✅ %s：第 %d 房已结束（本房 %d 场，累计 %d 场），返回主页", bossLabel, roomIdx, roomCount, total))
 					_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_BackHome"}})
@@ -1165,7 +1171,10 @@ func (a *RunOutlierRoomSessionAction) Run(ctx *maa.Context, arg *maa.CustomActio
 			saveOutlierFreezeShot(a.root, img, "outlier_disconnect")
 			saveOutlierResumeSnapshot(ctx, a.root, a.state)
 			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：检测到网络断开/跨日提示（累计已完成 %d 场），尝试自动重连续刷…", bossLabel, a.state.total()))
-			_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Battle_Outlier_NetworkDisconnect"}})
+			_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{
+				{Name: "Battle_Outlier_NetworkDisconnect"},
+				{Name: "Battle_Outlier_WaitRelogin"},
+			})
 			return true
 		}
 
