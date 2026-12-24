@@ -1121,6 +1121,7 @@
                             "next": [
                                 "Daily_Guild_DonateNoneLeft",
                                 "Daily_Guild_ClickDonate_All",
+                                "Daily_Guild_ExitDonate",
                                 "Common_BackHome"
                             ]
                         }
@@ -4692,6 +4693,7 @@
                         "AstralChainCount",
                         "AstralChainRetryOnLose",
                         "AstralAutoRefill",
+                        "AstralFreezeTimeout",
                         "BattleTeamElement",
                         "BattleTeamSlot",
                         "BattleSupportStrategy",
@@ -5042,6 +5044,122 @@
                                 "Activity_Astral_ChainAP_TurnOn",
                                 "Activity_Astral_ChainSettingsConfirm"
                             ]
+                        }
+                    }
+                }
+            ]
+        },
+        "AstralFreezeTimeout": {
+            "type": "select",
+            "label": "卡死强杀重启阈值",
+            "description": "连战期间持续无战斗进度/结算更新达到该时长时，自动强杀重启客户端并按剩余目标场次续刷（断线重登弹窗会立即响应，无需等待超时）",
+            "default_case": "5m",
+            "cases": [
+                {
+                    "name": "5m",
+                    "label": "5 分钟（推荐）",
+                    "pipeline_override": {
+                        "Activity_Astral_ChainWaitEnd": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "MonitorChainBattle",
+                                    "custom_action_param": {
+                                        "label": "星垣异闻连战",
+                                        "return_node": "Activity_Astral_Battle_OnAnyStageCards",
+                                        "freeze_timeout_ms": 300000,
+                                        "track_astral": true,
+                                        "disconnect_next": [
+                                            "Activity_Astral_NetworkDisconnect",
+                                            "Activity_Astral_WaitRelogin"
+                                        ],
+                                        "freeze_next": [
+                                            "Activity_Astral_FreezeRecover"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "3m",
+                    "label": "3 分钟",
+                    "pipeline_override": {
+                        "Activity_Astral_ChainWaitEnd": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "MonitorChainBattle",
+                                    "custom_action_param": {
+                                        "label": "星垣异闻连战",
+                                        "return_node": "Activity_Astral_Battle_OnAnyStageCards",
+                                        "freeze_timeout_ms": 180000,
+                                        "track_astral": true,
+                                        "disconnect_next": [
+                                            "Activity_Astral_NetworkDisconnect",
+                                            "Activity_Astral_WaitRelogin"
+                                        ],
+                                        "freeze_next": [
+                                            "Activity_Astral_FreezeRecover"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "10m",
+                    "label": "10 分钟",
+                    "pipeline_override": {
+                        "Activity_Astral_ChainWaitEnd": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "MonitorChainBattle",
+                                    "custom_action_param": {
+                                        "label": "星垣异闻连战",
+                                        "return_node": "Activity_Astral_Battle_OnAnyStageCards",
+                                        "freeze_timeout_ms": 600000,
+                                        "track_astral": true,
+                                        "disconnect_next": [
+                                            "Activity_Astral_NetworkDisconnect",
+                                            "Activity_Astral_WaitRelogin"
+                                        ],
+                                        "freeze_next": [
+                                            "Activity_Astral_FreezeRecover"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Off",
+                    "label": "关闭卡死超时重启（仅保留断线重登）",
+                    "pipeline_override": {
+                        "Activity_Astral_ChainWaitEnd": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "MonitorChainBattle",
+                                    "custom_action_param": {
+                                        "label": "星垣异闻连战",
+                                        "return_node": "Activity_Astral_Battle_OnAnyStageCards",
+                                        "freeze_timeout_ms": 0,
+                                        "track_astral": true,
+                                        "disconnect_next": [
+                                            "Activity_Astral_NetworkDisconnect",
+                                            "Activity_Astral_WaitRelogin"
+                                        ],
+                                        "freeze_next": [
+                                            "Activity_Astral_FreezeRecover"
+                                        ]
+                                    }
+                                }
+                            }
                         }
                     }
                 }

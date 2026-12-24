@@ -81,7 +81,8 @@
             "[JumpBack]Common_BattleEndReturn",
             "[JumpBack]Common_ClickCancel",
             "[JumpBack]Common_ClickTopHomeIcon",
-            "[JumpBack]Common_TapHomeIcon"
+            "[JumpBack]Common_TapHomeIcon",
+            "[JumpBack]Common_TapBackArrow"
         ],
         "on_error": [
             "Common_RestartApp"
@@ -111,7 +112,20 @@
                 "target": [118, 25, 37, 30]
             }
         },
-        "max_hit": 12,
+        "max_hit": 3,
+        "post_delay": 700
+    },
+    "Common_TapBackArrow": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [35, 28, 26, 26]
+            }
+        },
+        "max_hit": 6,
         "post_delay": 700
     },
     "Common_ClickBlankClose": {

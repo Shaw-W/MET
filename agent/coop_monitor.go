@@ -508,7 +508,9 @@ func (a *ReportBattleResultAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 }
 
 type MonitorChainBattleAction struct {
+	root               string
 	reporter           *ReportBattleResultAction
+	astralState        *AstralChainState
 	mu                 sync.Mutex
 	lastSessionCount   int
 	lastGoalCompleted  bool
@@ -530,15 +532,19 @@ func (a *MonitorChainBattleAction) LastResult() (sessionCount int, goalCompleted
 }
 
 type monitorChainParam struct {
-	Label      string `json:"label"`
-	ReturnNode string `json:"return_node"`
+	Label           string   `json:"label"`
+	ReturnNode      string   `json:"return_node"`
+	DisconnectNext  []string `json:"disconnect_next"`
+	FreezeNext      []string `json:"freeze_next"`
+	FreezeTimeoutMs int      `json:"freeze_timeout_ms"`
+	TrackAstral     bool     `json:"track_astral"`
 }
 
 func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionArg) bool {
 	label := "涤魂之仪连战"
 	returnNode := "Battle_SoulPurify_OneBattleDone"
+	var p monitorChainParam
 	if strings.TrimSpace(arg.CustomActionParam) != "" {
-		var p monitorChainParam
 		if err := json.Unmarshal([]byte(arg.CustomActionParam), &p); err == nil {
 			if strings.TrimSpace(p.Label) != "" {
 				label = strings.TrimSpace(p.Label)
@@ -555,7 +561,12 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 		return false
 	}
 
-	notifyMXU(ctx, fmt.Sprintf("⚔️ %s：系统连战已开始，实时监测每场结算…", label))
+	freezeTimeout := time.Duration(p.FreezeTimeoutMs) * time.Millisecond
+	if freezeTimeout > 0 {
+		notifyMXU(ctx, fmt.Sprintf("⚔️ %s：系统连战已开始，实时监测每场结算与卡死看护（超时 %d 分钟自动重启续刷）…", label, int(freezeTimeout.Minutes())))
+	} else {
+		notifyMXU(ctx, fmt.Sprintf("⚔️ %s：系统连战已开始，实时监测每场结算…", label))
+	}
 
 	inSettlement := false
 	var settlementSince time.Time
@@ -563,7 +574,17 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 	goalCompleted := false
 	stoppedOutOfAP := false
 	sessionCount := 0
+	lastProgressAt := time.Now()
+	lastHudText := ""
+	screencapFailStreak := 0
 	a.setLastResult(0, false, false)
+
+	persistPartial := func() {
+		if p.TrackAstral && a.astralState != nil {
+			a.astralState.RecordPartialProgress(sessionCount)
+			saveAstralResumeSnapshot(ctx, a.root, a.astralState)
+		}
+	}
 
 	for {
 		if tasker.Stopping() {
@@ -576,11 +597,40 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 		}
 		img, err := ctrl.CacheImage()
 		if err != nil || img == nil {
+			screencapFailStreak++
+			if len(p.FreezeNext) > 0 && screencapFailStreak >= 10 {
+				a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
+				persistPartial()
+				notifyMXU(ctx, fmt.Sprintf("🚨 %s：连续截屏失败（游戏窗口可能已关闭/崩溃），触发自动重启续刷！", label))
+				_ = ctx.OverrideNext(arg.CurrentTaskName, parseNextItems(p.FreezeNext))
+				return true
+			}
 			if !sleepInterruptible(tasker, 2*time.Second) {
 				a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
 				return true
 			}
 			continue
+		}
+		screencapFailStreak = 0
+
+		// 0a. Server maintenance popup -> stop cleanly without restarting.
+		if rec, err := ctx.RunRecognition("Common_ServerMaintenance", img); err == nil && rec != nil && rec.Hit {
+			a.setLastResult(sessionCount, goalCompleted, true)
+			notifyMXU(ctx, fmt.Sprintf("⚠️ %s：检测到服务器维护提示，已自动停止任务", label))
+			_ = ctx.OverrideNext(arg.CurrentTaskName, []maa.NextItem{{Name: "Common_Stop"}})
+			return true
+		}
+
+		// 0b. Network disconnect / daily reset relogin popup -> immediately handle relogin & resume!
+		if len(p.DisconnectNext) > 0 {
+			if rec, err := ctx.RunRecognition("Battle_Coop_Auto_NetworkDisconnect", img); err == nil && rec != nil && rec.Hit {
+				a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
+				saveOutlierFreezeShot(a.root, img, "chain_network_disconnect")
+				persistPartial()
+				notifyMXU(ctx, fmt.Sprintf("⚠️ %s：检测到网络断开/重新登录弹窗（本轮已完成 %d 场），正在自动重登并续刷…", label, sessionCount))
+				_ = ctx.OverrideNext(arg.CurrentTaskName, parseNextItems(p.DisconnectNext))
+				return true
+			}
 		}
 
 		// 1. Returned to stage page -> chain finished!
@@ -648,6 +698,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			if !inSettlement {
 				inSettlement = true
 				settlementSince = time.Now()
+				lastProgressAt = time.Now()
 				sessionCount++
 				stage := ""
 				if stageRec, sErr := ctx.RunRecognition("Battle_Coop_Auto_StageName", img); sErr == nil && stageRec != nil {
@@ -693,14 +744,34 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			}
 		}
 
-		// 4. Keep auto-battle enabled if manual appears.
+		// 4. Keep auto-battle enabled if manual appears, and track live battle HUD progress for freeze watchdog.
 		if !chainTerminated {
 			if rec, err := ctx.RunRecognition("Battle_Core_EnableAuto", img); err == nil && rec != nil && rec.Hit {
 				_, _ = ctx.RunTask("Battle_Core_EnableAuto")
 			}
+			if freezeTimeout > 0 {
+				if hudRec, hErr := ctx.RunRecognition("Battle_Coop_Auto_BattleHud", img); hErr == nil && hudRec != nil {
+					hudText := strings.TrimSpace(joinOCRText(hudRec.DetailJson, 0.5))
+					if isBattleHudText(hudText) && hudText != lastHudText {
+						lastHudText = hudText
+						lastProgressAt = time.Now()
+					}
+				}
+			}
+		}
+
+		// 5. Freeze watchdog: if no settlement or battle HUD progress for freezeTimeout, restart & resume.
+		if freezeTimeout > 0 && len(p.FreezeNext) > 0 && time.Since(lastProgressAt) >= freezeTimeout {
+			a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
+			saveOutlierFreezeShot(a.root, img, "chain_freeze_timeout")
+			persistPartial()
+			notifyMXU(ctx, fmt.Sprintf("🚨 %s：已连续 %d 分钟无战斗进度更新（疑似卡死/黑屏），触发自动重启续刷！", label, int(time.Since(lastProgressAt).Minutes())))
+			_ = ctx.OverrideNext(arg.CurrentTaskName, parseNextItems(p.FreezeNext))
+			return true
 		}
 
 		if !sleepInterruptible(tasker, 2*time.Second) {
+			a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
 			return true
 		}
 	}
@@ -1439,13 +1510,13 @@ func runAgentServer(identifier string) int {
 		fmt.Fprintf(os.Stderr, "[MET] register TaskRepeat failed: %v\n", err)
 		return 1
 	}
-	chainMonitor := &MonitorChainBattleAction{reporter: reporter}
+	astralChainState := &AstralChainState{totalTarget: astralChainMaxBatch, remaining: astralChainMaxBatch}
+	chainMonitor := &MonitorChainBattleAction{root: root, reporter: reporter, astralState: astralChainState}
 	if err := maa.AgentServerRegisterCustomAction("MonitorChainBattle", chainMonitor); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register MonitorChainBattle failed: %v\n", err)
 		return 1
 	}
-	astralChainState := &AstralChainState{totalTarget: astralChainMaxBatch, remaining: astralChainMaxBatch}
-	if err := maa.AgentServerRegisterCustomAction("AstralChainPlan", &AstralChainPlanAction{state: astralChainState, monitor: chainMonitor}); err != nil {
+	if err := maa.AgentServerRegisterCustomAction("AstralChainPlan", &AstralChainPlanAction{root: root, state: astralChainState, monitor: chainMonitor}); err != nil {
 		fmt.Fprintf(os.Stderr, "[MET] register AstralChainPlan failed: %v\n", err)
 		return 1
 	}

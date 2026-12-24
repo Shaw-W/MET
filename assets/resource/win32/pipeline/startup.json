@@ -28,6 +28,7 @@
         "action": {
             "type": "DoNothing"
         },
+        "max_hit": 8,
         "next": [
             "Common_ClickConfirm",
             "Startup_WaitIntoHome"

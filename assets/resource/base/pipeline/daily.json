@@ -1812,21 +1812,48 @@
         "next": [
             "Daily_Guild_DonateNoneLeft",
             "Daily_Guild_ClickDonate_All",
+            "Daily_Guild_ExitDonate",
             "Common_BackHome"
         ]
     },
     "Daily_Guild_DonateNoneLeft": {
         "recognition": {
-            "type": "OCR",
+            "type": "And",
             "param": {
-                "roi": [
-                    40,
-                    570,
-                    240,
-                    60
-                ],
-                "expected": [
-                    "今日剩余.*0"
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    30,
+                                    575,
+                                    195,
+                                    50
+                                ],
+                                "expected": [
+                                    "今日剩余",
+                                    "剩余捐赠"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    220,
+                                    575,
+                                    70,
+                                    50
+                                ],
+                                "expected": [
+                                    "^0$"
+                                ]
+                            }
+                        }
+                    }
                 ]
             }
         },
@@ -1839,16 +1866,42 @@
     },
     "Daily_Guild_ClickDonate_Rem3_Do1": {
         "recognition": {
-            "type": "OCR",
+            "type": "And",
             "param": {
-                "roi": [
-                    40,
-                    570,
-                    240,
-                    60
-                ],
-                "expected": [
-                    "今日剩余.*3"
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    30,
+                                    575,
+                                    195,
+                                    50
+                                ],
+                                "expected": [
+                                    "今日剩余",
+                                    "剩余捐赠"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    220,
+                                    575,
+                                    70,
+                                    50
+                                ],
+                                "expected": [
+                                    "^3$"
+                                ]
+                            }
+                        }
+                    }
                 ]
             }
         },
@@ -1871,16 +1924,42 @@
     },
     "Daily_Guild_ClickDonate_Rem3_Do2": {
         "recognition": {
-            "type": "OCR",
+            "type": "And",
             "param": {
-                "roi": [
-                    40,
-                    570,
-                    240,
-                    60
-                ],
-                "expected": [
-                    "今日剩余.*3"
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    30,
+                                    575,
+                                    195,
+                                    50
+                                ],
+                                "expected": [
+                                    "今日剩余",
+                                    "剩余捐赠"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    220,
+                                    575,
+                                    70,
+                                    50
+                                ],
+                                "expected": [
+                                    "^3$"
+                                ]
+                            }
+                        }
+                    }
                 ]
             }
         },
@@ -1903,16 +1982,42 @@
     },
     "Daily_Guild_ClickDonate_Rem2_Do1": {
         "recognition": {
-            "type": "OCR",
+            "type": "And",
             "param": {
-                "roi": [
-                    40,
-                    570,
-                    240,
-                    60
-                ],
-                "expected": [
-                    "今日剩余.*2"
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    30,
+                                    575,
+                                    195,
+                                    50
+                                ],
+                                "expected": [
+                                    "今日剩余",
+                                    "剩余捐赠"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    220,
+                                    575,
+                                    70,
+                                    50
+                                ],
+                                "expected": [
+                                    "^2$"
+                                ]
+                            }
+                        }
+                    }
                 ]
             }
         },
@@ -1935,16 +2040,42 @@
     },
     "Daily_Guild_ClickDonate_All": {
         "recognition": {
-            "type": "OCR",
+            "type": "And",
             "param": {
-                "roi": [
-                    40,
-                    570,
-                    240,
-                    60
-                ],
-                "expected": [
-                    "今日剩余.*[1-9]"
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    30,
+                                    575,
+                                    195,
+                                    50
+                                ],
+                                "expected": [
+                                    "今日剩余",
+                                    "剩余捐赠"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    220,
+                                    575,
+                                    70,
+                                    50
+                                ],
+                                "expected": [
+                                    "^[1-9]$"
+                                ]
+                            }
+                        }
+                    }
                 ]
             }
         },
@@ -1970,13 +2101,15 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    520,
+                    440,
                     460,
-                    240,
-                    60
+                    360,
+                    65
                 ],
                 "expected": [
-                    "今日剩余"
+                    "今日剩余",
+                    "剩余捐赠",
+                    "捐赠次数"
                 ]
             }
         },
@@ -2001,13 +2134,15 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    520,
+                    440,
                     460,
-                    240,
-                    60
+                    360,
+                    65
                 ],
                 "expected": [
-                    "今日剩余"
+                    "今日剩余",
+                    "剩余捐赠",
+                    "捐赠次数"
                 ]
             }
         },
