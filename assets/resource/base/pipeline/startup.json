@@ -92,6 +92,7 @@
         "action": {
             "type": "Click"
         },
+        "max_hit": 8,
         "post_delay": 3000
     },
     "Startup_ClickTitleScreen": {
@@ -108,6 +109,7 @@
                 "target": [580, 540, 120, 60]
             }
         },
+        "max_hit": 8,
         "post_delay": 4000
     },
     "Startup_ClosePopupIcon": {

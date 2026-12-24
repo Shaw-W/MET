@@ -959,8 +959,7 @@
             "Activity_Astral_PlanInit"
         ],
         "on_error": [
-            "Common_ErrorFeedbackHint",
-            "Common_BackHome"
+            "Activity_Astral_FreezeRecover"
         ]
     },
     "Activity_Astral_PlanInit": {
@@ -985,11 +984,34 @@
             "Activity_Astral_OnLimitedTab",
             "Activity_Astral_SelectLimitedTab",
             "Activity_Astral_EnterDungeon",
+            "Common_ServerMaintenance",
             "[JumpBack]Common_BackHome"
         ],
         "on_error": [
-            "Common_ErrorFeedbackHint",
-            "Common_BackHome"
+            "Activity_Astral_FreezeRecover"
+        ]
+    },
+    "Activity_Astral_ResumeRoute": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_NetworkDisconnect",
+            "Activity_Astral_OnLobby",
+            "Activity_Astral_StartFromTaskPage",
+            "Activity_Astral_StartFromStageCards",
+            "Activity_Astral_StartFromHighCards",
+            "Activity_Astral_OnLimitedTab",
+            "Activity_Astral_SelectLimitedTab",
+            "Activity_Astral_EnterDungeon",
+            "Common_ServerMaintenance",
+            "[JumpBack]Common_BackHome"
+        ],
+        "on_error": [
+            "Activity_Astral_FreezeRecover"
         ]
     },
     "Activity_Astral_StartFromTaskPage": {
@@ -2106,16 +2128,98 @@
                 "custom_action": "MonitorChainBattle",
                 "custom_action_param": {
                     "label": "星垣异闻连战",
-                    "return_node": "Activity_Astral_Battle_OnAnyStageCards"
+                    "return_node": "Activity_Astral_Battle_OnAnyStageCards",
+                    "freeze_timeout_ms": 300000,
+                    "track_astral": true,
+                    "disconnect_next": [
+                        "Activity_Astral_NetworkDisconnect",
+                        "Activity_Astral_WaitRelogin"
+                    ],
+                    "freeze_next": [
+                        "Activity_Astral_FreezeRecover"
+                    ]
                 }
             }
         },
         "next": [
-            "Activity_Astral_Battle_NextRoundGate"
+            "Activity_Astral_Battle_NextRoundGate",
+            "Activity_Astral_NetworkDisconnect",
+            "Activity_Astral_WaitRelogin",
+            "Activity_Astral_FreezeRecover",
+            "Common_Stop"
         ],
         "on_error": [
-            "Common_ErrorFeedbackHint",
-            "Activity_Astral_Battle_BackToLobby"
+            "Activity_Astral_FreezeRecover"
+        ]
+    },
+    "Activity_Astral_NetworkDisconnect": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [420, 260, 440, 160],
+                "expected": ["连接失败", "网络已断开", "重新登录", "跨日"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Common_ClickConfirm",
+            "Activity_Astral_WaitRelogin"
+        ]
+    },
+    "Activity_Astral_WaitRelogin": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "rate_limit": 1000,
+        "timeout": 60000,
+        "next": [
+            "Activity_Astral_ReloginReady",
+            "Activity_Astral_Battle_OnStageCards",
+            "Activity_Astral_High_OnStageCards",
+            "Activity_Astral_OnLobby",
+            "Common_ServerMaintenance",
+            "[JumpBack]Common_CancelUnfinishedBattle",
+            "[JumpBack]Common_NetworkDisconnect",
+            "[JumpBack]Startup_ClickStart",
+            "[JumpBack]Startup_ClickTitleScreen",
+            "[JumpBack]Startup_CloseDailyAttendance",
+            "[JumpBack]Startup_ClosePopupIcon",
+            "[JumpBack]Common_ClickBlankClose"
+        ],
+        "on_error": [
+            "Activity_Astral_FreezeRecover"
+        ]
+    },
+    "Activity_Astral_ReloginReady": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [1060, 80, 220, 400],
+                "expected": ["出击"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_ResumeRoute"
+        ]
+    },
+    "Activity_Astral_FreezeRecover": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "[JumpBack]Common_RestartApp",
+            "Activity_Astral_ResumeRoute"
         ]
     },
     "Activity_Astral_Battle_NextRoundGate": {

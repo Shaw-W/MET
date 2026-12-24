@@ -77,3 +77,33 @@ func TestAstralChainStateStopsOnOutOfAP(t *testing.T) {
 		t.Fatalf("after out-of-AP claim: got (goBattle=%v, phase=%q), want (false, post)", goBattle, phase)
 	}
 }
+
+func TestAstralChainStateResumeAfterDisconnectOrRestart(t *testing.T) {
+	st := &AstralChainState{}
+	st.Init(1000)
+	_, batch, _, _ := st.NextBatch()
+	if batch != 300 {
+		t.Fatalf("round 1 batch=%d, want 300", batch)
+	}
+	// Disconnect mid-round after 45 battles.
+	done, rem, total := st.RecordPartialProgress(45)
+	if done != 45 || rem != 955 || total != 1000 {
+		t.Fatalf("partial: got (%d, %d, %d), want (45, 955, 1000)", done, rem, total)
+	}
+	// In-process relogin re-entering lobby claims and continues to battle.
+	if goBattle, phase := st.ConsumeClaimPhase(); !goBattle || phase != "mid" {
+		t.Fatalf("post-disconnect relogin claim: got (goBattle=%v, phase=%q), want (true, mid)", goBattle, phase)
+	}
+
+	// Simulate PC restart restoring from snapshot (total=1000, resume_completed=45).
+	resumed := &AstralChainState{}
+	resumed.InitResume(total, done)
+	rTotal, rDone, rRem := resumed.Snapshot()
+	if rTotal != 1000 || rDone != 45 || rRem != 955 {
+		t.Fatalf("resumed snapshot: got (%d, %d, %d), want (1000, 45, 955)", rTotal, rDone, rRem)
+	}
+	_, nextBatch, _, _ := resumed.NextBatch()
+	if nextBatch != 300 {
+		t.Fatalf("resumed batch=%d, want 300", nextBatch)
+	}
+}
