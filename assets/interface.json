@@ -4667,7 +4667,7 @@
                             "next": [
                                 "Activity_Astral_Battle_SelectStage",
                                 "Activity_Astral_High_SelectStage",
-                                "Activity_Astral_Battle_BackToLobby"
+                                "Activity_Astral_StepBattle"
                             ]
                         },
                         "Activity_Astral_StepPostClaim": {

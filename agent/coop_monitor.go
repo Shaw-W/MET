@@ -512,6 +512,7 @@ type MonitorChainBattleAction struct {
 	reporter           *ReportBattleResultAction
 	astralState        *AstralChainState
 	mu                 sync.Mutex
+	origNext           map[string][]maa.NextItem
 	lastSessionCount   int
 	lastGoalCompleted  bool
 	lastStoppedOutOfAP bool
@@ -534,6 +535,7 @@ func (a *MonitorChainBattleAction) LastResult() (sessionCount int, goalCompleted
 type monitorChainParam struct {
 	Label           string   `json:"label"`
 	ReturnNode      string   `json:"return_node"`
+	NormalNext      []string `json:"normal_next"`
 	DisconnectNext  []string `json:"disconnect_next"`
 	FreezeNext      []string `json:"freeze_next"`
 	FreezeTimeoutMs int      `json:"freeze_timeout_ms"`
@@ -561,6 +563,25 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 		return false
 	}
 
+	var normalNext []maa.NextItem
+	if len(p.NormalNext) > 0 {
+		normalNext = parseNextItems(p.NormalNext)
+	} else if p.TrackAstral {
+		normalNext = []maa.NextItem{{Name: "Activity_Astral_Battle_NextRoundGate"}}
+	} else {
+		a.mu.Lock()
+		if a.origNext == nil {
+			a.origNext = make(map[string][]maa.NextItem)
+		}
+		if cached, ok := a.origNext[arg.CurrentTaskName]; ok {
+			normalNext = cached
+		} else if raw := readNodeNextList(ctx, arg.CurrentTaskName); len(raw) > 0 {
+			normalNext = parseNextItems(raw)
+			a.origNext[arg.CurrentTaskName] = normalNext
+		}
+		a.mu.Unlock()
+	}
+
 	freezeTimeout := time.Duration(p.FreezeTimeoutMs) * time.Millisecond
 	if freezeTimeout > 0 {
 		notifyMXU(ctx, fmt.Sprintf("⚔️ %s：系统连战已开始，实时监测每场结算与卡死看护（超时 %d 分钟自动重启续刷）…", label, int(freezeTimeout.Minutes())))
@@ -577,6 +598,7 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 	lastProgressAt := time.Now()
 	lastHudText := ""
 	screencapFailStreak := 0
+	lobbyNetErrStreak := 0
 	a.setLastResult(0, false, false)
 
 	persistPartial := func() {
@@ -633,9 +655,34 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 			}
 		}
 
+		// 0c. Pixel lobby top-left network error ("连接失败，请检查网络设置") -> restart & resume without waiting full freezeTimeout.
+		if p.TrackAstral && len(p.FreezeNext) > 0 {
+			if rec, err := ctx.RunRecognition("Activity_Astral_LobbyNetworkError", img); err == nil && rec != nil && rec.Hit {
+				lobbyNetErrStreak++
+				if lobbyNetErrStreak >= 3 {
+					a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
+					saveOutlierFreezeShot(a.root, img, "chain_lobby_network_error")
+					persistPartial()
+					notifyMXU(ctx, fmt.Sprintf("🚨 %s：检测到星垣异闻大厅网络异常（连接失败），立即触发重启续刷（本轮已完成 %d 场）！", label, sessionCount))
+					_ = ctx.OverrideNext(arg.CurrentTaskName, parseNextItems(p.FreezeNext))
+					return true
+				}
+				if !sleepInterruptible(tasker, 2*time.Second) {
+					a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
+					return true
+				}
+				continue
+			} else {
+				lobbyNetErrStreak = 0
+			}
+		}
+
 		// 1. Returned to stage page -> chain finished!
 		if rec, err := ctx.RunRecognition(returnNode, img); err == nil && rec != nil && rec.Hit {
 			a.setLastResult(sessionCount, goalCompleted, stoppedOutOfAP)
+			if len(normalNext) > 0 {
+				_ = ctx.OverrideNext(arg.CurrentTaskName, normalNext)
+			}
 			notifyMXU(ctx, fmt.Sprintf("✅ %s：系统连战已结束（本轮共完成 %d 场），继续后续流程", label, sessionCount))
 			return true
 		}
@@ -725,7 +772,11 @@ func (a *MonitorChainBattleAction) Run(ctx *maa.Context, arg *maa.CustomActionAr
 					notifyMXU(ctx, fmt.Sprintf("✅ %s：结算页未继续自动连战，点击返回结束连战", label))
 				}
 				if rRec, rErr := ctx.RunRecognition("Battle_SoulPurify_ClickReturn", img); rErr == nil && rRec != nil && rRec.Hit {
-					_, _ = ctx.RunTask("Battle_SoulPurify_ClickReturn")
+					_, _ = ctx.RunTask("Battle_SoulPurify_ClickReturn", map[string]any{
+						"Battle_SoulPurify_ClickReturn": map[string]any{
+							"next": []string{},
+						},
+					})
 					if !sleepInterruptible(tasker, 1500*time.Millisecond) {
 						return true
 					}

@@ -57,7 +57,9 @@
             "[JumpBack]Common_ClickCancel",
             "[JumpBack]Common_BattleEndReturn",
             "[JumpBack]Common_SweepEndConfirm",
-            "[JumpBack]Common_ClickTopHomeIcon"
+            "[JumpBack]Common_ClickTopHomeIcon",
+            "[JumpBack]Startup_WakeHiddenHomeUI",
+            "[JumpBack]Startup_ReloadHiddenHomeUI"
         ],
         "on_error": [
             "Common_RestartApp"
@@ -184,5 +186,40 @@
             "type": "Click"
         },
         "post_delay": 800
+    },
+    "Startup_WakeHiddenHomeUI": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [125, 30, 85, 42],
+                "expected": ["LV", "Lv"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [32, 568, 22, 22]
+            }
+        },
+        "pre_delay": 1200,
+        "post_delay": 1500,
+        "max_hit": 3
+    },
+    "Startup_ReloadHiddenHomeUI": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [125, 30, 85, 42],
+                "expected": ["LV", "Lv"]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [45, 40, 30, 30]
+            }
+        },
+        "post_delay": 1500,
+        "max_hit": 2
     }
 }
