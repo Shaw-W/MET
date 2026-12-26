@@ -1668,10 +1668,28 @@
     },
     "Activity_Astral_Battle_OnAnyStageCards": {
         "recognition": {
-            "type": "OCR",
+            "type": "Or",
             "param": {
-                "roi": [220, 600, 860, 75],
-                "expected": ["开始战斗", "挑战"]
+                "any_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [220, 600, 860, 75],
+                                "expected": ["开始战斗", "挑战"]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [75, 72, 240, 50],
+                                "expected": ["距活动结束", "活动结束", "还剩", "还利"]
+                            }
+                        }
+                    }
+                ]
             }
         },
         "action": {
@@ -1831,12 +1849,45 @@
         "action": {
             "type": "DoNothing"
         },
+        "timeout": 8000,
         "next": [
+            "[JumpBack]Common_ClickBlankClose",
+            "Activity_Astral_Battle_InitialSupport",
             "Activity_Astral_Battle_ChainPrep",
             "Activity_Astral_Battle_OnStageCards",
             "Activity_Astral_High_OnStageCards",
+            "Activity_Astral_ResumeLobbyToBattle"
+        ],
+        "on_error": [
             "Activity_Astral_Battle_BackToLobby"
         ]
+    },
+    "Activity_Astral_ResumeLobbyToBattle": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [75, 72, 240, 50],
+                "expected": ["距活动结束", "活动结束", "还剩", "还利"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "Activity_Astral_StepBattle"
+        ]
+    },
+    "Activity_Astral_LobbyNetworkError": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [80, 165, 340, 60],
+                "expected": ["连接失败", "检查网络"]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        }
     },
     "Activity_Astral_Battle_InitialSupport": {
         "recognition": {
@@ -2189,7 +2240,8 @@
             "[JumpBack]Startup_ClickTitleScreen",
             "[JumpBack]Startup_CloseDailyAttendance",
             "[JumpBack]Startup_ClosePopupIcon",
-            "[JumpBack]Common_ClickBlankClose"
+            "[JumpBack]Common_ClickBlankClose",
+            "[JumpBack]Startup_WakeHiddenHomeUI"
         ],
         "on_error": [
             "Activity_Astral_FreezeRecover"

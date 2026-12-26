@@ -107,3 +107,40 @@ func TestAstralChainStateResumeAfterDisconnectOrRestart(t *testing.T) {
 		t.Fatalf("resumed batch=%d, want 300", nextBatch)
 	}
 }
+
+func TestAstralChainStateDisconnectThenFullRoundContinues(t *testing.T) {
+	st := &AstralChainState{}
+	st.Init(3000)
+
+	if goBattle, phase := st.ConsumeClaimPhase(); !goBattle || phase != "pre" {
+		t.Fatalf("pre-claim: got (goBattle=%v, phase=%q), want (true, pre)", goBattle, phase)
+	}
+	if _, batch, _, _ := st.NextBatch(); batch != 300 {
+		t.Fatalf("round 1 batch=%d, want 300", batch)
+	}
+
+	// Disconnect after 73 battles in round 1.
+	done, rem, _ := st.RecordPartialProgress(73)
+	if done != 73 || rem != 2927 {
+		t.Fatalf("partial: got (done=%d, rem=%d), want (73, 2927)", done, rem)
+	}
+
+	if goBattle, phase := st.ConsumeClaimPhase(); !goBattle || phase != "mid" {
+		t.Fatalf("relogin claim: got (goBattle=%v, phase=%q), want (true, mid)", goBattle, phase)
+	}
+	if _, batch, _, _ := st.NextBatch(); batch != 300 {
+		t.Fatalf("round 2 batch=%d, want 300", batch)
+	}
+
+	// Full 300-battle round finishes normally and must continue to round 3.
+	cont, done, rem, _ := st.FinishRound(300, true, false)
+	if !cont || done != 373 || rem != 2627 {
+		t.Fatalf("after round 2: got (cont=%v, done=%d, rem=%d), want (true, 373, 2627)", cont, done, rem)
+	}
+	if goBattle, phase := st.ConsumeClaimPhase(); !goBattle || phase != "mid" {
+		t.Fatalf("round 2 mid-claim: got (goBattle=%v, phase=%q), want (true, mid)", goBattle, phase)
+	}
+	if _, batch, _, _ := st.NextBatch(); batch != 300 {
+		t.Fatalf("round 3 batch=%d, want 300", batch)
+	}
+}
